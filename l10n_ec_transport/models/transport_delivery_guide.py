@@ -130,6 +130,11 @@ class TransportDeliveryGuide(models.Model):
         return {
             "guide": self,
             "environment": "2" if self.company_id.l10n_ec_production_env else "1",
+            "issuer_address": " ".join(
+                (self.company_id.partner_id.contact_address or self.company_id.name).split()
+            ),
+            "departure_address": " ".join(self.departure_address.split()),
+            "arrival_address": " ".join(self.arrival_address.split()),
             "carrier_sri_code": self.carrier_id._get_sri_code_for_partner(),
             "carrier_identification": self.carrier_id._l10n_ec_get_identification_type()[1],
             "recipient_identification": self.recipient_id._l10n_ec_get_identification_type()[1],

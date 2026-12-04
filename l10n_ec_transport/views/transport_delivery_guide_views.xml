@@ -12,11 +12,11 @@
                 <estab t-out="guide.establishment"/>
                 <ptoEmi t-out="guide.emission_point"/>
                 <secuencial t-out="guide.sequence_number"/>
-                <dirMatriz t-out="guide.company_id.partner_id.contact_address or guide.company_id.name"/>
+                <dirMatriz t-out="issuer_address"/>
             </infoTributaria>
             <infoGuiaRemision>
-                <dirEstablecimiento t-out="guide.company_id.partner_id.contact_address or guide.company_id.name"/>
-                <dirPartida t-out="guide.departure_address"/>
+                <dirEstablecimiento t-out="issuer_address"/>
+                <dirPartida t-out="departure_address"/>
                 <razonSocialTransportista t-out="guide.carrier_id.name"/>
                 <tipoIdentificacionTransportista t-out="carrier_sri_code"/>
                 <rucTransportista t-out="carrier_identification"/>
@@ -29,15 +29,15 @@
                 <destinatario>
                     <identificacionDestinatario t-out="recipient_identification"/>
                     <razonSocialDestinatario t-out="guide.recipient_id.commercial_partner_id.name"/>
-                    <dirDestinatario t-out="guide.arrival_address"/>
+                    <dirDestinatario t-out="arrival_address"/>
                     <motivoTraslado t-out="guide.transfer_reason"/>
                     <codEstabDestino t-out="guide.establishment"/>
-                    <ruta t-out="'%s - %s' % (guide.departure_address, guide.arrival_address)"/>
+                    <ruta t-out="'%s - %s' % (departure_address, arrival_address)"/>
                     <detalles>
                         <detalle t-foreach="guide.line_ids" t-as="line">
                             <codigoInterno t-out="line.code or 'N/A'"/>
                             <descripcion t-out="line.description"/>
-                            <cantidad t-out="line.quantity"/>
+                            <cantidad t-out="'%.6f' % line.quantity"/>
                         </detalle>
                     </detalles>
                 </destinatario>

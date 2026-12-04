@@ -67,6 +67,8 @@ class TestTransportDeliveryGuide(TransactionCase):
 
     def test_issue_signs_and_receives_mock_authorization(self):
         guide = self._make_guide()
+        guide.line_ids.quantity = 0.000001
+        guide.departure_address = "Port access\nGate 1"
         guide.company_id.l10n_ec_edi_certificate_id = self.certificate
         edi_model = type(self.env["account.edi.format"])
         received = {"estado": "RECIBIDA", "comprobantes": None}
@@ -78,6 +80,10 @@ class TestTransportDeliveryGuide(TransactionCase):
                 self.assertEqual(xml.tag, "guiaRemision")
                 self.assertEqual(xml.get("version"), "1.1.0")
                 self.assertEqual(xml.findtext("infoTributaria/codDoc"), "06")
+                self.assertEqual(xml.findtext("infoTributaria/dirMatriz"), "Av. Machala 42 Ecuador")
+                self.assertEqual(xml.findtext("infoGuiaRemision/dirEstablecimiento"), "Av. Machala 42 Ecuador")
+                self.assertEqual(xml.findtext("infoGuiaRemision/dirPartida"), "Port access Gate 1")
+                self.assertEqual(xml.findtext(".//cantidad"), "0.000001")
                 self.assertEqual(xml.findtext("infoGuiaRemision/tipoIdentificacionTransportista"), "04")
                 self.assertEqual(xml.findtext(".//identificacionDestinatario"), "0453661050")
                 self.assertEqual(xml.findtext("infoTributaria/claveAcceso"), guide.access_key)

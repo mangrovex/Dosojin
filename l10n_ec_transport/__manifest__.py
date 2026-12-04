@@ -1,7 +1,7 @@
 {
     "name": "Ecuador Transport Delivery Guide Link",
     "summary": "Links transport execution to Ecuador SRI electronic delivery guides",
-    "version": "20.0.2.1.0",
+    "version": "20.0.2.1.1",
     "category": "Accounting/Localizations/EDI",
     "license": "LGPL-3",
     "author": "Manexware",
