@@ -1,0 +1,14 @@
+<odoo>
+    <record id="transport_trade_operation_company_rule" model="ir.rule">
+        <field name="name">Trade operation multi-company</field>
+        <field name="model_id" ref="model_transport_trade_operation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="transport_container_company_rule" model="ir.rule">
+        <field name="name">Container multi-company</field>
+        <field name="model_id" ref="model_transport_container"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+</odoo>

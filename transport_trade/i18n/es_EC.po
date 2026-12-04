@@ -1,0 +1,423 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* transport_trade
+#
+msgid ""
+msgstr "Project-Id-Version: Odoo Server 19.0+e\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-10-06 18:24+0000\nPO-Revision-Date: 2026-10-06 18:24+0000\nLast-Translator: \nLanguage-Team: Español (Ecuador)\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nLanguage: es_EC\n"
+
+#. module: transport_trade
+#. odoo-python
+#: code:addons/transport_trade/models/transport_trade.py:0
+msgid "A trade operation can only link orders of the same operation type."
+msgstr "Una operación de comercio exterior solo puede vincular órdenes del mismo tipo de operación."
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container_type__active
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Indicador de excepción de actividad"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de archivos adjuntos"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_order__trade_booking_reference
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__booking_reference
+msgid "Booking Reference"
+msgstr "Referencia de reserva (booking)"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container_type__code
+msgid "Code"
+msgstr "Código"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__company_id
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container_type__company_id
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__container_type_id
+msgid "Container Type"
+msgstr "Tipo de contenedor"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_order__trade_container_ids
+msgid "Container details"
+msgstr "Detalles del contenedor"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_order__trade_container_numbers
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__container_ids
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trip__dispatch_container_numbers
+#: model_terms:ir.ui.view,arch_db:transport_trade.transport_trade_operation_view_form
+msgid "Containers"
+msgstr "Contenedores"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__create_uid
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container_type__create_uid
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__create_date
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container_type__create_date
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__customer_id
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_order__trade_customs_reference
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__customs_reference
+msgid "Customs Reference"
+msgstr "Referencia aduanera"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__display_name
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container_type__display_name
+#: model:ir.model.fields,field_description:transport_trade.field_transport_order__display_name
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__display_name
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trip__display_name
+msgid "Display Name"
+msgstr "Nombre en pantalla"
+
+#. module: transport_trade
+#: model:ir.model.fields.selection,name:transport_trade.selection__transport_trade_operation__operation_kind__export
+msgid "Export"
+msgstr "Exportación"
+
+#. module: transport_trade
+#: model:ir.model.fields,help:transport_trade.field_transport_order__trade_customs_reference
+#: model:ir.model.fields,help:transport_trade.field_transport_trade_operation__customs_reference
+msgid ""
+"External customs reference, such as DAI or DAE. It does not replace customs "
+"processing."
+msgstr "Referencia aduanera externa, como DAI o DAE. No reemplaza el trámite aduanero."
+
+#. module: transport_trade
+#: model_terms:ir.ui.view,arch_db:transport_trade.transport_order_view_form_trade
+msgid "FCL containers"
+msgstr "Contenedores FCL"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: transport_trade
+#: model:ir.model.fields,help:transport_trade.field_transport_trade_operation__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome, por ejemplo, fa-tasks"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__has_message
+msgid "Has Message"
+msgstr "Tiene mensajes"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__house_transport_reference
+msgid "House transport reference"
+msgstr "Referencia del documento de transporte House"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__id
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container_type__id
+#: model:ir.model.fields,field_description:transport_trade.field_transport_order__id
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__id
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trip__id
+msgid "ID"
+msgstr "ID"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: transport_trade
+#: model:ir.model.fields,help:transport_trade.field_transport_trade_operation__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono que indica una actividad con excepción."
+
+#. module: transport_trade
+#: model:ir.model.fields,help:transport_trade.field_transport_trade_operation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los nuevos mensajes requieren su atención."
+
+#. module: transport_trade
+#: model:ir.model.fields,help:transport_trade.field_transport_trade_operation__message_has_error
+#: model:ir.model.fields,help:transport_trade.field_transport_trade_operation__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: transport_trade
+#: model:ir.model.fields.selection,name:transport_trade.selection__transport_trade_operation__operation_kind__import
+msgid "Import"
+msgstr "Importación"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__write_uid
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container_type__write_uid
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__write_date
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container_type__write_date
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__master_transport_reference
+msgid "Master transport reference"
+msgstr "Referencia del documento de transporte Master"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega de mensajes"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container_type__name
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la próxima actividad"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la próxima actividad"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la próxima actividad"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__notes
+msgid "Notes"
+msgstr "Notas"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__number
+msgid "Number"
+msgstr "Número"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: transport_trade
+#: model:ir.model.fields,help:transport_trade.field_transport_trade_operation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: transport_trade
+#: model:ir.model.fields,help:transport_trade.field_transport_trade_operation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__operation_kind
+msgid "Operation Kind"
+msgstr "Tipo de operación"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__planned_date
+msgid "Planned Date"
+msgstr "Fecha planificada"
+
+#. module: transport_trade
+#: model_terms:ir.ui.view,arch_db:transport_trade.transport_order_view_form_trade
+msgid "References"
+msgstr "Referencias"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__seal_number
+msgid "Seal Number"
+msgstr "Número de sello"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container_type__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__shipping_line
+msgid "Shipping Line"
+msgstr "Naviera"
+
+#. module: transport_trade
+#: model:ir.model.fields,help:transport_trade.field_transport_trade_operation__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Estado según las actividades\nVencida: la fecha límite ya pasó\nHoy: la fecha de la actividad es hoy\nPlanificada: actividades futuras."
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_order__trade_terminal_partner_id
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__terminal_partner_id
+msgid "Terminal / Port"
+msgstr "Terminal / puerto"
+
+#. module: transport_trade
+#: model:ir.model.constraint,message:transport_trade.constraint_transport_container_number_operation_unique
+msgid "The container number must be unique within the trade operation."
+msgstr "El número de contenedor debe ser único dentro de la operación de comercio exterior."
+
+#. module: transport_trade
+#: model:ir.model.constraint,message:transport_trade.constraint_transport_container_type_code_company_unique
+msgid "The container type code must be unique per company."
+msgstr "El código del tipo de contenedor debe ser único por empresa."
+
+#. module: transport_trade
+#. odoo-python
+#: code:addons/transport_trade/models/transport_trade.py:0
+msgid ""
+"The trade operation must have the same import or export type as the order."
+msgstr "La operación de comercio exterior debe tener el mismo tipo de importación o exportación que la orden."
+
+#. module: transport_trade
+#: model_terms:ir.ui.view,arch_db:transport_trade.transport_order_view_form_trade
+msgid "Trade"
+msgstr "Comercio exterior"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_container__trade_operation_id
+#: model:ir.model.fields,field_description:transport_trade.field_transport_order__trade_operation_id
+#: model_terms:ir.ui.view,arch_db:transport_trade.transport_trade_operation_view_form
+msgid "Trade Operation"
+msgstr "Operación de comercio exterior"
+
+#. module: transport_trade
+#: model:ir.actions.act_window,name:transport_trade.transport_trade_operation_action
+#: model:ir.ui.menu,name:transport_trade.transport_menu_trade_operations
+msgid "Trade Operations"
+msgstr "Operaciones de comercio exterior"
+
+#. module: transport_trade
+#: model:ir.model,name:transport_trade.model_transport_container
+msgid "Transport Container"
+msgstr "Contenedor de transporte"
+
+#. module: transport_trade
+#: model:ir.model,name:transport_trade.model_transport_container_type
+msgid "Transport Container Type"
+msgstr "Tipo de contenedor de transporte"
+
+#. module: transport_trade
+#: model:ir.model,name:transport_trade.model_transport_order
+msgid "Transport Order"
+msgstr "Orden de transporte"
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__order_ids
+#: model_terms:ir.ui.view,arch_db:transport_trade.transport_trade_operation_view_form
+msgid "Transport Orders"
+msgstr "Órdenes de transporte"
+
+#. module: transport_trade
+#: model:ir.model,name:transport_trade.model_transport_trade_operation
+msgid "Transport Trade Operation"
+msgstr "Operación de comercio exterior de transporte"
+
+#. module: transport_trade
+#: model:ir.model,name:transport_trade.model_transport_trip
+msgid "Transport Trip"
+msgstr "Viaje de transporte"
+
+#. module: transport_trade
+#: model:ir.model.fields,help:transport_trade.field_transport_trade_operation__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad con excepción en el registro."
+
+#. module: transport_trade
+#: model:ir.model.fields,field_description:transport_trade.field_transport_trade_operation__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: transport_trade
+#: model:ir.model.fields,help:transport_trade.field_transport_trade_operation__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicaciones del sitio web"
+

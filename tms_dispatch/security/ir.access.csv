@@ -1,0 +1,38 @@
+id,name,model_id,group_id/id,operation,domain
+access_trip_planner,Trip planner,tms.trip,tms_core.tms_group_planner,cru,
+access_trip_dispatcher,Trip dispatcher,tms.trip,tms_core.tms_group_dispatcher,ru,
+access_trip_commercial,Trip commercial read,tms.trip,tms_core.tms_group_commercial,r,
+access_trip_operations,Trip operations read,tms.trip,tms_core.tms_group_operations,r,
+rule_trip_company,Trip company,tms.trip,,crud,"[('company_id', 'in', company_ids)]"
+access_trip_leg_planner,Trip leg planner,tms.trip.leg,tms_core.tms_group_planner,crud,
+rule_trip_leg_company,Trip leg company,tms.trip.leg,,crud,"[('company_id', 'in', company_ids)]"
+access_trip_stop_planner,Trip stop planner,tms.trip.stop,tms_core.tms_group_planner,crud,
+rule_trip_stop_company,Trip stop company,tms.trip.stop,,crud,"[('company_id', 'in', company_ids)]"
+access_load_planner,Load planner,tms.load,tms_core.tms_group_planner,crud,
+rule_load_company,Load company,tms.load,,crud,"[('company_id', 'in', company_ids)]"
+access_load_line_planner,Load line planner,tms.load.line,tms_core.tms_group_planner,crud,
+rule_load_line_company,Load line company,tms.load.line,,crud,"[('company_id', 'in', company_ids)]"
+access_resource_assignment_planner,Resource assignment planner,tms.resource.assignment,tms_core.tms_group_planner,cru,
+access_operational_assignment_commercial,Operational assignment commercial read,tms.resource.assignment,tms_core.tms_group_commercial,r,
+access_operational_assignment_operations,Operational assignment operations read,tms.resource.assignment,tms_core.tms_group_operations,r,
+rule_resource_assignment_company,Resource assignment company,tms.resource.assignment,,crud,"[('company_id', 'in', company_ids)]"
+access_vehicle_availability_planner,Vehicle availability planner,tms.vehicle.availability,tms_core.tms_group_planner,crud,
+rule_vehicle_availability_company,Vehicle availability company,tms.vehicle.availability,,crud,"[('company_id', 'in', company_ids)]"
+access_driver_availability_planner,Driver availability planner,tms.driver.availability,tms_core.tms_group_planner,crud,
+rule_driver_availability_company,Driver availability company,tms.driver.availability,,crud,"[('company_id', 'in', company_ids)]"
+access_dispatch_plan_dispatcher,Dispatch plan dispatcher,tms.dispatch.plan,tms_core.tms_group_dispatcher,cru,
+rule_dispatch_plan_company,Dispatch plan company,tms.dispatch.plan,,crud,"[('company_id', 'in', company_ids)]"
+rule_transport_guide_commercial_account,Transport guide commercial account,tms.transport.guide,tms_core.tms_group_commercial,r,"[('service_order_id.account_manager_id', '=', user.id)]"
+access_transport_guide_operations,Transport guide operations,tms.transport.guide,tms_core.tms_group_operations,r,
+access_transport_guide_planner,Transport guide planner,tms.transport.guide,tms_core.tms_group_planner,cru,
+rule_transport_guide_commercial_account_1,Transport guide commercial account,tms.transport.guide,tms_core.tms_group_manager,crud,"[('service_order_id.account_manager_id', '=', user.id)]"
+rule_transport_guide_company,Transport guide company,tms.transport.guide,,crud,"[('company_id', 'in', company_ids)]"
+access_dock_dispatcher,Dock dispatcher,tms.dock,tms_core.tms_group_dispatcher,cru,
+access_dock_manager,Dock manager,tms.dock,tms_core.tms_group_manager,crud,
+rule_dock_company,Dock company,tms.dock,,crud,"[('company_id', 'in', company_ids)]"
+access_dock_appointment_dispatcher,Dock appointment dispatcher,tms.dock.appointment,tms_core.tms_group_dispatcher,cru,
+access_dock_appointment_operations,Dock appointment operations,tms.dock.appointment,tms_core.tms_group_operations,cru,
+rule_dock_appointment_company,Dock appointment company,tms.dock.appointment,,crud,"[('company_id', 'in', company_ids)]"
+access_yard_visit_operations,Yard visit operations,tms.yard.visit,tms_core.tms_group_operations,cru,
+access_yard_visit_manager,Yard visit manager,tms.yard.visit,tms_core.tms_group_manager,crud,
+rule_yard_visit_company,Yard visit company,tms.yard.visit,,crud,"[('company_id', 'in', company_ids)]"

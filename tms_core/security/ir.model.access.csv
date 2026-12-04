@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tms_branch_manager,TMS branch manager,model_tms_branch,tms_group_manager,1,1,1,0
+access_tms_service_level_manager,TMS service level manager,model_tms_service_level,tms_group_manager,1,1,1,0
+access_tms_request_commercial,TMS request commercial,model_tms_service_request,tms_group_commercial,1,1,1,0
+access_tms_request_manager,TMS request manager,model_tms_service_request,tms_group_manager,1,1,1,1
+access_tms_request_service_commercial,TMS request service commercial,model_tms_service_request_service,tms_group_commercial,1,1,1,0
+access_tms_request_service_manager,TMS request service manager,model_tms_service_request_service,tms_group_manager,1,1,1,1
+access_tms_outbox_admin,TMS outbox admin,model_tms_integration_outbox,tms_group_administrator,1,1,1,1

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_carrier_service_order" model="mail.template">
+        <field name="name">TMS: Orden de servicio al proveedor</field>
+        <field name="model_id" ref="model_tms_carrier_service_order"/>
+        <field name="subject">Orden de servicio {{ object.name }} - {{ object.service_order_id.name }}</field>
+        <field name="email_from">{{ object.company_id.email or user.email_formatted }}</field>
+        <field name="email_to">{{ object.provider_id.email }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Estimado proveedor <t t-out="object.provider_id.display_name"/>,</p>
+                <p>Farletza le envía la orden de servicio <strong t-out="object.name"/>.</p>
+                <ul>
+                    <li>Servicio TMS: <t t-out="object.service_order_id.name"/></li>
+                    <li>Origen: <t t-out="object.service_order_id.origin_id.display_name"/></li>
+                    <li>Destino: <t
+                            t-out="object.service_order_id.destination_id.display_name"/></li>
+                    <li>Inicio planificado: <t t-out="object.service_order_id.planned_start"/></li>
+                    <li>Fin planificado: <t t-out="object.service_order_id.planned_end"/></li>
+                </ul>
+                <p>Por favor confirme la recepción y continúe con el registro de la orden.</p>
+            </div>
+        </field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+    <record id="mail_template_carrier_order_accepted" model="mail.template">
+        <field name="name">TMS: Proveedor acepta orden</field>
+        <field name="model_id" ref="model_tms_carrier_service_order"/>
+        <field name="subject">Orden {{ object.name }} aceptada por {{ object.provider_id.display_name }}</field>
+        <field name="email_from">{{ object.company_id.email or user.email_formatted }}</field>
+        <field name="email_to">{{ object.service_order_id.account_manager_id.email }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>El proveedor <strong t-out="object.provider_id.display_name"/> aceptó la orden
+                    <strong t-out="object.name"/>.</p>
+                <p>Orden de trabajo del proveedor:
+                    <strong t-out="object.provider_work_order_reference"/>.</p>
+                <p t-if="object.provider_response_note">
+                    Observación: <t t-out="object.provider_response_note"/>
+                </p>
+            </div>
+        </field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+    <record id="mail_template_carrier_order_rejected" model="mail.template">
+        <field name="name">TMS: Proveedor rechaza orden</field>
+        <field name="model_id" ref="model_tms_carrier_service_order"/>
+        <field name="subject">Orden {{ object.name }} rechazada por {{ object.provider_id.display_name }}</field>
+        <field name="email_from">{{ object.company_id.email or user.email_formatted }}</field>
+        <field name="email_to">{{ object.service_order_id.account_manager_id.email }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>El proveedor <strong t-out="object.provider_id.display_name"/> no acepta la orden
+                    <strong t-out="object.name"/>.</p>
+                <p>Motivo: <t t-out="object.rejection_reason"/></p>
+                <p>El servicio volvió a la bandeja de búsqueda de proveedor.</p>
+            </div>
+        </field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+    <record id="mail_template_carrier_resources_assigned" model="mail.template">
+        <field name="name">TMS: Recursos asignados por proveedor</field>
+        <field name="model_id" ref="model_tms_carrier_service_order"/>
+        <field name="subject">Recursos asignados para {{ object.name }}</field>
+        <field name="email_from">{{ object.company_id.email or user.email_formatted }}</field>
+        <field name="email_to">{{ object.service_order_id.account_manager_id.email }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>El proveedor <strong t-out="object.provider_id.display_name"/>
+                    asignó recursos para la orden <strong t-out="object.name"/>.</p>
+                <ul>
+                    <li>Vehículo:
+                        <t t-out="object.resource_assignment_id.vehicle_id.vehicle_id.display_name"/></li>
+                    <li>Conductor:
+                        <t t-out="object.resource_assignment_id.driver_id.display_name"/></li>
+                    <li>Inicio: <t t-out="object.planned_start"/></li>
+                    <li>Fin: <t t-out="object.planned_end"/></li>
+                </ul>
+            </div>
+        </field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+    <record id="mail_template_carrier_documents_sent" model="mail.template">
+        <field name="name">TMS: Documentación enviada por proveedor</field>
+        <field name="model_id" ref="model_tms_carrier_service_order"/>
+        <field name="subject">Documentación del proveedor para {{ object.name }}</field>
+        <field name="email_from">{{ object.company_id.email or user.email_formatted }}</field>
+        <field name="email_to">{{ object.service_order_id.account_manager_id.email }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>El proveedor <strong t-out="object.provider_id.display_name"/>
+                    envió la documentación de la orden <strong t-out="object.name"/>.</p>
+                <p>Los archivos se encuentran adjuntos y registrados en el TMS.</p>
+            </div>
+        </field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+</odoo>

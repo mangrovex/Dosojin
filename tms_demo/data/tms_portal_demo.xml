@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tms_core.partner_demo_customer" model="res.partner">
+        <field name="tms_portal_show_orders" eval="True"/>
+        <field name="tms_portal_show_requests" eval="True"/>
+        <field name="tms_portal_show_quotations" eval="True"/>
+        <field name="tms_portal_show_events" eval="True"/>
+        <field name="tms_portal_show_incidents" eval="True"/>
+        <field name="tms_portal_show_pod" eval="True"/>
+    </record>
+    <record id="user_carrier_portal_demo" model="res.users">
+        <field name="name">Portal Transportista Demo</field>
+        <field name="login">transportista.demo@farletza.local</field>
+        <field name="password">demo</field>
+        <field name="partner_id" ref="tms_carrier.partner_demo_carrier"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_portal')])]"/>
+    </record>
+</odoo>

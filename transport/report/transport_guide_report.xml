@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_operational_guide_document">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="guide"><t t-set="order" t-value="guide.order_id"/><t t-call="web.external_layout"><div class="page">
+            <h2>GUÍA DE TRANSPORTE <span t-field="guide.name"/></h2>
+            <p><strong>Documento operativo interno. Sin integración con el SRI.</strong></p>
+            <table class="table table-sm table-bordered"><tbody>
+                <tr><th>Orden</th><td><span t-field="order.name"/></td><th>Fecha programada</th><td><span t-field="guide.planned_start"/></td></tr>
+                <tr><th>Cliente</th><td><span t-field="guide.customer_id"/></td><th>Operación</th><td><span t-field="order.operation_kind"/> / <span t-field="order.international_transport_mode"/></td></tr>
+                <tr><th>Origen</th><td><span t-field="guide.origin_location_id"/></td><th>Destino</th><td><span t-field="guide.destination_location_id"/></td></tr>
+                <tr><th>Conductor</th><td><span t-field="guide.driver_name"/></td><th>Identificación</th><td><span t-field="guide.driver_identification"/></td></tr>
+                <tr><th>Placa</th><td><span t-field="guide.vehicle_plate"/></td><th>Transportista</th><td><span t-field="guide.carrier_id"/></td></tr>
+                <tr><th>Referencia cliente</th><td><span t-field="order.customer_reference"/></td><th>Referencia externa</th><td><span t-field="order.external_reference"/></td></tr>
+            </tbody></table>
+            <h4>Acceso y coordinación</h4><table class="table table-sm table-bordered"><tbody>
+                <tr><th>Horario origen</th><td><span t-field="guide.origin_location_id.operating_hours"/></td><th>Horario destino</th><td><span t-field="guide.destination_location_id.operating_hours"/></td></tr>
+                <tr><th>Restricciones origen</th><td><span t-field="guide.origin_location_id.route_restrictions"/></td><th>Restricciones destino</th><td><span t-field="guide.destination_location_id.route_restrictions"/></td></tr>
+            </tbody></table>
+            <h4>Carga</h4><table class="table table-sm table-bordered"><thead><tr><th>Descripción</th><th>Bultos</th><th>Peso (kg)</th><th>Referencia</th></tr></thead><tbody>
+                <tr t-foreach="order.cargo_ids" t-as="cargo"><td><span t-field="cargo.description"/></td><td><span t-field="cargo.package_qty"/> <span t-field="cargo.package_uom"/></td><td><span t-field="cargo.weight"/></td><td><span t-field="cargo.reference"/></td></tr>
+            </tbody></table>
+            <h4>Servicios contratados</h4><ul><li t-foreach="order.service_line_ids" t-as="service"><span t-field="service.description"/> — <span t-field="service.quantity"/> <span t-field="service.product_uom_id"/></li></ul>
+            <h4>Observaciones operativas</h4><p t-field="order.notes"/>
+            <div style="margin-top:50px; display:flex; justify-content:space-between;"><div style="width:45%; border-top:1px solid #000; text-align:center;">Control de llegada</div><div style="width:45%; border-top:1px solid #000; text-align:center;">Control de salida</div></div>
+        </div></t></t></t>
+    </template>
+    <record id="action_report_operational_guide" model="ir.actions.report">
+        <field name="name">Operational Transport Guide</field><field name="model">transport.operational.guide</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">transport.report_operational_guide_document</field>
+        <field name="binding_model_id" ref="model_transport_operational_guide"/><field name="binding_type">report</field><field name="print_report_name">'Guia_Operativa_%s' % object.name</field>
+    </record>
+</odoo>

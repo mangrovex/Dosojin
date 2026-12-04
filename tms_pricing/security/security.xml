@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_rate_card_company" model="ir.rule">
+        <field name="name">Rate card company</field>
+        <field name="model_id" ref="model_tms_rate_card"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_quote_company" model="ir.rule">
+        <field name="name">Quote company</field>
+        <field name="model_id" ref="model_tms_quote"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_rate_rule_company" model="ir.rule">
+        <field name="name">Rate rule company</field>
+        <field name="model_id" ref="model_tms_rate_rule"/>
+        <field name="domain_force">[('rate_card_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_rate_card_product_company" model="ir.rule">
+        <field name="name">Rate card product company</field>
+        <field name="model_id" ref="model_tms_rate_card_product"/>
+        <field name="domain_force">[('rate_card_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_rate_condition_company" model="ir.rule">
+        <field name="name">Rate condition company</field>
+        <field name="model_id" ref="model_tms_rate_condition"/>
+        <field name="domain_force">[
+            ('rate_rule_id.rate_card_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_rate_surcharge_company" model="ir.rule">
+        <field name="name">Rate surcharge company</field>
+        <field name="model_id" ref="model_tms_rate_surcharge"/>
+        <field name="domain_force">[('rate_card_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_quote_option_company" model="ir.rule">
+        <field name="name">Quote option company</field>
+        <field name="model_id" ref="model_tms_quote_option"/>
+        <field name="domain_force">[('quote_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

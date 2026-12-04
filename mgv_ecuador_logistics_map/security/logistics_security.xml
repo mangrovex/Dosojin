@@ -1,0 +1,35 @@
+<odoo>
+    <data>
+
+        <!-- Module Category -->
+        <record id="module_category_ecuador_logistics" model="ir.module.category">
+            <field name="name">Ecuador Logistics</field>
+            <field name="description">Access rights for Ecuador Logistics Map module</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <record id="groups_ecuador_logistics_privilege" model="res.groups.privilege">
+            <field name="name">Mapa log&#237;stico</field>
+            <field name="category_id" ref="module_category_ecuador_logistics"/>
+        </record>
+
+        <!-- User Group -->
+        <record id="group_logistics_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="privilege_id" ref="groups_ecuador_logistics_privilege"/>
+            <field name="sequence">10</field>
+            <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+            <field name="comment">Can view logistics map and deliveries</field>
+        </record>
+
+        <!-- Manager Group -->
+        <record id="group_logistics_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="privilege_id" ref="groups_ecuador_logistics_privilege"/>
+            <field name="sequence">20</field>
+            <field name="implied_ids" eval="[(4, ref('group_logistics_user'))]"/>
+            <field name="comment">Full access to logistics map configuration</field>
+        </record>
+
+        </data>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Extend Stock Warehouse Form View -->
+    <record id="view_stock_warehouse_form_ecuador" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.mexico</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="ecuador_province_id"/>
+                <field name="show_on_map"/>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="latitude" groups="base.group_no_one"/>
+                <field name="longitude" groups="base.group_no_one"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend Stock Warehouse Tree View -->
+    <record id="view_stock_warehouse_tree_ecuador" model="ir.ui.view">
+        <field name="name">stock.warehouse.tree.mexico</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="ecuador_province_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend Stock Warehouse Search View -->
+    <record id="view_stock_warehouse_search_ecuador" model="ir.ui.view">
+        <field name="name">stock.warehouse.search.mexico</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.stock_warehouse_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[last()]" position="after">
+                <separator/>
+                <filter string="Show on Map" name="filter_show_map"
+                        domain="[('show_on_map', '=', True)]"/>
+                <separator/>
+                <filter string="Ecuadorian Province" name="group_province"
+                        context="{'group_by': 'ecuador_province_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

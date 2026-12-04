@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_freight_audit,Freight audit,model_tms_freight_audit,tms_core.tms_group_freight_auditor,1,1,1,0
+access_freight_audit_line,Freight audit line,model_tms_freight_audit_line,tms_core.tms_group_freight_auditor,1,1,1,1
+access_freight_discrepancy,Freight discrepancy,model_tms_freight_discrepancy,tms_core.tms_group_freight_auditor,1,1,1,0

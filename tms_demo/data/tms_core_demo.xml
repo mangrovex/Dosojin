@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="partner_demo_customer" model="res.partner">
+        <field name="name">Alimentos del Pacífico S.A. (Demo)</field>
+        <field name="vat">0999999999001</field>
+        <field name="email">logistica.demo@example.com</field>
+        <field name="phone">+593 4 600 1000</field>
+        <field name="is_company" eval="True"/>
+        <field name="customer_rank">1</field>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="partner_demo_origin_guayaquil" model="res.partner">
+        <field name="name">Centro de Distribución Guayaquil (Demo)</field>
+        <field name="street">Av. Carlos Julio Arosemena</field>
+        <field name="city">Guayaquil</field>
+    </record>
+    <record id="partner_demo_destination_quito" model="res.partner">
+        <field name="name">Centro de Distribución Quito (Demo)</field>
+        <field name="street">Av. Galo Plaza Lasso</field>
+        <field name="city">Quito</field>
+    </record>
+    <record id="partner_demo_destination_cuenca" model="res.partner">
+        <field name="name">Centro de Distribución Cuenca (Demo)</field>
+        <field name="street">Parque Industrial</field>
+        <field name="city">Cuenca</field>
+    </record>
+
+    <record id="branch_guayaquil" model="tms.branch">
+        <field name="name">Sucursal Guayaquil (Demo)</field>
+        <field name="code">DEMO-GYE</field>
+    </record>
+    <record id="service_level_standard" model="tms.service.level">
+        <field name="name">Estándar 48 horas (Demo)</field>
+        <field name="code">DEMO-STD48</field>
+        <field name="target_hours">48</field>
+        <field name="minimum_margin_percentage">12</field>
+    </record>
+
+    <record id="request_demo" model="tms.service.request">
+        <field name="partner_id" ref="partner_demo_customer"/>
+        <field name="contact_id" ref="partner_demo_customer"/>
+        <field name="branch_id" ref="branch_guayaquil"/>
+        <field name="account_manager_id" ref="base.user_admin"/>
+        <field name="source">portal</field>
+        <field name="customer_reference">DEMO-SOL-001</field>
+        <field name="state">converted</field>
+    </record>
+
+    <record id="order_demo_scheduled" model="sale.order">
+        <field name="branch_id" ref="branch_guayaquil"/>
+        <field name="partner_id" ref="partner_demo_customer"/>
+        <field name="contact_id" ref="partner_demo_customer"/>
+        <field name="request_id" ref="request_demo"/>
+        <field name="operation_type">distribution</field>
+        <field name="cargo_mode">loose</field>
+        <field name="service_type">dedicated</field>
+        <field name="origin_id" ref="partner_demo_origin_guayaquil"/>
+        <field name="destination_id" ref="partner_demo_destination_quito"/>
+        <field name="planned_start" eval="datetime.now() + relativedelta(days=2)"/>
+        <field name="planned_end" eval="datetime.now() + relativedelta(days=3)"/>
+        <field name="service_level_id" ref="service_level_standard"/>
+        <field name="sale_amount">1450</field>
+        <field name="estimated_cost">1080</field>
+        <field name="tms_state">assigned</field>
+    </record>
+    <record id="order_demo_running" model="sale.order">
+        <field name="branch_id" ref="branch_guayaquil"/>
+        <field name="partner_id" ref="partner_demo_customer"/>
+        <field name="operation_type">distribution</field>
+        <field name="cargo_mode">loose</field>
+        <field name="service_type">express</field>
+        <field name="origin_id" ref="partner_demo_origin_guayaquil"/>
+        <field name="destination_id" ref="partner_demo_destination_cuenca"/>
+        <field name="planned_start" eval="datetime.now() - relativedelta(hours=4)"/>
+        <field name="planned_end" eval="datetime.now() + relativedelta(hours=5)"/>
+        <field name="actual_start" eval="datetime.now() - relativedelta(hours=3)"/>
+        <field name="sale_amount">980</field>
+        <field name="estimated_cost">720</field>
+        <field name="tms_state">in_transit</field>
+    </record>
+    <record id="order_demo_completed" model="sale.order">
+        <field name="branch_id" ref="branch_guayaquil"/>
+        <field name="partner_id" ref="partner_demo_customer"/>
+        <field name="operation_type">warehouse_to_warehouse</field>
+        <field name="cargo_mode">loose</field>
+        <field name="service_type">dedicated</field>
+        <field name="origin_id" ref="partner_demo_origin_guayaquil"/>
+        <field name="destination_id" ref="partner_demo_destination_quito"/>
+        <field name="planned_start" eval="datetime.now() - relativedelta(days=3)"/>
+        <field name="planned_end" eval="datetime.now() - relativedelta(days=2)"/>
+        <field name="actual_start" eval="datetime.now() - relativedelta(days=3, hours=-1)"/>
+        <field name="actual_end" eval="datetime.now() - relativedelta(days=2, hours=1)"/>
+        <field name="sale_amount">1320</field>
+        <field name="estimated_cost">990</field>
+        <field name="actual_cost">970</field>
+        <field name="tms_state">completed</field>
+    </record>
+    <record id="order_demo_delayed" model="sale.order">
+        <field name="branch_id" ref="branch_guayaquil"/>
+        <field name="partner_id" ref="partner_demo_customer"/>
+        <field name="operation_type">last_mile</field>
+        <field name="cargo_mode">loose</field>
+        <field name="service_type">consolidated</field>
+        <field name="origin_id" ref="partner_demo_origin_guayaquil"/>
+        <field name="destination_id" ref="partner_demo_destination_cuenca"/>
+        <field name="planned_start" eval="datetime.now() - relativedelta(days=1)"/>
+        <field name="planned_end" eval="datetime.now() - relativedelta(hours=2)"/>
+        <field name="sale_amount">640</field>
+        <field name="estimated_cost">470</field>
+        <field name="tms_state">to_plan</field>
+    </record>
+</odoo>

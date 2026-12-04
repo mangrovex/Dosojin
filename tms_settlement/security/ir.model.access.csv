@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_settlement,Settlement,model_tms_settlement,tms_core.tms_group_settlement,1,1,1,0
+access_settlement_line,Settlement line,model_tms_settlement_line,tms_core.tms_group_settlement,1,1,1,1

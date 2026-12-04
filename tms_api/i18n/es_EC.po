@@ -1,0 +1,447 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tms_api
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-25 15:32+0000\n"
+"PO-Revision-Date: 2026-09-25 15:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__message_needaction
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__active
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__activity_ids
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__activity_exception_decoration
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__activity_state
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__activity_state
+msgid "Activity State"
+msgstr "Estado de actividad"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__activity_type_icon
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__message_attachment_count
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__company_id
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__company_id
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__company_id
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__correlation_id
+msgid "Correlation"
+msgstr "Correlación"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__create_uid
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__create_uid
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__create_uid
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__create_date
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__create_date
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__create_date
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: tms_api
+#: model:ir.model,name:tms_api.model_tms_api_credential
+msgid "Credencial API TMS"
+msgstr ""
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__credential_id
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__credential_id
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__credential_id
+msgid "Credential"
+msgstr "Credencial"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__display_name
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__display_name
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__display_name
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__duration_ms
+msgid "Duration Ms"
+msgstr "Duración (ms)"
+
+#. module: tms_api
+#: model:ir.model.constraint,message:tms_api.constraint_tms_api_credential_token_hash_unique
+msgid "El hash del token debe ser único."
+msgstr ""
+
+#. module: tms_api
+#. odoo-python
+#: code:addons/tms_api/models/api.py:0
+msgid "El webhook debe usar HTTPS."
+msgstr ""
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__endpoint
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__endpoint
+msgid "Endpoint"
+msgstr "Punto de conexión"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__error_code
+msgid "Error Code"
+msgstr "Código de error"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__event_codes
+msgid "Event Codes"
+msgstr "Códigos de evento"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__message_follower_ids
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__message_partner_ids
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: tms_api
+#: model:ir.model.fields,help:tms_api.field_tms_api_credential__activity_type_icon
+#: model:ir.model.fields,help:tms_api.field_tms_webhook_subscription__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome; p. ej., fa-tasks"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__has_message
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__id
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__id
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__id
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__id
+msgid "ID"
+msgstr ""
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__activity_exception_icon
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: tms_api
+#: model:ir.model.fields,help:tms_api.field_tms_api_credential__activity_exception_icon
+#: model:ir.model.fields,help:tms_api.field_tms_webhook_subscription__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad con excepción."
+
+#. module: tms_api
+#: model:ir.model,name:tms_api.model_tms_api_idempotency
+msgid "Idempotencia API TMS"
+msgstr ""
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__idempotency_key
+msgid "Idempotency Key"
+msgstr "Clave de idempotencia"
+
+#. module: tms_api
+#: model:ir.model.fields,help:tms_api.field_tms_api_credential__message_needaction
+#: model:ir.model.fields,help:tms_api.field_tms_webhook_subscription__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los mensajes nuevos requieren su atención."
+
+#. module: tms_api
+#: model:ir.model.fields,help:tms_api.field_tms_api_credential__message_has_error
+#: model:ir.model.fields,help:tms_api.field_tms_api_credential__message_has_sms_error
+#: model:ir.model.fields,help:tms_api.field_tms_webhook_subscription__message_has_error
+#: model:ir.model.fields,help:tms_api.field_tms_webhook_subscription__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__message_is_follower
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__key
+msgid "Key"
+msgstr "Clave"
+
+#. module: tms_api
+#. odoo-python
+#: code:addons/tms_api/models/api.py:0
+#: model:ir.model.constraint,message:tms_api.constraint_tms_api_idempotency_key_unique
+msgid "La clave de idempotencia ya fue utilizada en este endpoint."
+msgstr ""
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__last_request_at
+msgid "Last Request At"
+msgstr "Última solicitud el"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__write_uid
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__write_uid
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__write_uid
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__write_date
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__write_date
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__write_date
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: tms_api
+#: model:ir.model,name:tms_api.model_tms_api_log
+msgid "Log API TMS"
+msgstr "Registro de API TMS"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__message_has_error
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega de mensajes"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__message_ids
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__method
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__method
+msgid "Method"
+msgstr "Método"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__my_activity_date_deadline
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Mi fecha límite de actividad"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__name
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__activity_calendar_event_id
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Próximo evento de calendario de actividad"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__activity_date_deadline
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Próxima fecha límite de actividad"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__activity_summary
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__activity_summary
+msgid "Next Activity Summary"
+msgstr "Próximo resumen de actividad"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__activity_type_id
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__activity_type_id
+msgid "Next Activity Type"
+msgstr "Próximo tipo de actividad"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__message_needaction_counter
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__message_has_error_counter
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: tms_api
+#: model:ir.model.fields,help:tms_api.field_tms_api_credential__message_needaction_counter
+#: model:ir.model.fields,help:tms_api.field_tms_webhook_subscription__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren acción"
+
+#. module: tms_api
+#: model:ir.model.fields,help:tms_api.field_tms_api_credential__message_has_error_counter
+#: model:ir.model.fields,help:tms_api.field_tms_webhook_subscription__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__rate_limit_per_minute
+msgid "Rate Limit Per Minute"
+msgstr "Límite de solicitudes por minuto"
+
+#. module: tms_api
+#. odoo-python
+#: code:addons/tms_api/models/api.py:0
+msgid "Rate limit exceeded."
+msgstr "Se excedió el límite de solicitudes."
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__request_at
+msgid "Request At"
+msgstr "Solicitud realizada el"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__request_hash
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__request_hash
+msgid "Request Hash"
+msgstr "Hash de solicitud"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__response_payload
+msgid "Response Payload"
+msgstr "Carga útil de respuesta"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__activity_user_id
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__message_has_sms_error
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__scope_codes
+msgid "Scope Codes"
+msgstr "Códigos de alcance"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__secret_hash
+msgid "Secret Hash"
+msgstr "Hash secreto"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_idempotency__status_code
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_log__status_code
+msgid "Status Code"
+msgstr "Código de estado"
+
+#. module: tms_api
+#: model:ir.model.fields,help:tms_api.field_tms_api_credential__activity_state
+#: model:ir.model.fields,help:tms_api.field_tms_webhook_subscription__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado basado en actividades\n"
+"Atrasado: la fecha límite ya pasó\n"
+"Hoy: la fecha de actividad es hoy\n"
+"Planificado: actividades futuras."
+
+#. module: tms_api
+#: model:ir.model,name:tms_api.model_tms_webhook_subscription
+msgid "Suscripción webhook TMS"
+msgstr ""
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__target_url
+msgid "Target Url"
+msgstr "URL de destino"
+
+#. module: tms_api
+#. odoo-python
+#: code:addons/tms_api/models/api.py:0
+msgid "Token API generado"
+msgstr ""
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__token_hash
+msgid "Token Hash"
+msgstr "Hash del token"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__token_hint
+msgid "Token Hint"
+msgstr "Indicio del token"
+
+#. module: tms_api
+#: model:ir.model.fields,help:tms_api.field_tms_api_credential__activity_exception_decoration
+#: model:ir.model.fields,help:tms_api.field_tms_webhook_subscription__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad con excepción en el registro."
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: tms_api
+#: model:ir.model.fields,field_description:tms_api.field_tms_api_credential__website_message_ids
+#: model:ir.model.fields,field_description:tms_api.field_tms_webhook_subscription__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: tms_api
+#: model:ir.model.fields,help:tms_api.field_tms_api_credential__website_message_ids
+#: model:ir.model.fields,help:tms_api.field_tms_webhook_subscription__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicaciones del sitio web"

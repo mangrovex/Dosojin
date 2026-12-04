@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_settlement_list" model="ir.ui.view">
+        <field name="name">tms.settlement.list</field>
+        <field name="model">tms.settlement</field>
+        <field name="arch" type="xml"><list><field name="name"/><field
+                name="service_order_id"/><field name="trip_id"/><field name="carrier_id"/><field
+                name="gross_amount"/><field name="deduction_amount"/><field
+                name="amount_total"/><field name="state" widget="badge"/></list></field>
+    </record>
+    <record id="view_settlement_form" model="ir.ui.view">
+        <field name="name">tms.settlement.form</field>
+        <field name="model">tms.settlement</field>
+        <field name="arch" type="xml"><form><header><button name="action_approve" type="object"
+                                                            string="Aprobar" class="btn-success"
+                                                            invisible="state not in ('draft','review')"/><button
+                name="action_mark_purchase_created" type="object" string="Validar compra"
+                invisible="state != 'approved'"/><button name="action_mark_billed" type="object"
+                                                         string="Validar factura"
+                                                         invisible="state != 'purchase_created'"/><field
+                name="state" widget="statusbar"/></header><sheet><group><group><field
+                name="name"/><field name="service_order_id"/><field name="trip_id"/><field
+                name="carrier_id"/><field name="freight_audit_id"/></group><group><field
+                name="purchase_order_id"/><field name="vendor_bill_id"/><field
+                name="analytic_account_id"/><field name="gross_amount"/><field
+                name="deduction_amount"/><field name="amount_total"/></group></group><field
+                name="line_ids"><list editable="bottom"><field name="sequence"
+                                                               widget="handle"/><field
+                name="concept_type"/><field name="name"/><field name="effect"/><field
+                name="amount"/><field name="approved"/><field
+                name="evidence_attachment_id"/></list></field></sheet><chatter/></form></field>
+    </record>
+    <record id="action_settlements" model="ir.actions.act_window">
+        <field name="name">Liquidaciones</field>
+        <field name="res_model">tms.settlement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_settlements" name="Liquidaciones" parent="tms_core.menu_tms_financial_control"
+              action="action_settlements" sequence="20"
+              groups="tms_core.tms_group_settlement"/>
+    <record id="view_carrier_service_order_execution_settlement" model="ir.ui.view">
+        <field name="name">tms.carrier.service.order.execution.settlement</field>
+        <field name="model">tms.carrier.service.order</field>
+        <field name="inherit_id" ref="tms_execution.view_carrier_service_order_provider_execution"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='completion_pod_id']" position="after">
+                <field name="execution_freight_audit_id"/>
+                <field name="execution_settlement_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

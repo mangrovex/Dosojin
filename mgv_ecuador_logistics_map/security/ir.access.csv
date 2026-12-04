@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+ecuador_province_rule_manager,Ecuador Province: Manager Full Access,ecuador.province,mgv_ecuador_logistics_map.group_logistics_manager,crud,
+ecuador_province_rule_read,Ecuador Province: Read All,ecuador.province,stock.group_stock_user,r,

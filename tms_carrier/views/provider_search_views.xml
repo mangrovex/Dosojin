@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tms_carrier_search_wizard_form" model="ir.ui.view">
+        <field name="name">tms.carrier.search.wizard.form</field>
+        <field name="model">tms.carrier.search.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Buscar proveedor">
+                <sheet>
+                    <group>
+                        <field name="service_order_id"/>
+                        <field name="cargo_mode"/>
+                        <field name="origin_id"/>
+                        <field name="destination_id"/>
+                        <field name="candidate_count"/>
+                        <field name="eligible_profile_ids" invisible="1"/>
+                        <field name="carrier_profile_id"
+                               options="{'no_create': True, 'no_create_edit': True}"/>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="candidate_count != 0">
+                        No existen proveedores homologados y elegibles para esta modalidad.
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_assign_and_send" type="object"
+                            string="Asignar y enviar orden" class="btn-primary"
+                            invisible="not carrier_profile_id"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tms_carrier_service_order_list" model="ir.ui.view">
+        <field name="name">tms.carrier.service.order.list</field>
+        <field name="model">tms.carrier.service.order</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="service_order_id"/>
+                <field name="provider_id"/>
+                <field name="agreed_amount"/>
+                <field name="sent_at"/>
+                <field name="recipient_email"/>
+                <field name="resource_state" widget="badge"/>
+                <field name="documentation_state" widget="badge"/>
+                <field name="missing_document_count"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tms_carrier_service_order_form" model="ir.ui.view">
+        <field name="name">tms.carrier.service.order.form</field>
+        <field name="model">tms.carrier.service.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send" type="object" string="Enviar"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_mark_received" type="object" string="Marcar recibida"
+                            class="btn-success" invisible="state != 'sent'"
+                            groups="tms_core.tms_group_carrier_manager,tms_core.tms_group_manager"/>
+                    <button name="action_accept" type="object" string="Aceptar y registrar"
+                            class="btn-success" invisible="state not in ('sent', 'received')"
+                            groups="tms_core.tms_group_carrier_manager,tms_core.tms_group_manager"/>
+                    <button name="action_reject" type="object" string="Rechazar"
+                            class="btn-danger" invisible="state not in ('sent', 'received')"
+                            groups="tms_core.tms_group_carrier_manager,tms_core.tms_group_manager"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,sent,received,accepted,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="service_order_id"/>
+                            <field name="carrier_profile_id"/>
+                            <field name="provider_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="agreed_amount"/>
+                            <field name="sent_at"/>
+                            <field name="sent_by_id"/>
+                            <field name="recipient_email"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="provider_response" string="Respuesta del proveedor">
+                            <group>
+                                <group>
+                                    <field name="received_at"/>
+                                    <field name="received_by_id"/>
+                                    <field name="provider_work_order_reference"
+                                           required="state in ('received', 'accepted')"/>
+                                </group>
+                                <group>
+                                    <field name="responded_at"/>
+                                    <field name="responded_by_id"/>
+                                    <field name="account_manager_notified_at"/>
+                                </group>
+                            </group>
+                            <field name="provider_response_note"/>
+                            <field name="rejection_reason"
+                                   required="state == 'rejected'"/>
+                        </page>
+                        <page name="provider_resources" string="Recursos">
+                            <group>
+                                <field name="resource_state" widget="badge"/>
+                                <field name="resource_assignment_id"/>
+                                <field name="resources_notified_at"/>
+                            </group>
+                        </page>
+                        <page name="provider_documents" string="Documentación">
+                            <group>
+                                <field name="documentation_required"/>
+                                <field name="documentation_state" widget="badge"/>
+                                <field name="required_document_count"/>
+                                <field name="service_document_count"/>
+                                <field name="available_document_count"/>
+                                <field name="sent_document_count"/>
+                                <field name="missing_document_count"/>
+                                <field name="documents_sent_at"/>
+                                <field name="documents_sent_by_id"/>
+                            </group>
+                            <field name="service_document_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="attachment_id"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="sent_at"/>
+                                    <field name="sent_by_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tms_service_order_form_provider_search" model="ir.ui.view">
+        <field name="name">sale.order.form.provider.search</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="tms_core.view_tms_service_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_assign']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/field[@name='tms_state']" position="before">
+                <button name="action_search_provider" type="object"
+                        string="Buscar proveedor" class="btn-primary"
+                        invisible="tms_state not in ('to_plan', 'tendering') or carrier_profile_id"/>
+                <button name="action_open_carrier_service_order" type="object"
+                        string="Orden al proveedor" invisible="not carrier_service_order_id"/>
+            </xpath>
+            <xpath expr="//field[@name='crm_lead_id']" position="after">
+                <field name="account_manager_id"/>
+                <field name="carrier_profile_id"/>
+                <field name="carrier_service_order_id"/>
+                <field name="provider_search_started_at"/>
+                <field name="provider_assigned_at"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_tms_service_order_list_provider_search" model="ir.ui.view">
+        <field name="name">sale.order.list.provider.search</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="tms_core.view_tms_service_order_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='planned_start']" position="after">
+                <field name="account_manager_id"/>
+                <field name="carrier_profile_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_tms_services_without_provider" model="ir.actions.act_window">
+        <field name="name">Servicios sin proveedor</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('tms_state', 'in', ('to_plan', 'tendering')),
+                              ('carrier_profile_id', '=', False),
+                              ('account_manager_id', '=', uid)]</field>
+    </record>
+
+    <record id="action_tms_carrier_service_orders" model="ir.actions.act_window">
+        <field name="name">Órdenes enviadas a proveedores</field>
+        <field name="res_model">tms.carrier.service.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_tms_carrier_resource_assignment_list" model="ir.ui.view">
+        <field name="name">tms.carrier.resource.assignment.list</field>
+        <field name="model">tms.carrier.resource.assignment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="carrier_service_order_id"/>
+                <field name="carrier_profile_id"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="planned_start"/>
+                <field name="planned_end"/>
+                <field name="assigned_at"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tms_carrier_service_document_list" model="ir.ui.view">
+        <field name="name">tms.carrier.service.document.list</field>
+        <field name="model">tms.carrier.service.document</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="carrier_service_order_id"/>
+                <field name="provider_id"/>
+                <field name="attachment_id"/>
+                <field name="sent_at"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_tms_carrier_resource_assignments" model="ir.actions.act_window">
+        <field name="name">Recursos asignados</field>
+        <field name="res_model">tms.carrier.resource.assignment</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="action_tms_carrier_service_documents" model="ir.actions.act_window">
+        <field name="name">Documentos de proveedor</field>
+        <field name="res_model">tms.carrier.service.document</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="action_tms_carrier_pending_documents" model="ir.actions.act_window">
+        <field name="name">Documentación pendiente</field>
+        <field name="res_model">tms.carrier.service.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'accepted'), ('documentation_required', '=', True),
+                              ('documentation_state', '=', 'pending')]</field>
+    </record>
+
+    <menuitem id="menu_tms_services_without_provider"
+              name="Servicios sin proveedor"
+              parent="tms_carrier.menu_carrier_operations"
+              action="action_tms_services_without_provider"
+              sequence="5"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_manager"/>
+    <menuitem id="menu_tms_carrier_service_orders"
+              name="Órdenes al proveedor"
+              parent="tms_carrier.menu_carrier_operations"
+              action="action_tms_carrier_service_orders"
+              sequence="25"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_planner,tms_core.tms_group_manager"/>
+    <menuitem id="menu_tms_carrier_resource_assignments"
+              name="Recursos asignados"
+              parent="tms_carrier.menu_carrier_operations"
+              action="action_tms_carrier_resource_assignments"
+              sequence="26"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_planner,tms_core.tms_group_manager"/>
+    <menuitem id="menu_tms_carrier_service_documents"
+              name="Documentos recibidos"
+              parent="tms_carrier.menu_carrier_documents"
+              action="action_tms_carrier_service_documents"
+              sequence="27"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_planner,tms_core.tms_group_manager"/>
+    <menuitem id="menu_tms_carrier_pending_documents"
+              name="Documentación pendiente"
+              parent="tms_carrier.menu_carrier_documents"
+              action="action_tms_carrier_pending_documents"
+              sequence="24"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_planner,tms_core.tms_group_manager"/>
+</odoo>

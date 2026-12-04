@@ -1,0 +1,727 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_ec_transport
+#
+msgid ""
+msgstr "Project-Id-Version: Odoo Server 19.0+e\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-10-06 18:21+0000\nPO-Revision-Date: 2026-10-06 18:21+0000\nLast-Translator: \nLanguage-Team: Español (Ecuador)\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nLanguage: es_EC\n"
+
+#. module: l10n_ec_transport
+#: model:ir.model.constraint,message:l10n_ec_transport.constraint_transport_delivery_guide_trip_order_unique
+msgid "A trip can only have one delivery guide per transport order."
+msgstr "Un viaje solo puede tener una guía de remisión por orden de transporte."
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__access_key
+msgid "Access Key"
+msgstr "Clave de acceso"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Indicador de excepción de actividad"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "Add an origin and destination stop before creating the delivery guide."
+msgstr "Agregue una parada de origen y una de destino antes de crear la guía de remisión."
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "An authorized delivery guide is required before dispatch."
+msgstr "Se requiere una guía de remisión autorizada antes del despacho."
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__arrival_address
+msgid "Arrival Address"
+msgstr "Dirección de destino"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__arrival_stop_id
+msgid "Arrival Stop"
+msgstr "Parada de destino"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de archivos adjuntos"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__authorization_date
+msgid "Authorization Date"
+msgstr "Fecha de autorización"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__authorization_number
+msgid "Authorization Number"
+msgstr "Número de autorización"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_delivery_guide__state__authorized
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_order__delivery_guide_state__authorized
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_trip__delivery_guide_state__authorized
+msgid "Authorized"
+msgstr "Autorizado"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_delivery_guide__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__cargo_id
+msgid "Cargo"
+msgstr "Carga"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__carrier_id
+msgid "Carrier"
+msgstr "Transportista"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__code
+msgid "Code"
+msgstr "Código"
+
+#. module: l10n_ec_transport
+#: model:ir.model,name:l10n_ec_transport.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__company_id
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "Correct the rejected delivery guide before issuing it again."
+msgstr "Corrija la guía de remisión rechazada antes de emitirla nuevamente."
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__create_uid
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__create_date
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_ec_transport
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_delivery_guide_view_form
+msgid "Delivery Guide"
+msgstr "Guía de remisión"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_order__delivery_guide_count
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_trip__delivery_guide_count
+msgid "Delivery Guide Count"
+msgstr "Número de guías de remisión"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_trip__delivery_guide_state
+msgid "Delivery Guide State"
+msgstr "Estado de la guía de remisión"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/stock_picking.py:0
+#: model:ir.actions.act_window,name:l10n_ec_transport.transport_delivery_guide_action
+#: model:ir.ui.menu,name:l10n_ec_transport.transport_menu_delivery_guides
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_order_view_form_delivery_guide
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_trip_view_form_delivery_guide
+msgid "Delivery Guides"
+msgstr "Guías de remisión"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_order__delivery_guide_state
+msgid "Delivery guide status"
+msgstr "Estado de la guía de remisión"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_order__delivery_guide_ids
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_trip__delivery_guide_ids
+msgid "Delivery guides"
+msgstr "Guías de remisión"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "Delivery-guide end date cannot be before start date."
+msgstr "La fecha de fin de la guía de remisión no puede ser anterior a la fecha de inicio."
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__departure_address
+msgid "Departure Address"
+msgstr "Dirección de partida"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__departure_stop_id
+msgid "Departure Stop"
+msgstr "Parada de partida"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__display_name
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__display_name
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_order__display_name
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_trip__display_name
+msgid "Display Name"
+msgstr "Nombre en pantalla"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__document_number
+msgid "Document Number"
+msgstr "Número de documento"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_delivery_guide__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__driver_name
+msgid "Driver Name"
+msgstr "Nombre del conductor"
+
+#. module: l10n_ec_transport
+#: model:ir.model,name:l10n_ec_transport.model_transport_delivery_guide
+msgid "Ecuador Transport Delivery Guide"
+msgstr "Guía de remisión de transporte de Ecuador"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__emission_point
+msgid "Emission Point"
+msgstr "Punto de emisión"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__end_date
+msgid "End Date"
+msgstr "Fecha de fin"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__establishment
+msgid "Establishment"
+msgstr "Establecimiento"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,help:l10n_ec_transport.field_transport_delivery_guide__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome, por ejemplo, fa-tasks"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_delivery_guide_view_form
+msgid "Goods"
+msgstr "Bienes"
+
+#. module: l10n_ec_transport
+#: model:ir.model.constraint,message:l10n_ec_transport.constraint_transport_delivery_guide_line_quantity_check
+msgid "Goods quantity must be positive."
+msgstr "La cantidad de bienes debe ser mayor que cero."
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__guide_id
+msgid "Guide"
+msgstr "Guía"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "Guide stops must belong to its order and execution trip."
+msgstr "Las paradas de la guía deben pertenecer a su orden y al viaje que la ejecuta."
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__has_message
+msgid "Has Message"
+msgstr "Tiene mensajes"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_stock_picking__id
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__id
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__id
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_order__id
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_trip__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,help:l10n_ec_transport.field_transport_delivery_guide__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono que indica una actividad con excepción."
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,help:l10n_ec_transport.field_transport_delivery_guide__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los nuevos mensajes requieren su atención."
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,help:l10n_ec_transport.field_transport_delivery_guide__message_has_error
+#: model:ir.model.fields,help:l10n_ec_transport.field_transport_delivery_guide__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: l10n_ec_transport
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_delivery_guide_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_order_view_form_delivery_guide
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_trip_view_form_delivery_guide
+msgid "Issue delivery guide"
+msgstr "Emitir guía de remisión"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__write_uid
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__write_date
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "Mark a trip as requiring a delivery guide before issuing it."
+msgstr "Marque el viaje como sujeto a guía de remisión antes de emitirla."
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega de mensajes"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "Missing delivery-guide data: %s"
+msgstr "Faltan datos de la guía de remisión: %s"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: l10n_ec_transport
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_order_view_form_ec_stock
+msgid "Native Guide Status"
+msgstr "Estado de la guía nativa"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la próxima actividad"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la próxima actividad"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la próxima actividad"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,help:l10n_ec_transport.field_transport_delivery_guide__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,help:l10n_ec_transport.field_transport_delivery_guide__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "Only draft delivery guides can be validated."
+msgstr "Solo se pueden validar guías de remisión en borrador."
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "Only signed delivery guides can be sent to SRI."
+msgstr "Solo se pueden enviar al SRI guías de remisión firmadas."
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "Only validated delivery guides can be signed."
+msgstr "Solo se pueden firmar guías de remisión validadas."
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__order_id
+msgid "Order"
+msgstr "Orden"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__package_information
+msgid "Package Information"
+msgstr "Información de los bultos"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_order__delivery_guide_state__none
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_trip__delivery_guide_state__none
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_delivery_guide__state__to_send
+msgid "Pending SRI"
+msgstr "Pendiente del SRI"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_order__picking_count
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_trip__picking_count
+msgid "Picking Count"
+msgstr "Número de transferencias"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/stock_picking.py:0
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_order__picking_ids
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_trip__picking_ids
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_order_view_form_ec_stock
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_trip_view_form_ec_stock
+msgid "Pickings"
+msgstr "Transferencias"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__plate_number
+msgid "Plate Number"
+msgstr "Placa"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_order__delivery_guide_state__pending
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_trip__delivery_guide_state__pending
+msgid "Processing"
+msgstr "En proceso"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__product_id
+msgid "Product"
+msgstr "Producto"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__quantity
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__recipient_id
+msgid "Recipient"
+msgstr "Destinatario"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_delivery_guide__state__rejected
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_order__delivery_guide_state__rejected
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_trip__delivery_guide_state__rejected
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_trip__requires_delivery_guide
+msgid "Requires Delivery Guide"
+msgstr "Requiere guía de remisión"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: l10n_ec_transport
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_delivery_guide_view_form
+msgid "SRI"
+msgstr "SRI"
+
+#. module: l10n_ec_transport
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_order_view_form_ec_stock
+msgid "SRI Guide Number"
+msgstr "Número de guía del SRI"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__sequence_number
+msgid "Sequence Number"
+msgstr "Número secuencial"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_delivery_guide__state__signed
+msgid "Signed"
+msgstr "Firmado"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__sri_error
+msgid "Sri Error"
+msgstr "Error del SRI"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__start_date
+msgid "Start Date"
+msgstr "Fecha de inicio"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__state
+msgid "State"
+msgstr "Estado"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,help:l10n_ec_transport.field_transport_delivery_guide__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Estado según las actividades\nVencida: la fecha límite ya pasó\nHoy: la fecha de la actividad es hoy\nPlanificada: actividades futuras."
+
+#. module: l10n_ec_transport
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_order_view_form_ec_stock
+msgid "Stock / Delivery Guides"
+msgstr "Inventario / guías de remisión"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_order__stock_delivery_guide_count
+msgid "Stock Delivery Guide Count"
+msgstr "Número de guías de remisión de inventario"
+
+#. module: l10n_ec_transport
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_order_view_form_ec_stock
+msgid "Stock guides"
+msgstr "Guías de inventario"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/stock_picking.py:0
+msgid "The linked transport trip must execute the linked transport order."
+msgstr "El viaje de transporte vinculado debe ejecutar la orden de transporte vinculada."
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "The selected trip does not execute this transport order."
+msgstr "El viaje seleccionado no ejecuta esta orden de transporte."
+
+#. module: l10n_ec_transport
+#: model:ir.model,name:l10n_ec_transport.model_stock_picking
+msgid "Transfer"
+msgstr "Transferencia"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__transfer_reason
+msgid "Transfer Reason"
+msgstr "Motivo del traslado"
+
+#. module: l10n_ec_transport
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.stock_picking_view_form_transport_link
+#: model_terms:ir.ui.view,arch_db:l10n_ec_transport.transport_delivery_guide_view_form
+msgid "Transport"
+msgstr "Transporte"
+
+#. module: l10n_ec_transport
+#: model:ir.model,name:l10n_ec_transport.model_transport_delivery_guide_line
+msgid "Transport Delivery Guide Goods"
+msgstr "Bienes de la guía de remisión de transporte"
+
+#. module: l10n_ec_transport
+#: model:ir.model,name:l10n_ec_transport.model_transport_order
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_stock_picking__transport_order_id
+msgid "Transport Order"
+msgstr "Orden de transporte"
+
+#. module: l10n_ec_transport
+#: model:ir.model,name:l10n_ec_transport.model_transport_trip
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_stock_picking__transport_trip_id
+msgid "Transport Trip"
+msgstr "Viaje de transporte"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_res_company__transport_delivery_guide_required
+msgid "Transport delivery guides required"
+msgstr "Guías de remisión de transporte obligatorias"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_res_company__transport_delivery_guide_emission
+msgid "Transport guide emission point"
+msgstr "Punto de emisión de la guía de remisión de transporte"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_res_company__transport_delivery_guide_entity
+msgid "Transport guide establishment"
+msgstr "Establecimiento de la guía de remisión de transporte"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__trip_id
+msgid "Trip"
+msgstr "Viaje"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,help:l10n_ec_transport.field_transport_delivery_guide__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad con excepción en el registro."
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide_line__uom_name
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields.selection,name:l10n_ec_transport.selection__transport_delivery_guide__state__validated
+msgid "Validated"
+msgstr "Validado"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,help:l10n_ec_transport.field_transport_delivery_guide__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicaciones del sitio web"
+
+#. module: l10n_ec_transport
+#: model:ir.model.fields,field_description:l10n_ec_transport.field_transport_delivery_guide__xml_content
+msgid "Xml Content"
+msgstr "Contenido XML"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "carrier identification"
+msgstr "identificación del transportista"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "carrier identification type"
+msgstr "tipo de identificación del transportista"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "company VAT"
+msgstr "RUC de la empresa"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "establishment and emission point"
+msgstr "establecimiento y punto de emisión"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "goods transported"
+msgstr "bienes transportados"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/stock_picking.py:0
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "id"
+msgstr "id"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "order_id"
+msgstr "order_id"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "recipient identification"
+msgstr "identificación del destinatario"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "trip_id"
+msgstr "trip_id"
+
+#. module: l10n_ec_transport
+#. odoo-python
+#: code:addons/l10n_ec_transport/models/transport_delivery_guide.py:0
+msgid "vehicle plate"
+msgstr "placa del vehículo"
+

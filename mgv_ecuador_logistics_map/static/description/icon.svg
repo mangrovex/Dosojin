@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+    <defs>
+        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#006847;stop-opacity:1"/>
+            <stop offset="50%" style="stop-color:#FFFFFF;stop-opacity:1"/>
+            <stop offset="100%" style="stop-color:#CE1126;stop-opacity:1"/>
+        </linearGradient>
+        <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#714B67;stop-opacity:1"/>
+            <stop offset="100%" style="stop-color:#875A7B;stop-opacity:1"/>
+        </linearGradient>
+    </defs>
+
+    <!-- Background -->
+    <rect width="128" height="128" rx="20" fill="url(#grad2)"/>
+
+    <!-- Mexico Shape (simplified) -->
+    <g transform="translate(15, 20)">
+        <path d="M10,30 L25,20 L45,15 L65,20 L85,15 L95,25 L90,45 L85,55 L75,50 L65,60 L55,55 L45,65 L35,60 L25,70 L20,60 L15,50 Z"
+              fill="#006847" stroke="#fff" stroke-width="2"/>
+    </g>
+
+    <!-- Map Pin -->
+    <g transform="translate(64, 75)">
+        <path d="M0,-25 C-12,-25 -20,-15 -20,0 C-20,12 0,30 0,30 C0,30 20,12 20,0 C20,-15 12,-25 0,-25 Z"
+              fill="#E74C3C" stroke="#fff" stroke-width="2"/>
+        <circle cx="0" cy="-2" r="8" fill="#fff"/>
+    </g>
+
+    <!-- Truck icon hint -->
+    <g transform="translate(25, 95)">
+        <rect x="0" y="0" width="25" height="15" rx="3" fill="#fff" opacity="0.9"/>
+        <rect x="20" y="3" width="12" height="12" rx="2" fill="#fff" opacity="0.9"/>
+        <circle cx="8" cy="17" r="4" fill="#333"/>
+        <circle cx="26" cy="17" r="4" fill="#333"/>
+    </g>
+
+    <!-- Warehouse icon hint -->
+    <g transform="translate(80, 90)">
+        <rect x="0" y="8" width="30" height="20" fill="#fff" opacity="0.9"/>
+        <polygon points="15,-2 0,8 30,8" fill="#fff" opacity="0.9"/>
+    </g>
+</svg>

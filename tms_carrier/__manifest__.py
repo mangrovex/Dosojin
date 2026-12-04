@@ -1,0 +1,20 @@
+{
+    "name": "TMS Carrier",
+    "summary": "Homologación, recursos y licitación de transportistas",
+    "version": "20.0.6.0.0",
+    "category": "Manexware/Transportation",
+    "author": "Manexware",
+    "website": "https://www.manexware.com",
+    "license": "OEEL-1",
+    "depends": ["tms_core", "fleet", "hr", "purchase"],
+    "data": [
+        "data/sequence.xml",
+        "data/provider_order_mail_template.xml",
+        "views/carrier_views.xml",
+        "views/provider_search_views.xml",
+        "views/document_reception_views.xml",
+        'security/ir.access.csv',
+    ],
+    "installable": True,
+    "application": False,
+}

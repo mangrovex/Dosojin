@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_tms_settlement" model="ir.sequence">
+        <field name="name">TMS Settlement</field>
+        <field name="code">tms.settlement</field>
+        <field name="prefix">SET/%(year)s/</field>
+        <field name="padding">6</field>
+    </record>
+</odoo>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_carrier_resource_assignment_operations_list" model="ir.ui.view">
+        <field name="name">tms.carrier.resource.assignment.operations.list</field>
+        <field name="model">tms.carrier.resource.assignment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="carrier_service_order_id"/>
+                <field name="carrier_profile_id"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="planned_start"/>
+                <field name="planned_end"/>
+                <field name="operations_state" widget="badge"/>
+                <field name="trip_id"/>
+                <field name="transport_guide_id"/>
+                <button name="action_register_in_tms" type="object"
+                        string="Registrar en TMS" class="btn-primary"
+                        invisible="operations_state != 'pending'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_carrier_resource_assignment_operations_form" model="ir.ui.view">
+        <field name="name">tms.carrier.resource.assignment.operations.form</field>
+        <field name="model">tms.carrier.resource.assignment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_register_in_tms" type="object"
+                            string="Registrar recursos en TMS" class="btn-primary"
+                            invisible="operations_state != 'pending'"/>
+                    <field name="operations_state" widget="statusbar"
+                           statusbar_visible="pending,registered"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="carrier_service_order_id"/>
+                            <field name="carrier_profile_id"/>
+                            <field name="vehicle_id"/>
+                            <field name="driver_id"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="planned_start"/>
+                            <field name="planned_end"/>
+                            <field name="assigned_at"/>
+                            <field name="assigned_by_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Registro operativo">
+                        <field name="registered_at"/>
+                        <field name="registered_by_id"/>
+                        <field name="trip_id"/>
+                        <field name="operational_assignment_id"/>
+                        <field name="transport_guide_id"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tms_carrier_service_order_resource_registration" model="ir.ui.view">
+        <field name="name">tms.carrier.service.order.resource.registration</field>
+        <field name="model">tms.carrier.service.order</field>
+        <field name="inherit_id" ref="tms_carrier.view_tms_carrier_service_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='resources_notified_at']" position="after">
+                <field name="resource_registration_state" widget="badge"/>
+                <field name="operational_trip_id"/>
+                <field name="transport_guide_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_tms_service_order_transport_flag" model="ir.ui.view">
+        <field name="name">sale.order.transport.flag</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="tms_core.view_tms_service_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='service_type']" position="after">
+                <field name="is_transport_service"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_tms_transport_guide_list" model="ir.ui.view">
+        <field name="name">tms.transport.guide.list</field>
+        <field name="model">tms.transport.guide</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="service_order_id"/>
+                <field name="provider_id"/>
+                <field name="trip_id"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="planned_start"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tms_transport_guide_form" model="ir.ui.view">
+        <field name="name">tms.transport.guide.form</field>
+        <field name="model">tms.transport.guide</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_print" type="object" string="Imprimir guía"
+                            class="btn-primary" invisible="state != 'generated'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="service_order_id"/>
+                            <field name="carrier_service_order_id"/>
+                            <field name="trip_id"/>
+                            <field name="provider_id"/>
+                        </group>
+                        <group>
+                            <field name="vehicle_id"/>
+                            <field name="driver_id"/>
+                            <field name="origin_id"/>
+                            <field name="destination_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="planned_start"/>
+                        <field name="planned_end"/>
+                        <field name="generated_at"/>
+                        <field name="generated_by_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pending_provider_resources" model="ir.actions.act_window">
+        <field name="name">Recursos del proveedor por registrar</field>
+        <field name="res_model">tms.carrier.resource.assignment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('operations_state', '=', 'pending'),
+                              ('state', '=', 'assigned')]</field>
+    </record>
+
+    <record id="action_transport_guides" model="ir.actions.act_window">
+        <field name="name">Guías de transporte</field>
+        <field name="res_model">tms.transport.guide</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_pending_provider_resources"
+              name="Recursos por registrar"
+              parent="tms_dispatch.menu_dispatch_planning"
+              action="action_pending_provider_resources"
+              sequence="5"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_operations,tms_core.tms_group_planner,tms_core.tms_group_manager"/>
+    <menuitem id="menu_transport_guides"
+              name="Guías de transporte"
+              parent="tms_dispatch.menu_dispatch_documents"
+              action="action_transport_guides"
+              sequence="20"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_operations,tms_core.tms_group_planner,tms_core.tms_group_manager"/>
+</odoo>

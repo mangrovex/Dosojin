@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="login_template_middle"
+              name="Odoo 19 Login Layout Customization"
+              inherit_id="website.login_layout"
+              priority="30">
+        <xpath expr="//div[hasclass('oe_website_login_container')]" position="replace">
+            <div t-attf-class="oe_website_login_container mgv_login_stage #{'mgv_login_custom_background' if login_has_custom_background else ''} #{'px-3 px-md-5 py-5 d-flex align-items-start ' + ('justify-content-start' if login_orientation == 'left' else 'justify-content-end' if login_orientation == 'right' else 'justify-content-center') if login_style_enabled else ''}"
+                 t-att-style="login_background_style if login_style_enabled else None">
+                <div t-if="login_style_enabled"
+                     class="mgv_login_card bg-white border rounded-4 p-4 p-md-5"
+                     style="width: 100%; max-width: 380px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28);">
+                    <div class="mgv_login_logo text-center pb-4 mb-4 border-bottom">
+                        <img t-attf-src="/web/binary/company_logo{{ '?dbname=' + db if db else '' }}"
+                             alt="Logo de la empresa"
+                             style="display: inline-block; max-height: 120px; max-width: 100%; width: auto; height: auto;"/>
+                    </div>
+                    <t t-out="0"/>
+                </div>
+                <t t-else="" t-out="0"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

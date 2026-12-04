@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tms_service_request_list" model="ir.ui.view">
+        <field name="name">tms.service.request.list</field>
+        <field name="model">tms.service.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="received_at"/>
+                <field name="partner_id"/>
+                <field name="email_from"/>
+                <field name="email_subject"/>
+                <field name="account_manager_id"/>
+                <field name="email_attachment_count"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tms_service_request_form" model="ir.ui.view">
+        <field name="name">tms.service.request.form</field>
+        <field name="model">tms.service.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_register_intake" type="object"
+                            string="Identificar y registrar"
+                            class="btn-primary" invisible="state != 'received'"/>
+                    <button name="action_qualify" type="object" string="Calificar"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_create_order" type="object" string="Crear orden"
+                            class="btn-success" invisible="state not in ('qualified', 'quoted')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="received,draft,qualified,quoted,converted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="branch_id"/>
+                            <field name="partner_id"/>
+                            <field name="contact_id"/>
+                            <field name="account_manager_id"/>
+                            <field name="requested_by_id"/>
+                        </group>
+                        <group>
+                            <field name="source"/>
+                            <field name="received_at"/>
+                            <field name="registered_at"/>
+                            <field name="registered_by_id"/>
+                            <field name="account_manager_notified_at"/>
+                            <field name="customer_reference"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="email_intake" string="Correo recibido"
+                              invisible="source != 'email'">
+                            <group>
+                                <field name="email_from"/>
+                                <field name="email_subject"/>
+                                <field name="email_message_id"
+                                       groups="tms_core.tms_group_administrator"/>
+                                <field name="email_attachment_count"/>
+                            </group>
+                            <field name="email_attachment_ids" widget="many2many_binary"
+                                   readonly="1"/>
+                        </page>
+                        <page name="service_data" string="Datos del servicio">
+                            <group>
+                                <group>
+                                    <field name="operation_type"/>
+                                    <field name="cargo_mode"/>
+                                    <field name="service_type"/>
+                                    <field name="origin_id"/>
+                                    <field name="destination_id"/>
+                                </group>
+                                <group>
+                                    <field name="planned_start"/>
+                                    <field name="planned_end"/>
+                                    <field name="weight"/>
+                                    <field name="volume"/>
+                                </group>
+                            </group>
+                            <field name="cargo_description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_tms_service_request_search" model="ir.ui.view">
+        <field name="name">tms.service.request.search</field>
+        <field name="model">tms.service.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="email_from"/>
+                <field name="account_manager_id"/>
+                <filter name="received" string="Por registrar"
+                        domain="[('state', '=', 'received')]"/>
+                <filter name="my_accounts" string="Mis cuentas"
+                        domain="[('account_manager_id', '=', uid)]"/>
+                <separator/>
+                <filter name="group_state" string="Estado" domain="[]"
+                        context="{'group_by': 'state'}"/>
+                <filter name="group_manager" string="Responsable" domain="[]"
+                        context="{'group_by': 'account_manager_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_tms_service_order_list" model="ir.ui.view">
+        <field name="name">sale.order.list.tms</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml"><list>
+            <field name="name"/><field name="partner_id"/><field name="operation_type"/><field
+                name="cargo_mode"/>
+            <field name="planned_start"/><field name="sale_amount"
+                                                groups="tms_core.tms_group_pricing,tms_core.tms_group_manager"/>
+            <field name="actual_margin"
+                   groups="tms_core.tms_group_manager,tms_core.tms_group_internal_auditor"/>
+            <field name="tms_state" widget="badge"/><field name="company_id"
+                                                       groups="base.group_multi_company"/>
+        </list></field>
+    </record>
+    <record id="view_tms_service_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.tms</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml"><form>
+            <header>
+                <button name="action_quote" type="object" string="Cotizar" class="btn-primary"
+                        invisible="tms_state != 'draft'"/>
+                <button name="action_confirm" type="object" string="Confirmar" class="btn-primary"
+                        invisible="tms_state != 'quoted'"/>
+                <button name="action_plan" type="object" string="Planificar"
+                        invisible="tms_state != 'confirmed'"/>
+                <button name="action_start_tender" type="object" string="Licitar"
+                        invisible="tms_state != 'to_plan'"/>
+                <button name="action_assign" type="object" string="Asignar"
+                        invisible="tms_state not in ('to_plan', 'tendering')"/>
+                <button name="action_dispatch" type="object" string="Despachar"
+                        invisible="tms_state != 'assigned'"/>
+                <button name="action_start_transit" type="object" string="Iniciar tránsito"
+                        invisible="tms_state != 'dispatched'"/>
+                <button name="action_deliver" type="object" string="Entregar" class="btn-success"
+                        invisible="tms_state != 'in_transit'"/>
+                <button name="action_request_pod" type="object" string="Solicitar POD"
+                        invisible="tms_state != 'delivered'"/>
+                <button name="action_complete" type="object" string="Completar" class="btn-success"
+                        invisible="tms_state != 'pod_pending'"/>
+                <button name="action_invoice" type="object" string="Facturar"
+                        invisible="tms_state != 'completed'" groups="tms_core.tms_group_billing"/>
+                <button name="action_settle" type="object" string="Liquidar"
+                        invisible="tms_state != 'invoiced'" groups="tms_core.tms_group_settlement"/>
+                <button name="action_close" type="object" string="Cerrar" class="btn-success"
+                        invisible="tms_state != 'settled'"/>
+                <button name="action_cancel" type="object" string="Cancelar"
+                        invisible="tms_state not in ('draft','quoted','confirmed','to_plan','tendering','assigned')"/>
+                <field name="tms_state" widget="statusbar"
+                       statusbar_visible="draft,quoted,confirmed,to_plan,tendering,assigned,dispatched,in_transit,delivered,pod_pending,completed,invoiced,settled,closed"/>
+            </header>
+            <sheet>
+                <div class="oe_title"><h1><field name="name"/></h1></div>
+                <group><group>
+                    <field name="company_id" groups="base.group_multi_company"/><field
+                        name="branch_id" required="True"/>
+                    <field name="partner_id"/><field name="contact_id"/><field name="request_id"/>
+                    <field name="crm_lead_id"/>
+                </group><group>
+                    <field name="operation_type" required="True"/><field name="cargo_mode" required="True"/><field
+                        name="service_type"/>
+                    <field name="priority"/><field name="service_level_id"/>
+                </group></group>
+                <notebook>
+                    <page name="route" string="Ruta y fechas"><group><group><field
+                            name="origin_id" required="True"/><field name="destination_id" required="True"/></group>
+                        <group><field name="planned_start" required="True"/><field name="planned_end" required="True"/><field
+                                name="actual_start"/><field
+                                name="actual_end"/></group></group></page>
+                    <page name="financial" string="Valores"
+                          groups="tms_core.tms_group_pricing,tms_core.tms_group_manager,tms_core.tms_group_internal_auditor">
+                        <group><field name="currency_id"/><field name="sale_amount"/><field
+                                name="estimated_cost"/>
+                            <field name="actual_cost"/><field name="expected_margin"/><field
+                                    name="actual_margin"/>
+                            <field name="expected_margin_percentage"/><field
+                                    name="actual_margin_percentage"/></group>
+                    </page>
+                    <page name="exception" string="Excepción"
+                          invisible="tms_state not in ('on_hold','incident','rejected')">
+                        <group><field name="previous_tms_state"/><field
+                                name="exception_reason"/></group>
+                    </page>
+                </notebook>
+            </sheet><chatter/>
+        </form></field>
+    </record>
+    <record id="view_tms_service_order_search" model="ir.ui.view">
+        <field name="name">sale.order.search.tms</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml"><search>
+            <field name="name"/><field name="partner_id"/><field name="origin_id"/><field
+                name="destination_id"/>
+            <filter name="active_operation" string="Operación activa"
+                    domain="[('tms_state', 'not in', ('closed','cancelled'))]"/>
+            <separator/><filter name="group_state" string="Estado" domain="[]"
+                                context="{'group_by':'tms_state'}"/>
+            <filter name="group_partner" string="Cliente" domain="[]"
+                    context="{'group_by':'partner_id'}"/>
+        </search></field>
+    </record>
+    <record id="action_tms_service_order" model="ir.actions.act_window">
+        <field name="name">Órdenes de servicio</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('branch_id', '!=', False)]</field>
+        <field name="search_view_id" ref="view_tms_service_order_search"/>
+    </record>
+    <record id="action_tms_service_order_list_view" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_tms_service_order_list"/>
+        <field name="act_window_id" ref="action_tms_service_order"/>
+    </record>
+    <record id="action_tms_service_order_form_view" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_tms_service_order_form"/>
+        <field name="act_window_id" ref="action_tms_service_order"/>
+    </record>
+    <record id="action_tms_service_request" model="ir.actions.act_window">
+        <field name="name">Solicitudes</field>
+        <field name="res_model">tms.service.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_tms_root" name="TMS"
+              web_icon="tms_core,static/description/icon.png" sequence="20"/>
+    <menuitem id="menu_tms_commercial" name="Comercial" parent="menu_tms_root" sequence="10"/>
+    <menuitem id="menu_tms_requests" name="Solicitudes" parent="menu_tms_commercial"
+              action="action_tms_service_request" sequence="10"/>
+    <menuitem id="menu_tms_request_registration" name="Registro de solicitudes"
+              parent="menu_tms_commercial" sequence="20"/>
+    <menuitem id="menu_tms_orders" name="Órdenes de servicio" parent="menu_tms_commercial"
+              action="action_tms_service_order" sequence="30"/>
+    <menuitem id="menu_tms_financial_control" name="Control financiero"
+              parent="menu_tms_root" sequence="60"/>
+    <menuitem id="menu_tms_operational_control" name="Control operativo"
+              parent="menu_tms_root" sequence="80"/>
+</odoo>

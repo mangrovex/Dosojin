@@ -1,0 +1,20 @@
+{
+    "name": "Transport",
+    "summary": "Reusable operational management for road transport",
+    "version": "20.0.2.0.0",
+    "category": "Operations/Transportation",
+    "license": "LGPL-3",
+    "author": "Manexware",
+    "depends": ["mail", "contacts", "product"],
+    "data": [
+        "security/transport_security.xml",
+        "data/transport_sequence.xml",
+        "views/transport_order_views.xml",
+        "views/transport_configuration_views.xml",
+        "views/transport_guide_views.xml",
+        "report/transport_guide_report.xml",
+        'security/ir.access.csv',
+    ],
+    "application": True,
+    "installable": True,
+}

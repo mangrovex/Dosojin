@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Extend Partner Form View -->
+    <record id="view_partner_form_ecuador" model="ir.ui.view">
+        <field name="name">res.partner.form.mexico</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state_id']" position="after">
+                <field name="ecuador_province_id"
+                       invisible="country_id != %(base.ec)d"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend Partner Tree View -->
+    <record id="view_partner_tree_ecuador" model="ir.ui.view">
+        <field name="name">res.partner.tree.mexico</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='country_id']" position="after">
+                <field name="ecuador_province_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend Partner Search View -->
+    <record id="view_partner_search_ecuador" model="ir.ui.view">
+        <field name="name">res.partner.search.mexico</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <field name="ecuador_province_id"/>
+                <filter string="Ecuadorian Province" name="group_ecuador_province"
+                        context="{'group_by': 'ecuador_province_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

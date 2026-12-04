@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_transport_charge_operations,transport.charge.operations,model_transport_charge,transport.group_transport_operations,1,1,1,0
+access_transport_charge_finance,transport.charge.finance,model_transport_charge,transport.group_transport_finance,1,1,1,0
+access_transport_charge_manager,transport.charge.manager,model_transport_charge,transport.group_transport_manager,1,1,1,1
+access_transport_standby_rule_manager,transport.standby.rule.manager,model_transport_standby_rule,transport.group_transport_manager,1,1,1,1
+access_transport_standby_rule_operations,transport.standby.rule.operations,model_transport_standby_rule,transport.group_transport_operations,1,0,0,0

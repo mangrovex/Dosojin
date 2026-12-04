@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Client Action for the Dashboard -->
+    <record id="action_ecuador_logistics_dashboard" model="ir.actions.client">
+        <field name="name">Ecuador Logistics Map</field>
+        <field name="tag">mgv_ecuador_logistics_map.dashboard</field>
+        <field name="target">main</field>
+    </record>
+
+</odoo>

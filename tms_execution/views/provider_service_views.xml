@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_carrier_service_order_provider_execution" model="ir.ui.view">
+        <field name="name">tms.carrier.service.order.provider.execution</field>
+        <field name="model">tms.carrier.service.order</field>
+        <field name="inherit_id" ref="tms_carrier.view_tms_carrier_service_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="provider_execution" string="Ejecución">
+                    <group>
+                        <group>
+                            <field name="execution_state" widget="badge"/>
+                            <field name="service_started_at"/>
+                            <field name="service_started_by_id"/>
+                        </group>
+                        <group>
+                            <field name="service_completed_at"/>
+                            <field name="service_completed_by_id"/>
+                            <field name="completion_pod_id"/>
+                            <field name="completion_notified_at"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_carrier_service_order_execution_list" model="ir.ui.view">
+        <field name="name">tms.carrier.service.order.execution.list</field>
+        <field name="model">tms.carrier.service.order</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="service_order_id"/>
+                <field name="provider_id"/>
+                <field name="operational_trip_id"/>
+                <field name="execution_state" widget="badge"/>
+                <field name="service_started_at"/>
+                <field name="service_completed_at"/>
+                <field name="completion_pod_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_provider_service_execution" model="ir.actions.act_window">
+        <field name="name">Ejecución de servicios</field>
+        <field name="res_model">tms.carrier.service.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="views" eval="[
+            (ref('view_carrier_service_order_execution_list'), 'list'),
+            (ref('tms_carrier.view_tms_carrier_service_order_form'), 'form')
+        ]"/>
+        <field name="domain">[('execution_state', '!=', 'pending')]</field>
+    </record>
+
+    <menuitem id="menu_provider_service_execution"
+              name="Ejecución de servicios"
+              parent="tms_carrier.menu_carrier_operations"
+              action="action_provider_service_execution"
+              sequence="30"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_operations,tms_core.tms_group_planner,tms_core.tms_group_manager"/>
+</odoo>

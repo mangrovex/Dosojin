@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_event_list" model="ir.ui.view">
+        <field name="name">tms.event.list</field>
+        <field name="model">tms.event</field>
+        <field name="arch" type="xml"><list create="1" delete="0"><field
+                name="actual_datetime"/><field name="trip_id"/><field
+                name="service_order_id"/><field name="event_type_id"/><field name="source"/><field
+                name="user_id"/></list></field>
+    </record>
+    <record id="view_incident_list" model="ir.ui.view">
+        <field name="name">tms.incident.list</field>
+        <field name="model">tms.incident</field>
+        <field name="arch" type="xml"><list><field name="name"/><field name="trip_id"/><field
+                name="service_order_id"/><field name="incident_type_id"/><field
+                name="incident_datetime"/><field name="state" widget="badge"/></list></field>
+    </record>
+    <record id="view_pod_list" model="ir.ui.view">
+        <field name="name">tms.pod.list</field>
+        <field name="model">tms.pod</field>
+        <field name="arch" type="xml"><list><field name="name"/><field name="trip_id"/><field
+                name="service_order_id"/><field name="receiver_name"/><field
+                name="delivery_datetime"/><field name="delivery_result"/><field name="state"
+                                                                                widget="badge"/></list></field>
+    </record>
+    <record id="view_pod_form" model="ir.ui.view">
+        <field name="name">tms.pod.form</field>
+        <field name="model">tms.pod</field>
+        <field name="arch" type="xml"><form><header><button name="action_validate" type="object"
+                                                            string="Validar POD" class="btn-success"
+                                                            invisible="state not in ('draft','submitted')"/><field
+                name="state" widget="statusbar"/></header><sheet><group><group><field
+                name="name"/><field name="trip_id"/><field name="service_order_id"/><field
+                name="receiver_name"/><field name="receiver_document"/></group><group><field
+                name="delivery_datetime"/><field name="delivery_result"/><field
+                name="latitude"/><field name="longitude"/><field
+                name="signature_attachment_id"/><field
+                name="exception_approved"/></group></group><field name="checklist_ids"><list
+                editable="bottom"><field name="requirement_id"/><field name="required"/><field
+                name="completed"/><field
+                name="attachment_id"/></list></field></sheet><chatter/></form></field>
+    </record>
+    <record id="view_service_order_compliance" model="ir.ui.view">
+        <field name="name">sale.order.form.compliance</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="tms_core.view_tms_service_order_form"/>
+        <field name="arch" type="xml"><xpath expr="//notebook" position="inside"><page
+                name="compliance" string="Cumplimiento"><group><group><field
+                name="dangerous_goods"/><field name="un_number" invisible="not dangerous_goods"
+                                               required="dangerous_goods"/><field
+                name="hazard_class" invisible="not dangerous_goods"
+                required="dangerous_goods"/><field name="packing_group"
+                                                   invisible="not dangerous_goods"/><field
+                name="emergency_instructions" invisible="not dangerous_goods"
+                required="dangerous_goods"/></group><group><field
+                name="temperature_controlled"/><field name="minimum_temperature"
+                                                      invisible="not temperature_controlled"/><field
+                name="maximum_temperature" invisible="not temperature_controlled"/><field
+                name="temperature_excursion_count" readonly="1"/><field
+                name="customs_reference"/><field name="seal_number"/></group></group><field
+                name="compliance_document_ids" widget="many2many_binary"/><separator
+                string="Temperatura"/><field name="temperature_log_ids"><list
+                editable="bottom"><field name="recorded_at"/><field name="temperature"/><field
+                name="source"/><field name="device_reference"/><field name="is_excursion"
+                                                                      readonly="1"
+                                                                      decoration-danger="is_excursion"/><field
+                name="attachment_id"/></list></field></page></xpath></field>
+    </record>
+    <record id="view_temperature_log_list" model="ir.ui.view">
+        <field name="name">tms.temperature.log.list</field>
+        <field name="model">tms.temperature.log</field>
+        <field name="arch" type="xml"><list decoration-danger="is_excursion"><field
+                name="recorded_at"/><field name="service_order_id"/><field name="trip_id"/><field
+                name="temperature"/><field name="source"/><field
+                name="is_excursion"/></list></field>
+    </record>
+    <record id="action_events" model="ir.actions.act_window">
+        <field name="name">Eventos</field>
+        <field name="res_model">tms.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_incidents" model="ir.actions.act_window">
+        <field name="name">Incidentes</field>
+        <field name="res_model">tms.incident</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_pods" model="ir.actions.act_window">
+        <field name="name">POD</field>
+        <field name="res_model">tms.pod</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_temperature_logs" model="ir.actions.act_window">
+        <field name="name">Temperaturas</field>
+        <field name="res_model">tms.temperature.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_execution" name="Ejecución" parent="tms_core.menu_tms_root" sequence="50"
+              groups="tms_core.tms_group_operations,tms_core.tms_group_manager"/>
+    <menuitem id="menu_events" name="Eventos" parent="menu_execution" action="action_events"/>
+    <menuitem id="menu_incidents" name="Incidentes" parent="menu_execution"
+              action="action_incidents"/>
+    <menuitem id="menu_pods" name="POD" parent="menu_execution" action="action_pods"/>
+    <menuitem id="menu_temperature_logs" name="Cadena de frío" parent="menu_execution"
+              action="action_temperature_logs"/>
+</odoo>

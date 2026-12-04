@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_tms_freight_audit" model="ir.sequence">
+        <field name="name">TMS Freight Audit</field>
+        <field name="code">tms.freight.audit</field>
+        <field name="prefix">AUD/%(year)s/</field>
+        <field name="padding">6</field>
+    </record>
+</odoo>

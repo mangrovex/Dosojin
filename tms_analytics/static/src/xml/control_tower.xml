@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="tms_analytics.ControlTower" owl="1">
+        <main class="o_tms_control_tower">
+            <header class="o_tms_board_header">
+                <div>
+                    <span class="o_tms_eyebrow">Actividades</span>
+                    <div class="o_tms_board_title"><h1>Pizarra</h1><span class="o_tms_board_counter"><t t-esc="state.data.count || 0"/> viajes</span></div>
+                    <p>Planificación y seguimiento operativo de los viajes programados.</p>
+                </div>
+                <div class="o_tms_board_actions"><span class="o_tms_last_update" t-if="!state.loading">Información actualizada</span><button class="btn btn-outline-secondary" t-on-click="() => this.clearFilters()">Limpiar filtros</button></div>
+            </header>
+
+            <nav class="o_tms_board_tabs" aria-label="Actividades de transporte">
+                <button class="o_tms_board_tab" type="button" t-on-click="() => this.openOrders()">Órdenes de servicio</button>
+                <button class="o_tms_board_tab is-active" type="button">Pizarra</button>
+            </nav>
+
+            <section class="o_tms_kpis">
+                <button t-att-class="'o_tms_kpi o_tms_blue ' + (state.filters.state_group === 'scheduled' ? 'is-active' : '')"
+                        t-on-click="() => this.setStateGroup('scheduled')"><span>Programados</span><strong
+                        t-esc="state.data.kpis.scheduled || 0"/></button>
+                <button t-att-class="'o_tms_kpi o_tms_orange ' + (state.filters.state_group === 'running' ? 'is-active' : '')"
+                        t-on-click="() => this.setStateGroup('running')"><span>En ejecución</span><strong
+                        t-esc="state.data.kpis.running || 0"/></button>
+                <button t-att-class="'o_tms_kpi o_tms_green ' + (state.filters.state_group === 'completed' ? 'is-active' : '')"
+                        t-on-click="() => this.setStateGroup('completed')"><span>Realizados</span><strong
+                        t-esc="state.data.kpis.completed || 0"/></button>
+                <button t-att-class="'o_tms_kpi o_tms_red ' + (state.filters.delayed ? 'is-active' : '')"
+                        t-on-click="() => this.setDelayed()"><span>Atrasados</span><strong
+                        t-esc="state.data.kpis.delayed || 0"/></button>
+            </section>
+
+            <section class="o_tms_filters">
+                <label class="o_tms_search"><span>Buscar</span><input type="search"
+                                                                      placeholder="Viaje, placa, chofer, proveedor o ruta"
+                                                                      t-att-value="state.filters.search"
+                                                                      t-on-change="(ev) => this.setFilter('search', ev)"/></label>
+                <label><span>Tipo de recurso</span><select
+                        t-on-change="(ev) => this.setFilter('resource_source', ev)"
+                        t-att-value="state.filters.resource_source"><option value="">Todos</option><option
+                        value="external">Proveedor externo</option><option
+                        value="own">Flota propia</option><option
+                        value="unassigned">Sin asignar</option></select></label>
+                <label><span>Proveedor</span><select
+                        t-on-change="(ev) => this.setFilter('carrier_id', ev)"
+                        t-att-value="state.filters.carrier_id"><option value="">Todos</option><t
+                        t-foreach="state.data.options.carriers" t-as="carrier"
+                        t-key="carrier.id"><option t-att-value="carrier.id" t-esc="carrier.name"/></t></select></label>
+                <label><span>Desde</span><input type="date" t-att-value="state.filters.date_from"
+                                                t-on-change="(ev) => this.setFilter('date_from', ev)"/></label>
+                <label><span>Hasta</span><input type="date" t-att-value="state.filters.date_to"
+                                                t-on-change="(ev) => this.setFilter('date_to', ev)"/></label>
+            </section>
+
+            <section class="o_tms_trip_panel">
+                <div class="o_tms_panel_title"><div><span class="o_tms_eyebrow">Operación</span><h2>Viajes por atender</h2></div><span><t t-esc="state.data.count || 0"/> registros</span></div>
+                <div t-if="state.loading" class="o_tms_loading">Actualizando pizarra…</div>
+                <div t-elif="!state.data.rows.length"
+                     class="o_tms_empty">No hay viajes para los filtros seleccionados.</div>
+                <div t-else="" class="table-responsive o_tms_board_scroll">
+                    <table class="table align-middle o_tms_trip_table">
+                        <thead><tr><th>Viaje</th><th>Órdenes</th><th>Ruta</th><th>Salida planificada</th><th>Llegada planificada</th><th>Proveedor</th><th>Recursos asignados</th><th>Carga</th><th>Estado</th><th aria-label="Acción"/></tr></thead>
+                        <tbody>
+                            <tr t-foreach="state.data.rows" t-as="trip" t-key="trip.id"
+                                t-att-class="trip.delayed ? 'is-delayed' : ''">
+                                <td class="o_tms_trip_identity"><strong t-esc="trip.name"/><small t-if="trip.resource_source" t-att-class="'o_tms_source source-' + trip.resource_source" t-esc="trip.resource_source_label"/></td>
+                                <td><span t-esc="trip.service_orders || '—'"/></td>
+                                <td class="o_tms_route"><strong t-esc="trip.origin || 'Sin origen'"/><small><i class="fa fa-arrow-right" aria-hidden="true"/> <t t-esc="trip.destination || 'Sin destino'"/></small></td>
+                                <td><strong t-esc="trip.planned_departure || '—'"/><small t-if="trip.actual_departure">Real: <t t-esc="trip.actual_departure"/></small></td>
+                                <td><strong t-esc="trip.planned_arrival || '—'"/><small t-if="trip.actual_arrival">Real: <t t-esc="trip.actual_arrival"/></small></td>
+                                <td><span t-esc="trip.carrier || 'Sin proveedor'"/></td>
+                                <td class="o_tms_assignment"><strong><i class="fa fa-truck" aria-hidden="true"/> <t t-esc="trip.vehicle || trip.plate || 'Sin vehículo'"/></strong><small><i class="fa fa-user" aria-hidden="true"/> <t t-esc="trip.driver || 'Sin conductor'"/></small><small t-if="trip.trailer"><i class="fa fa-link" aria-hidden="true"/> <t t-esc="trip.trailer"/></small></td>
+                                <td><span t-esc="trip.capacity_text"/><small><t t-esc="trip.legs_count || 0"/> tramos · <t t-esc="trip.stops_count || 0"/> paradas</small></td>
+                                <td><span t-att-class="'o_tms_badge state-' + trip.state" t-esc="trip.state_label"/><span t-if="trip.delayed" class="o_tms_delay">Atrasado</span></td>
+                                <td><button class="btn btn-sm btn-outline-primary o_tms_open_trip" type="button" title="Abrir viaje" t-on-click="() => this.openTrip(trip.id)"><i class="fa fa-external-link" aria-hidden="true"/><span class="visually-hidden">Abrir viaje</span></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p t-if="state.data.truncated"
+                       class="o_tms_limit_note">Se muestran los 250 viajes más recientes. Use los filtros para acotar el resultado.</p>
+                </div>
+            </section>
+        </main>
+    </t>
+</templates>

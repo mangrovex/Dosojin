@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_transport_guide_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="guide">
+                <t t-set="service_order" t-value="guide.service_order_id"/>
+                <t t-set="request" t-value="service_order.request_id"/>
+                <t t-call="web.external_layout">
+                    <div class="page" style="color:#111111;">
+                        <div style="border:1px solid #111111; padding:10px; margin-bottom:12px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                                <div style="font-size:22px; font-weight:700; letter-spacing:0.4px;">GUÍA DE TRANSPORTE</div>
+                                <div style="font-size:11px;">
+                                    <strong>N.º:</strong> <span t-field="guide.name"/><br/>
+                                    <strong>Estado:</strong> <span t-field="guide.state"/>
+                                </div>
+                            </div>
+                            <div style="font-size:11px; margin-top:6px;">
+                                Fecha de emisión:
+                                <span t-field="guide.generated_at"
+                                      t-options="{&quot;widget&quot;: &quot;datetime&quot;}"/>
+                                <span t-if="guide.generated_by_id">
+                                    – Emisión por: <span t-field="guide.generated_by_id"/>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div style="border:1px solid #111111; margin-bottom:10px;">
+                            <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                                <tr>
+                                    <td style="width:50%; border:1px solid #111111; padding:6px; vertical-align:top; font-weight:700; background:#f3f4f6;">
+                                        REMITENTE<br/>
+                                        <div style="font-weight:normal; margin-top:4px;"><span
+                                                t-field="service_order.partner_id"/></div>
+                                    </td>
+                                    <td style="width:50%; border:1px solid #111111; padding:6px; vertical-align:top; font-weight:700; background:#f3f4f6;">
+                                        DESTINATARIO<br/>
+                                        <div style="font-weight:normal; margin-top:4px;"><span
+                                                t-field="service_order.destination_id"/></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:1px solid #111111; padding:6px; vertical-align:top;">
+                                        <strong>Origen:</strong><br/>
+                                        <span t-field="guide.origin_id"/>
+                                    </td>
+                                    <td style="border:1px solid #111111; padding:6px; vertical-align:top;">
+                                        <strong>Destino:</strong><br/>
+                                        <span t-field="guide.destination_id"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:1px solid #111111; padding:6px; vertical-align:top;"
+                                        colspan="2">
+                                        <strong>Referencia cliente:</strong>
+                                        <span t-field="request.customer_reference"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div style="border:1px solid #111111; margin-bottom:10px;">
+                            <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                                <tr>
+                                    <th colspan="4"
+                                        style="border:1px solid #111111; padding:6px; text-align:left; background:#f3f4f6;">
+                                        DETALLES DEL SERVICIO
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td style="border:1px solid #111111; padding:6px; width:25%;">
+                                        <strong>Orden de servicio</strong><br/>
+                                        <span t-field="service_order"/>
+                                    </td>
+                                    <td style="border:1px solid #111111; padding:6px; width:25%;">
+                                        <strong>Tipo de operación</strong><br/>
+                                        <span t-field="service_order.operation_type"/>
+                                    </td>
+                                    <td style="border:1px solid #111111; padding:6px; width:25%;">
+                                        <strong>Modalidad de carga</strong><br/>
+                                        <span t-field="service_order.cargo_mode"/>
+                                    </td>
+                                    <td style="border:1px solid #111111; padding:6px; width:25%;">
+                                        <strong>Ruta (viaje)</strong><br/>
+                                        <span t-field="guide.trip_id"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:1px solid #111111; padding:6px;">
+                                        <strong>Peso (kg)</strong><br/>
+                                        <span t-field="request.weight"/>
+                                    </td>
+                                    <td style="border:1px solid #111111; padding:6px;">
+                                        <strong>Volumen</strong><br/>
+                                        <span t-field="request.volume"/>
+                                    </td>
+                                    <td style="border:1px solid #111111; padding:6px;">
+                                        <strong>Inicio planificado</strong><br/>
+                                        <span t-field="guide.planned_start"
+                                              t-options="{&quot;widget&quot;: &quot;datetime&quot;}"/>
+                                    </td>
+                                    <td style="border:1px solid #111111; padding:6px;">
+                                        <strong>Fin planificado</strong><br/>
+                                        <span t-field="guide.planned_end"
+                                              t-options="{&quot;widget&quot;: &quot;datetime&quot;}"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:1px solid #111111; padding:6px;" colspan="4">
+                                        <strong>Descripción de la carga</strong><br/>
+                                        <span t-field="request.cargo_description"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div style="border:1px solid #111111; margin-bottom:10px;">
+                            <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                                <tr>
+                                    <th colspan="4"
+                                        style="border:1px solid #111111; padding:6px; text-align:left; background:#f3f4f6;">
+                                        DETALLES DE TRANSPORTE
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td style="border:1px solid #111111; padding:6px; width:25%;">
+                                        <strong>Proveedor</strong><br/>
+                                        <span t-field="guide.provider_id"/>
+                                    </td>
+                                    <td style="border:1px solid #111111; padding:6px; width:25%;">
+                                        <strong>Vehículo</strong><br/>
+                                        <span t-field="guide.vehicle_id"/>
+                                    </td>
+                                    <td style="border:1px solid #111111; padding:6px; width:25%;">
+                                        <strong>Conductor</strong><br/>
+                                        <span t-field="guide.driver_id"/>
+                                    </td>
+                                    <td style="border:1px solid #111111; padding:6px; width:25%;">
+                                        <strong>Viaje</strong><br/>
+                                        <span t-field="guide.trip_id"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="border:1px solid #111111; padding:6px;" colspan="2">
+                                        <strong>Dirección de origen</strong><br/>
+                                        <span t-field="guide.origin_id"
+                                              t-options='{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;street&quot;, &quot;street2&quot;, &quot;city&quot;, &quot;zip&quot;, &quot;state_id&quot;, &quot;country_id&quot;], &quot;no_marker&quot;: True}'/>
+                                    </td>
+                                    <td style="border:1px solid #111111; padding:6px;" colspan="2">
+                                        <strong>Dirección de destino</strong><br/>
+                                        <span t-field="guide.destination_id"
+                                              t-options='{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;street&quot;, &quot;street2&quot;, &quot;city&quot;, &quot;zip&quot;, &quot;state_id&quot;, &quot;country_id&quot;], &quot;no_marker&quot;: True}'/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div style="border:1px solid #111111; padding:6px; font-size:11px; margin-bottom:20px;">
+                            <strong>Notas y observaciones</strong><br/>
+                            ........................................................................................................................<br/>
+                            ........................................................................................................................<br/>
+                            ........................................................................................................................
+                        </div>
+
+                        <table style="width:100%; border-collapse:collapse; font-size:11px; margin-top:20px;">
+                            <tr>
+                                <td style="width:50%; padding:6px; text-align:center; border:1px solid #111111;">
+                                    Firma y sello del transportista
+                                    <div style="height:48px; border-top:1px solid #111111; margin-top:34px;"></div>
+                                </td>
+                                <td style="width:50%; padding:6px; text-align:center; border:1px solid #111111;">
+                                    Firma y sello del cliente
+                                    <div style="height:48px; border-top:1px solid #111111; margin-top:34px;"></div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="font-size:10px; margin-top:6px; color:#374151;">
+                            Documento generado por el sistema TMS - guía con fines operativos y de liquidación.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_transport_guide" model="ir.actions.report">
+        <field name="name">Guía de transporte</field>
+        <field name="model">tms.transport.guide</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">tms_dispatch.report_transport_guide_document</field>
+        <field name="binding_model_id" ref="model_tms_transport_guide"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Guia_%s' % object.name</field>
+    </record>
+</odoo>

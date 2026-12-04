@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tms_service_request_service_list" model="ir.ui.view">
+        <field name="name">tms.service.request.service.list</field>
+        <field name="model">tms.service.request.service</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="request_id"/>
+                <field name="operation_type"/>
+                <field name="cargo_mode"/>
+                <field name="origin_id"/>
+                <field name="destination_id"/>
+                <field name="planned_start"/>
+                <field name="completion_percentage" widget="progressbar"/>
+                <field name="missing_information"/>
+                <field name="state" widget="badge"/>
+                <button name="action_mark_complete" type="object" string="Completar"
+                        class="btn-primary" invisible="state != 'incomplete'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tms_service_request_service_form" model="ir.ui.view">
+        <field name="name">tms.service.request.service.form</field>
+        <field name="model">tms.service.request.service</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_complete" type="object" string="Finalizar registro"
+                            class="btn-success" invisible="state != 'incomplete'"/>
+                    <button name="action_mark_incomplete" type="object" string="Reabrir"
+                            invisible="state != 'complete'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="incomplete,complete"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="request_id"/>
+                            <field name="operation_type"/>
+                            <field name="cargo_mode"/>
+                            <field name="service_type"/>
+                            <field name="origin_id"/>
+                            <field name="destination_id"/>
+                        </group>
+                        <group>
+                            <field name="planned_start"/>
+                            <field name="planned_end"/>
+                            <field name="weight"/>
+                            <field name="volume"/>
+                            <field name="completion_percentage" widget="progressbar"/>
+                            <field name="missing_information"/>
+                        </group>
+                    </group>
+                    <field name="cargo_description"/>
+                    <group>
+                        <field name="registered_at"/>
+                        <field name="registered_by_id"/>
+                        <field name="service_order_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_tms_service_request_service_search" model="ir.ui.view">
+        <field name="name">tms.service.request.service.search</field>
+        <field name="model">tms.service.request.service</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="request_id"/>
+                <field name="origin_id"/>
+                <field name="destination_id"/>
+                <filter name="incomplete" string="Información incompleta"
+                        domain="[('state', '=', 'incomplete')]"/>
+                <separator/>
+                <filter name="group_request" string="Solicitud" domain="[]"
+                        context="{'group_by': 'request_id'}"/>
+                <filter name="group_state" string="Estado" domain="[]"
+                        context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_tms_service_request_form_registration" model="ir.ui.view">
+        <field name="name">tms.service.request.form.registration</field>
+        <field name="model">tms.service.request</field>
+        <field name="inherit_id" ref="tms_core.view_tms_service_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button name="action_add_service" type="object" string="Nuevo servicio"
+                        class="btn-primary" invisible="state != 'draft'"/>
+                <button name="action_open_pending_services" type="object"
+                        string="Completar pendientes"
+                        invisible="pending_service_count == 0"/>
+            </xpath>
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_open_pending_services" type="object" class="oe_stat_button"
+                            icon="fa-exclamation-triangle" invisible="pending_service_count == 0">
+                        <field name="pending_service_count" widget="statinfo" string="Pendientes"/>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="requested_services" string="Servicios">
+                    <group>
+                        <field name="service_registration_state" widget="badge"/>
+                        <field name="service_count"/>
+                        <field name="complete_service_count"/>
+                        <field name="pending_service_count"/>
+                        <field name="services_registration_completed_at"/>
+                    </group>
+                    <field name="service_ids" context="{'default_request_id': id}">
+                        <list>
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="operation_type"/>
+                            <field name="cargo_mode"/>
+                            <field name="origin_id"/>
+                            <field name="destination_id"/>
+                            <field name="completion_percentage" widget="progressbar"/>
+                            <field name="missing_information"/>
+                            <field name="state" widget="badge"/>
+                            <button name="action_mark_complete" type="object" string="Completar"
+                                    class="btn-primary" invisible="state != 'incomplete'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_tms_service_request_list_registration" model="ir.ui.view">
+        <field name="name">tms.service.request.list.registration</field>
+        <field name="model">tms.service.request</field>
+        <field name="inherit_id" ref="tms_core.view_tms_service_request_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='account_manager_id']" position="after">
+                <field name="service_count"/>
+                <field name="pending_service_count"/>
+                <field name="service_registration_state" widget="badge"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_tms_pending_service_requests" model="ir.actions.act_window">
+        <field name="name">Solicitudes pendientes de registro</field>
+        <field name="res_model">tms.service.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'draft'), ('account_manager_id', '=', uid),
+                              ('service_registration_state', 'in', ('empty', 'incomplete'))]</field>
+        <field name="context">{"search_default_my_accounts": 1}</field>
+    </record>
+    <record id="action_tms_request_services" model="ir.actions.act_window">
+        <field name="name">Servicios solicitados</field>
+        <field name="res_model">tms.service.request.service</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_tms_request_service_create" model="ir.actions.act_window">
+        <field name="name">Nuevo servicio solicitado</field>
+        <field name="res_model">tms.service.request.service</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{"default_state": "incomplete", "default_name": "/"}</field>
+    </record>
+    <menuitem id="menu_tms_pending_service_requests" name="Registro pendiente"
+              parent="tms_core.menu_tms_request_registration" action="action_tms_pending_service_requests"
+              sequence="10"/>
+    <menuitem id="menu_tms_request_services" name="Servicios solicitados"
+              parent="tms_core.menu_tms_request_registration" action="action_tms_request_services"
+              sequence="20"/>
+    <menuitem id="menu_tms_request_service_create" name="Crear servicio solicitado"
+              parent="tms_core.menu_tms_request_registration" action="action_tms_request_service_create"
+              sequence="30"/>
+</odoo>

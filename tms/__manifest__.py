@@ -1,0 +1,20 @@
+{
+    "name": "Manex Transport Suite",
+    "summary": "Instalador del flujo operativo unificado de transporte",
+    "version": "20.0.1.10.0",
+    "category": "Manexware/Transportation",
+    "author": "Manexware",
+    "website": "https://www.manexware.com",
+    "license": "OEEL-1",
+    "depends": [
+        "transport",
+        "transport_finance",
+        "transport_fleet",
+        "transport_purchase",
+        "transport_sale",
+        "transport_trade",
+    ],
+    "data": [],
+    "installable": True,
+    "application": True,
+}

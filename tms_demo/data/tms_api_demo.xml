@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="api_credential_demo" model="tms.api.credential">
+        <field name="name">Integración sandbox demo</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="token_hash">501f08bb80669661ce07665bee0163aca76c3d154d5902da45f9abad1a49ff93</field>
+        <field name="token_hint">en-2026</field>
+        <field name="scope_codes">tms:read,tms:write,tracking:read</field>
+        <field name="rate_limit_per_minute">60</field>
+    </record>
+    <record id="api_log_demo" model="tms.api.log">
+        <field name="credential_id" ref="api_credential_demo"/>
+        <field name="endpoint">/api/tms/v1/trips</field>
+        <field name="method">GET</field>
+        <field name="correlation_id">DEMO-CORRELATION-001</field>
+        <field name="status_code">200</field>
+        <field name="duration_ms">42</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="api_idempotency_demo" model="tms.api.idempotency">
+        <field name="credential_id" ref="api_credential_demo"/>
+        <field name="key">DEMO-IDEMPOTENCY-001</field>
+        <field name="endpoint">/api/tms/v1/events</field>
+        <field name="method">POST</field>
+        <field name="request_hash">demo-request-hash</field>
+        <field name="status_code">201</field>
+        <field name="response_payload">{"demo": true, "status": "created"}</field>
+    </record>
+    <record id="webhook_subscription_demo" model="tms.webhook.subscription">
+        <field name="name">Webhook sandbox demo</field>
+        <field name="credential_id" ref="api_credential_demo"/>
+        <field name="target_url">https://example.invalid/farletza-demo-webhook</field>
+        <field name="event_codes">trip.updated,order.completed</field>
+        <field name="secret_hash">9e5d3e9538bd5ea57de58bb6eb6f496d0902107c24341b5fccb17b398646edb6</field>
+    </record>
+</odoo>

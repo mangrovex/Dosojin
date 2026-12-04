@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_service_request_portal_v2" model="ir.rule">
+        <field name="name">Portal own TMS requests</field>
+        <field name="model_id" ref="tms_core.model_tms_service_request"/>
+        <field name="domain_force">[('partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_service_order_portal_v2" model="ir.rule">
+        <field name="name">Portal own TMS orders</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain_force">[('partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_carrier_offer_portal_v2" model="ir.rule">
+        <field name="name">Portal carrier own offers</field>
+        <field name="model_id" ref="tms_carrier.model_tms_tender_offer"/>
+        <field name="domain_force">[('carrier_profile_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_carrier_profile_portal_v2" model="ir.rule">
+        <field name="name">Portal carrier own profile</field>
+        <field name="model_id" ref="tms_carrier.model_tms_carrier_profile"/>
+        <field name="domain_force">[('partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_carrier_service_order_portal_v2" model="ir.rule">
+        <field name="name">Portal carrier own service orders</field>
+        <field name="model_id" ref="tms_carrier.model_tms_carrier_service_order"/>
+        <field name="domain_force">[('provider_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_carrier_vehicle_portal_v2" model="ir.rule">
+        <field name="name">Portal carrier own vehicles</field>
+        <field name="model_id" ref="tms_carrier.model_tms_carrier_vehicle"/>
+        <field name="domain_force">[('carrier_profile_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_carrier_driver_portal_v2" model="ir.rule">
+        <field name="name">Portal carrier own drivers</field>
+        <field name="model_id" ref="tms_carrier.model_tms_carrier_driver"/>
+        <field name="domain_force">[('carrier_profile_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_carrier_resource_assignment_portal_v2" model="ir.rule">
+        <field name="name">Portal carrier own resource assignments</field>
+        <field name="model_id" ref="tms_carrier.model_tms_carrier_resource_assignment"/>
+        <field name="domain_force">[('carrier_profile_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_carrier_service_document_portal_v2" model="ir.rule">
+        <field name="name">Portal carrier own service documents</field>
+        <field name="model_id" ref="tms_carrier.model_tms_carrier_service_document"/>
+        <field name="domain_force">[('provider_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_event_portal_party_v2" model="ir.rule">
+        <field name="name">Portal TMS events by customer or carrier</field>
+        <field name="model_id" ref="tms_execution.model_tms_event"/>
+        <field name="domain_force">['|', ('service_order_id.partner_id.commercial_partner_id', '=',
+                                          user.partner_id.commercial_partner_id.id),
+                                    ('trip_id.carrier_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_pod_portal_party_v2" model="ir.rule">
+        <field name="name">Portal TMS POD by customer or carrier</field>
+        <field name="model_id" ref="tms_execution.model_tms_pod"/>
+        <field name="domain_force">['|', ('service_order_id.partner_id.commercial_partner_id', '=',
+                                          user.partner_id.commercial_partner_id.id),
+                                    ('trip_id.carrier_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_settlement_carrier_portal_v2" model="ir.rule">
+        <field name="name">Portal carrier own settlements</field>
+        <field name="model_id" ref="tms_settlement.model_tms_settlement"/>
+        <field name="domain_force">[('carrier_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+</odoo>

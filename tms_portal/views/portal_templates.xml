@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_tms_orders" name="Portal TMS Orders">
+        <t t-call="portal.portal_layout">
+            <t t-set="title">TMS</t>
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2>Ordenes de transporte</h2>
+                    <a class="btn btn-sm btn-outline-secondary"
+                       href="/my/tms/customer/requests">Solicitudes</a>
+                </div>
+                <table class="table table-sm">
+                    <thead><tr><th>Orden</th><th>Cliente</th><th>Estado</th><th>Fecha</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="orders" t-as="order">
+                            <td><a t-att-href="'/my/tms/order/%s' % order.id"
+                                   t-esc="order.name"/></td>
+                            <td><span t-field="order.partner_id"/></td>
+                            <td><span t-field="order.state"/></td>
+                            <td><span t-field="order.planned_datetime"/></td>
+                        </tr>
+                        <tr t-if="not orders">
+                            <td colspan="4"
+                                class="text-muted">No hay ordenes visibles para este cliente.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_tms_requests" name="Portal TMS Requests">
+        <t t-call="portal.portal_layout">
+            <t t-set="title">Solicitudes TMS</t>
+            <div class="container">
+                <h2 class="mb-3">Solicitudes</h2>
+                <table class="table table-sm">
+                    <thead><tr><th>Solicitud</th><th>Origen</th><th>Estado</th><th>Fecha</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="requests" t-as="service_request">
+                            <td><a t-att-href="'/my/tms/customer/request/%s' % service_request.id"
+                                   t-field="service_request.name"/></td>
+                            <td><span t-field="service_request.source"/></td>
+                            <td><span t-field="service_request.state"/></td>
+                            <td><span t-field="service_request.request_datetime"/></td>
+                        </tr>
+                        <tr t-if="not requests">
+                            <td colspan="4" class="text-muted">No hay solicitudes visibles.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <a class="btn btn-outline-secondary" href="/my/tms/orders">Volver a órdenes</a>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_tms_request_detail" name="Portal TMS Request Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="title">Solicitud TMS</t>
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h2>Solicitud <span t-esc="request.name"/></h2>
+                    <a href="/my/tms/customer/requests"
+                       class="btn btn-outline-secondary btn-sm">Volver</a>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-6">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">Estado y referencia</h5>
+                                <table class="table table-sm mb-0">
+                                    <tr><th>Estado</th><td><span t-field="request.state"/></td></tr>
+                                    <tr><th>Origen</th><td><span
+                                            t-field="request.source"/></td></tr>
+                                    <tr><th>Prioridad</th><td><span
+                                            t-field="request.priority"/></td></tr>
+                                    <tr><th>Referencia cliente</th><td><span
+                                            t-field="request.customer_reference"/></td></tr>
+                                    <tr><th>Fecha</th><td><span
+                                            t-field="request.request_datetime"/></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div t-if="show_quotations" class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Cotizaciones</h5>
+                        <table class="table table-sm mb-0">
+                            <thead><tr><th>Referencia</th><th>Estado</th><th>Total</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="request.quotation_ids" t-as="quotation">
+                                    <td><span t-field="quotation.name"/></td>
+                                    <td><span t-field="quotation.state"/></td>
+                                    <td><span t-field="quotation.amount_total"/></td>
+                                </tr>
+                                <tr t-if="not request.quotation_ids">
+                                    <td colspan="3"
+                                        class="text-muted">No hay cotizaciones publicadas.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_tms_order_detail" name="Portal TMS Order Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="title">Detalle de orden</t>
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h2>Orden <span t-esc="order.name"/></h2>
+                    <a href="/my/tms/orders" class="btn btn-outline-secondary btn-sm">Volver</a>
+                </div>
+                <div class="row g-3 mt-2">
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Estado</h5>
+                                <table class="table table-sm mb-0">
+                                    <tr><th>Estado</th><td><span t-field="order.state"/></td></tr>
+                                    <tr><th>Origen</th><td><span
+                                            t-field="order.origin_partner_id"/></td></tr>
+                                    <tr><th>Destino</th><td><span
+                                            t-field="order.destination_partner_id"/></td></tr>
+                                    <tr><th>ETA</th><td><span
+                                            t-field="order.deadline_datetime"/></td></tr>
+                                    <tr><th>Proveedor</th><td><span
+                                            t-field="order.provider_id"/></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Hitos</h5>
+                                <table class="table table-sm mb-0">
+                                    <thead><tr><th>Hito</th><th>Plan</th><th>Real</th><th>Estado</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="milestones" t-as="milestone">
+                                            <td><span t-esc="milestone.name"/></td>
+                                            <td><span
+                                                    t-field="milestone.estimated_datetime or milestone.planned_datetime"/></td>
+                                            <td><span t-field="milestone.actual_datetime"/></td>
+                                            <td><span t-field="milestone.is_blocking"/></td>
+                                        </tr>
+                                        <tr t-if="not milestones">
+                                            <td colspan="4"
+                                                class="text-muted">No hay hitos para esta orden.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3 mt-3">
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Documentos</h5>
+                                <table class="table table-sm mb-0">
+                                    <thead><tr><th>Documento</th><th>Estado</th><th>Fecha</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="documents" t-as="doc">
+                                            <td><span t-field="doc.name"/></td>
+                                            <td><span t-field="doc.state"/></td>
+                                            <td><span t-field="doc.issue_date"/></td>
+                                        </tr>
+                                        <tr t-if="not documents">
+                                            <td colspan="3"
+                                                class="text-muted">No hay documentos visibles.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Eventos</h5>
+                                <table class="table table-sm mb-0">
+                                    <thead><tr><th>Evento</th><th>Fecha</th><th>Descripción</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="events" t-as="event">
+                                            <td><span t-field="event.event_type"/></td>
+                                            <td><span t-field="event.event_datetime"/></td>
+                                            <td><span t-esc="event.description or '-'"/></td>
+                                        </tr>
+                                        <tr t-if="not events">
+                                            <td colspan="3"
+                                                class="text-muted">No hay eventos visibles.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3 mt-3">
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Incidencias</h5>
+                                <table class="table table-sm mb-0">
+                                    <thead><tr><th>Tipo</th><th>Estado</th><th>Severidad</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="incidents" t-as="incident">
+                                            <td><span t-field="incident.category"/></td>
+                                            <td><span t-field="incident.state"/></td>
+                                            <td><span t-field="incident.severity"/></td>
+                                        </tr>
+                                        <tr t-if="not incidents">
+                                            <td colspan="3"
+                                                class="text-muted">No hay incidencias publicadas.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Facturas</h5>
+                                <table class="table table-sm mb-0">
+                                    <thead><tr><th>Documento</th><th>Tipo</th><th>Estado</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="invoices" t-as="invoice">
+                                            <td><span t-field="invoice.name"/></td>
+                                            <td><span t-field="invoice.move_type"/></td>
+                                            <td><span t-field="invoice.state"/></td>
+                                        </tr>
+                                        <tr t-if="not invoices">
+                                            <td colspan="3"
+                                                class="text-muted">No hay facturas visibles.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <p class="text-muted">
+                        POD incluido en la lista de documentos cuando existe y la visibilidad del cliente está
+                        habilitada.
+                    </p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_tms_provider_orders" name="Portal TMS Provider Orders">
+        <t t-call="portal.portal_layout">
+            <t t-set="title">Órdenes de proveedor</t>
+            <div class="container">
+                <h2 class="mb-3">Órdenes asignadas</h2>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Referencia</th>
+                            <th>Estado</th>
+                            <th>Fecha límite de respuesta</th>
+                            <th>Envío</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="provider_orders" t-as="order">
+                            <td><a t-att-href="'/my/tms/provider/order/%s' % order.id"
+                                   t-esc="order.name"/></td>
+                            <td><span t-field="order.state"/></td>
+                            <td><span t-field="order.acceptance_deadline"/></td>
+                            <td><span t-field="order.sent_datetime"/></td>
+                            <td>
+                                <a t-att-href="'/my/tms/provider/order/%s' % order.id"
+                                   class="btn btn-sm btn-outline-primary">Ver</a>
+                            </td>
+                        </tr>
+                        <tr t-if="not provider_orders">
+                            <td colspan="5"
+                                class="text-muted">No hay invitaciones activas para este proveedor.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_tms_provider_order_detail" name="Portal TMS Provider Order Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="title">Detalle de orden de proveedor</t>
+            <div class="container">
+                <div t-if="message and feedback_type == 'error'" class="alert alert-danger">
+                    <t t-esc="message"/>
+                </div>
+                <div t-if="message and feedback_type == 'success'" class="alert alert-success">
+                    <t t-esc="message"/>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-start">
+                    <h2 class="mb-3">Referencia: <span t-esc="provider_order.name"/></h2>
+                    <a class="btn btn-outline-secondary btn-sm"
+                       href="/my/tms/provider/orders">Volver</a>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Estado y oferta</h5>
+                                <table class="table table-sm mb-0">
+                                    <tr><th>Orden de transporte</th><td><span
+                                            t-field="provider_order.order_id.name"/></td></tr>
+                                    <tr><th>Estado</th><td><span
+                                            t-field="provider_order.state"/></td></tr>
+                                    <tr><th>Oferta propuesta</th><td><span
+                                            t-field="provider_order.proposed_rate"/></td></tr>
+                                    <tr><th>Tarifa aceptada</th><td><span
+                                            t-field="provider_order.accepted_rate"/></td></tr>
+                                    <tr><th>Límite de respuesta</th><td><span
+                                            t-field="provider_order.acceptance_deadline"/></td></tr>
+                                    <tr><th>Recibida</th><td><span
+                                            t-field="provider_order.sent_datetime"/></td></tr>
+                                    <tr><th>Respondida</th><td><span
+                                            t-field="provider_order.response_datetime"/></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Condiciones</h5>
+                                <p><t t-esc="provider_order.conditions or 'Sin condiciones registradas'"/></p>
+                                <p class="mb-0" t-if="provider_order.vehicle_id"><strong>Vehículo
+                                    asignado:</strong> <span
+                                        t-field="provider_order.vehicle_id"/></p>
+                                <p class="mb-0"
+                                   t-if="provider_order.driver_id"><strong>Conductor:</strong> <span
+                                        t-field="provider_order.driver_id"/></p>
+                                <p class="mb-0"
+                                   t-if="provider_order.rejection_reason"><strong>Último
+                                    rechazo:</strong> <span
+                                        t-esc="provider_order.rejection_reason"/></p>
+                                <p class="mb-0" t-if="provider_order.change_request"><strong>Cambio
+                                    solicitado:</strong> <span
+                                        t-esc="provider_order.change_request"/></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h4>Acciones</h4>
+                    <div class="btn-group"
+                         t-if="provider_order.state in ('sent', 'change_requested')">
+                        <form t-att-action="'/my/tms/provider/order/%s/accept' % provider_order.id"
+                              method="post"
+                              class="d-inline">
+                            <input type="hidden" name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+                            <button type="submit" class="btn btn-success">Aceptar</button>
+                        </form>
+                        <form t-att-action="'/my/tms/provider/order/%s/reject' % provider_order.id"
+                              method="post"
+                              class="d-inline ms-2">
+                            <input type="hidden" name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+                            <input type="text" name="rejection_reason"
+                                   class="form-control d-inline-block"
+                                   placeholder="Razón de rechazo" style="width: 220px;"/>
+                            <button type="submit"
+                                    class="btn btn-outline-danger ms-2">Rechazar</button>
+                        </form>
+                        <form t-att-action="'/my/tms/provider/order/%s/request-change' % provider_order.id"
+                              method="post" class="d-inline ms-2">
+                            <input type="hidden" name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+                            <input type="text" name="change_request"
+                                   class="form-control d-inline-block"
+                                   placeholder="Solicitar cambio" style="width: 220px;"/>
+                            <button type="submit"
+                                    class="btn btn-outline-warning ms-2">Solicitar cambio</button>
+                        </form>
+                    </div>
+                    <div t-if="provider_order.state not in ('sent', 'change_requested')"
+                         class="text-muted">
+                        No hay acciones disponibles para el estado actual.
+                    </div>
+                </div>
+
+                <div class="mb-4" t-if="provider_order.state in ('accepted',)">
+                    <div class="alert alert-info">Esta orden ya fue aceptada.</div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

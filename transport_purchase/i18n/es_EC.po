@@ -1,0 +1,111 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* transport_purchase
+#
+msgid ""
+msgstr "Project-Id-Version: Odoo Server 19.0+e\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-10-06 18:23+0000\nPO-Revision-Date: 2026-10-06 18:23+0000\nLast-Translator: \nLanguage-Team: Español (Ecuador)\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nLanguage: es_EC\n"
+
+#. module: transport_purchase
+#. odoo-python
+#: code:addons/transport_purchase/models/transport_purchase.py:0
+msgid "A subcontracted order needs a carrier and a carrier service product."
+msgstr "Una orden subcontratada requiere un transportista y un producto de servicio del transportista."
+
+#. module: transport_purchase
+#: model:ir.model.fields,field_description:transport_purchase.field_transport_order__purchase_product_id
+msgid "Carrier Service Product"
+msgstr "Producto de servicio del transportista"
+
+#. module: transport_purchase
+#: model_terms:ir.ui.view,arch_db:transport_purchase.transport_order_view_form_purchase
+msgid "Create carrier RFQ"
+msgstr "Crear solicitud de cotización al transportista"
+
+#. module: transport_purchase
+#. odoo-python
+#: code:addons/transport_purchase/models/transport_purchase.py:0
+msgid "Create the carrier RFQ before operational execution starts."
+msgstr "Cree la solicitud de cotización al transportista antes de iniciar la ejecución operativa."
+
+#. module: transport_purchase
+#: model:ir.model.fields,field_description:transport_purchase.field_product_template__display_name
+#: model:ir.model.fields,field_description:transport_purchase.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:transport_purchase.field_transport_order__display_name
+msgid "Display Name"
+msgstr "Nombre en pantalla"
+
+#. module: transport_purchase
+#: model:ir.model.fields,field_description:transport_purchase.field_product_template__id
+#: model:ir.model.fields,field_description:transport_purchase.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:transport_purchase.field_transport_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: transport_purchase
+#. odoo-python
+#: code:addons/transport_purchase/models/transport_purchase.py:0
+msgid "Only a Coordinator can create a carrier RFQ."
+msgstr "Solo un coordinador puede crear una solicitud de cotización al transportista."
+
+#. module: transport_purchase
+#. odoo-python
+#: code:addons/transport_purchase/models/transport_purchase.py:0
+msgid ""
+"Own-fleet orders cannot keep carrier purchase lines. Change or remove the "
+"purchase before switching execution mode."
+msgstr "Las órdenes con flota propia no pueden conservar líneas de compra del transportista. Modifique o elimine la compra antes de cambiar la modalidad de ejecución."
+
+#. module: transport_purchase
+#: model:ir.model,name:transport_purchase.model_product_template
+msgid "Product"
+msgstr "Producto"
+
+#. module: transport_purchase
+#: model:ir.model.fields,field_description:transport_purchase.field_transport_order__purchase_line_ids
+msgid "Purchase Line"
+msgstr "Línea de compra"
+
+#. module: transport_purchase
+#: model:ir.model.fields,field_description:transport_purchase.field_transport_order__purchase_order_count
+msgid "Purchase Order Count"
+msgstr "Número de órdenes de compra"
+
+#. module: transport_purchase
+#: model:ir.model,name:transport_purchase.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Línea de la orden de compra"
+
+#. module: transport_purchase
+#. odoo-python
+#: code:addons/transport_purchase/models/transport_purchase.py:0
+msgid "Purchase Orders"
+msgstr "Órdenes de compra"
+
+#. module: transport_purchase
+#: model_terms:ir.ui.view,arch_db:transport_purchase.transport_order_view_form_purchase
+msgid "Purchases"
+msgstr "Compras"
+
+#. module: transport_purchase
+#: model_terms:ir.ui.view,arch_db:transport_purchase.transport_order_view_form_purchase
+msgid "Subcontracting"
+msgstr "Subcontratación"
+
+#. module: transport_purchase
+#: model:ir.model.fields,field_description:transport_purchase.field_product_product__is_transport_cost
+#: model:ir.model.fields,field_description:transport_purchase.field_product_template__is_transport_cost
+msgid "Transport Cost Service"
+msgstr "Servicio de costo de transporte"
+
+#. module: transport_purchase
+#: model:ir.model,name:transport_purchase.model_transport_order
+#: model:ir.model.fields,field_description:transport_purchase.field_purchase_order_line__transport_order_id
+msgid "Transport Order"
+msgstr "Orden de transporte"
+
+#. module: transport_purchase
+#. odoo-python
+#: code:addons/transport_purchase/models/transport_purchase.py:0
+msgid "order_line.transport_order_id"
+msgstr "order_line.transport_order_id"
+

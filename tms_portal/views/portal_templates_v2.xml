@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="public_tms_tracking" name="Public TMS tracking">
+        <t t-call="website.layout"><div class="container py-5" style="max-width: 900px">
+            <h1>Seguimiento de envío</h1>
+            <div class="card shadow-sm mb-4"><div class="card-body">
+                <h3 t-esc="order.name"/><p class="mb-1">Estado: <strong t-esc="order.state"/></p>
+                <p class="mb-1">ETA: <strong t-esc="tracking['eta'] or 'Por confirmar'"/></p>
+                <p t-if="tracking['delay_minutes']"
+                   class="text-warning mb-1">Demora estimada: <strong><t
+                        t-esc="tracking['delay_minutes']"/> min</strong></p>
+                <t t-if="tracking['last_position']"><p class="mb-0">Última posición: <t
+                        t-esc="tracking['last_position']['datetime']"/> (<t
+                        t-esc="tracking['last_position']['latitude']"/>, <t
+                        t-esc="tracking['last_position']['longitude']"/>)</p></t>
+            </div></div>
+            <h3>Historial</h3><div class="list-group">
+            <div t-foreach="tracking['events']" t-as="event" class="list-group-item"><strong
+                    t-esc="event['name']"/><span class="float-end" t-esc="event['datetime']"/></div>
+            <div t-if="not tracking['events']"
+                 class="alert alert-info">Aún no existen eventos publicados.</div>
+        </div>
+        </div></t>
+    </template>
+    <template id="portal_tms_home_v2" name="TMS portal home">
+        <t t-call="portal.portal_layout"><div
+                class="container py-4"><h2>Mis órdenes de transporte</h2>
+            <a href="/my/tms/requests/new" class="btn btn-primary mb-3">Nueva solicitud</a>
+            <a t-if="carrier_profile" href="/my/tms/carrier/orders"
+               class="btn btn-outline-primary mb-3">Órdenes como proveedor</a>
+            <div class="list-group"><a t-foreach="orders" t-as="order"
+                                       t-attf-href="/my/tms/order/#{order.id}"
+                                       class="list-group-item list-group-item-action"><strong
+                    t-esc="order.name"/> — <span t-esc="order.state"/></a></div>
+        </div></t>
+    </template>
+    <template id="portal_tms_request_form_v2" name="New TMS request">
+        <t t-call="portal.portal_layout"><div class="container py-4"><h2>Nueva solicitud</h2><form
+                method="post">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <select name="branch_id" class="form-select mb-2" required="required"><option
+                    t-foreach="branches" t-as="branch" t-att-value="branch.id"
+                    t-esc="branch.name"/></select>
+            <select name="operation_type" class="form-select mb-2"><option
+                    value="import">Importación</option><option
+                    value="export">Exportación</option><option
+                    value="distribution">Distribución</option></select>
+            <select name="cargo_mode" class="form-select mb-2"><option
+                    value="fcl">FCL</option><option value="lcl">LCL</option><option
+                    value="loose">Carga suelta</option></select>
+            <select name="origin_id" class="form-select mb-2"><option t-foreach="partners"
+                                                                      t-as="partner"
+                                                                      t-att-value="partner.id"
+                                                                      t-esc="partner.display_name"/></select>
+            <select name="destination_id" class="form-select mb-2"><option t-foreach="partners"
+                                                                           t-as="partner"
+                                                                           t-att-value="partner.id"
+                                                                           t-esc="partner.display_name"/></select>
+            <input name="planned_start" type="datetime-local" class="form-control mb-2"
+                   required="required"/><input name="planned_end" type="datetime-local"
+                                               class="form-control mb-2" required="required"/>
+            <button class="btn btn-primary">Crear solicitud</button>
+        </form></div></t>
+    </template>
+    <template id="portal_tms_request_detail_v2" name="TMS request detail"><t
+            t-call="portal.portal_layout"><div class="container py-4"><h2 t-esc="record.name"/><p
+            t-esc="record.state"/></div></t></template>
+    <template id="portal_tms_order_detail_v2" name="TMS order detail"><t
+            t-call="portal.portal_layout"><div class="container py-4"><h2
+            t-esc="order.name"/><p>Estado: <span t-esc="order.state"/></p><p>ETA: <span
+            t-esc="tracking['eta']"/></p><ul><li t-foreach="tracking['events']" t-as="event"><span
+            t-esc="event['datetime']"/> — <span
+            t-esc="event['name']"/></li></ul></div></t></template>
+    <template id="portal_tms_carrier_tenders_v2" name="Carrier tenders"><t
+            t-call="portal.portal_layout"><div class="container py-4"><h2>Licitaciones</h2><a
+            href="/my/tms/carrier/orders" class="btn btn-primary mb-3">Órdenes de servicio</a><div
+            t-foreach="offers" t-as="offer" class="card p-3 mb-2"><strong
+            t-esc="offer.tender_id.name"/><form
+            t-attf-action="/my/tms/carrier/offer/#{offer.id}/submit" method="post"><input
+            type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/><input name="amount"
+                                                                                       type="number"
+                                                                                       step="0.01"
+                                                                                       class="form-control my-2"/><button
+            class="btn btn-success">Presentar oferta</button></form></div></div></t></template>
+    <template id="portal_tms_carrier_service_orders_v2" name="Carrier service orders">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <h2>Órdenes de servicio recibidas</h2>
+                <a href="/my/tms/carrier/orders/documents-pending"
+                   class="btn btn-warning mb-3">Documentación pendiente</a>
+                <div class="list-group">
+                    <a t-foreach="provider_orders" t-as="provider_order"
+                       t-attf-href="/my/tms/carrier/order/#{provider_order.id}"
+                       class="list-group-item list-group-item-action">
+                        <strong t-esc="provider_order.name"/>
+                        <span class="ms-2" t-esc="provider_order.service_order_name"/>
+                        <span class="badge text-bg-secondary float-end"
+                              t-esc="provider_order.state"/>
+                    </a>
+                </div>
+                <div t-if="not provider_orders" class="alert alert-info">
+                    No existen órdenes pendientes.
+                </div>
+            </div>
+        </t>
+    </template>
+    <template id="portal_tms_carrier_service_order_detail_v2" name="Carrier service order detail">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <h2 t-esc="provider_order.name"/>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <p><strong>Servicio:</strong>
+                            <span t-esc="provider_order.service_order_name"/></p>
+                        <p><strong>Origen:</strong>
+                            <span t-esc="provider_order.origin_name"/></p>
+                        <p><strong>Destino:</strong>
+                            <span t-esc="provider_order.destination_name"/></p>
+                        <p><strong>Inicio:</strong>
+                            <span t-field="provider_order.planned_start"/></p>
+                        <p><strong>Fin:</strong>
+                            <span t-field="provider_order.planned_end"/></p>
+                        <p><strong>Estado:</strong>
+                            <span t-esc="provider_order.state"/></p>
+                    </div>
+                </div>
+                <form t-if="provider_order.state == 'sent'"
+                      t-attf-action="/my/tms/carrier/order/#{provider_order.id}/received"
+                      method="post" class="mb-3">
+                    <input type="hidden" name="csrf_token"
+                           t-att-value="request.csrf_token()"/>
+                    <button class="btn btn-primary">Confirmar recepción</button>
+                </form>
+                <div t-if="provider_order.state in ('sent', 'received')" class="row g-3">
+                    <div class="col-lg-6">
+                        <form t-attf-action="/my/tms/carrier/order/#{provider_order.id}/accept"
+                              method="post" class="card card-body">
+                            <input type="hidden" name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+                            <h4>Aceptar orden</h4>
+                            <label class="form-label">Número de orden de trabajo</label>
+                            <input name="provider_work_order_reference" required="required"
+                                   class="form-control mb-2"/>
+                            <label class="form-label">Observación</label>
+                            <textarea name="provider_response_note"
+                                      class="form-control mb-2"/>
+                            <button class="btn btn-success">Aceptar y registrar</button>
+                        </form>
+                    </div>
+                    <div class="col-lg-6">
+                        <form t-attf-action="/my/tms/carrier/order/#{provider_order.id}/reject"
+                              method="post" class="card card-body">
+                            <input type="hidden" name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+                            <h4>No aceptar orden</h4>
+                            <label class="form-label">Motivo</label>
+                            <textarea name="rejection_reason" required="required"
+                                      class="form-control mb-2"/>
+                            <button class="btn btn-danger">Notificar rechazo</button>
+                        </form>
+                    </div>
+                </div>
+                <div t-if="provider_order.state == 'accepted'" class="alert alert-success">
+                    Orden aceptada. Orden de trabajo:
+                    <strong t-esc="provider_order.provider_work_order_reference"/>.
+                </div>
+                <div t-if="provider_order.state == 'accepted'" class="card mb-3">
+                    <div class="card-body">
+                        <h4>Asignación de recursos</h4>
+                        <form t-if="provider_order.resource_state == 'pending'"
+                              t-attf-action="/my/tms/carrier/order/#{provider_order.id}/resources"
+                              method="post">
+                            <input type="hidden" name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+                            <label class="form-label">Vehículo disponible</label>
+                            <select name="vehicle_id" class="form-select mb-2"
+                                    required="required">
+                                <option value="">Seleccione...</option>
+                                <option t-foreach="vehicles" t-as="vehicle"
+                                        t-att-value="vehicle.id"
+                                        t-esc="vehicle.vehicle_id.display_name"/>
+                            </select>
+                            <label class="form-label">Conductor disponible</label>
+                            <select name="driver_id" class="form-select mb-2"
+                                    required="required">
+                                <option value="">Seleccione...</option>
+                                <option t-foreach="drivers" t-as="driver"
+                                        t-att-value="driver.id"
+                                        t-esc="driver.display_name"/>
+                            </select>
+                            <button class="btn btn-primary"
+                                    t-att-disabled="not vehicles or not drivers">
+                                Asignar recursos
+                            </button>
+                            <div t-if="not vehicles or not drivers"
+                                 class="alert alert-warning mt-2">
+                                No existen recursos habilitados disponibles.
+                            </div>
+                        </form>
+                        <div t-if="provider_order.resource_state == 'assigned'"
+                             class="alert alert-success">
+                            Vehículo:
+                            <strong t-esc="provider_order.resource_assignment_id.vehicle_id.vehicle_id.display_name"/>.
+                            Conductor:
+                            <strong t-esc="provider_order.resource_assignment_id.driver_id.display_name"/>.
+                        </div>
+                    </div>
+                </div>
+                <div t-if="provider_order.state == 'accepted' and provider_order.resource_state == 'assigned'"
+                     class="card mb-3">
+                    <div class="card-body">
+                        <h4>Documentación del servicio</h4>
+                        <div t-if="provider_order.documentation_state == 'undecided'"
+                             class="row g-3 mb-3">
+                            <div class="col-lg-6">
+                                <form t-attf-action="/my/tms/carrier/order/#{provider_order.id}/documents/required"
+                                      method="post" class="card card-body">
+                                    <input type="hidden" name="csrf_token"
+                                           t-att-value="request.csrf_token()"/>
+                                    <label class="form-label">
+                                        Cantidad de documentos requeridos
+                                    </label>
+                                    <input name="required_document_count" type="number"
+                                           min="1" value="1" required="required"
+                                           class="form-control mb-2"/>
+                                    <button class="btn btn-primary">
+                                        Marcar documentación requerida
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="col-lg-6">
+                                <form t-attf-action="/my/tms/carrier/order/#{provider_order.id}/documents/not-required"
+                                      method="post" class="card card-body">
+                                    <input type="hidden" name="csrf_token"
+                                           t-att-value="request.csrf_token()"/>
+                                    <p>Este servicio no necesita documentos.</p>
+                                    <button class="btn btn-outline-secondary">
+                                        No requiere documentación
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        <div t-if="provider_order.documentation_state == 'pending'"
+                             class="alert alert-warning">
+                            Requeridos:
+                            <strong t-esc="provider_order.required_document_count"/>.
+                            Disponibles:
+                            <strong t-esc="provider_order.available_document_count"/>.
+                            Enviados:
+                            <strong t-esc="provider_order.sent_document_count"/>.
+                            Faltantes:
+                            <strong t-esc="provider_order.missing_document_count"/>.
+                        </div>
+                        <form t-if="provider_order.documentation_state == 'pending'"
+                              t-attf-action="/my/tms/carrier/order/#{provider_order.id}/documents/upload"
+                              method="post" enctype="multipart/form-data"
+                              class="card card-body mb-3">
+                            <input type="hidden" name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+                            <label class="form-label">Nombre del documento</label>
+                            <input name="document_name" class="form-control mb-2"
+                                   required="required"/>
+                            <label class="form-label">Archivo</label>
+                            <input name="document_file" type="file"
+                                   class="form-control mb-2" required="required"/>
+                            <button class="btn btn-primary">Cargar documento</button>
+                        </form>
+                        <ul t-if="provider_order.service_document_ids"
+                            class="list-group mb-3">
+                            <li t-foreach="provider_order.service_document_ids"
+                                t-as="document" class="list-group-item">
+                                <span t-esc="document.name"/>
+                                <span class="badge text-bg-secondary float-end"
+                                      t-esc="document.state"/>
+                            </li>
+                        </ul>
+                        <form t-if="provider_order.documentation_state == 'pending' and provider_order.available_document_count &gt; 0"
+                              t-attf-action="/my/tms/carrier/order/#{provider_order.id}/documents/send"
+                              method="post">
+                            <input type="hidden" name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+                            <button class="btn btn-success">
+                                Enviar documentos disponibles
+                            </button>
+                        </form>
+                        <div t-if="provider_order.documentation_state == 'not_required'"
+                             class="alert alert-info">
+                            El servicio fue marcado sin documentación requerida.
+                        </div>
+                        <div t-if="provider_order.documentation_state == 'complete'"
+                             class="alert alert-success">
+                            Documentación enviada y marcada como completa.
+                        </div>
+                    </div>
+                </div>
+                <div t-if="provider_order.state == 'rejected'" class="alert alert-danger">
+                    Orden rechazada: <span t-esc="provider_order.rejection_reason"/>.
+                </div>
+                <div t-if="provider_order.state == 'accepted' and provider_order.resource_state == 'assigned'"
+                     class="card mb-3">
+                    <div class="card-body">
+                        <h4>Ejecución del servicio</h4>
+                        <p>
+                            Estado:
+                            <span class="badge text-bg-info"
+                                  t-esc="provider_order.execution_state"/>
+                        </p>
+                        <t t-set="execution_ready"
+                           t-value="provider_order.resource_assignment_id.operations_state == 'registered' and (provider_order.documentation_state == 'not_required' or provider_order.document_reception_state == 'complete')"/>
+                        <form t-if="provider_order.execution_state == 'pending' and execution_ready"
+                              t-attf-action="/my/tms/carrier/order/#{provider_order.id}/service/start"
+                              method="post">
+                            <input type="hidden" name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+                            <button class="btn btn-primary">Iniciar servicio</button>
+                        </form>
+                        <div t-if="provider_order.execution_state == 'pending' and not execution_ready"
+                             class="alert alert-warning">
+                            El servicio espera el registro operativo de recursos o
+                            la validación de su documentación previa.
+                        </div>
+                        <form t-if="provider_order.execution_state == 'in_progress'"
+                              t-attf-action="/my/tms/carrier/order/#{provider_order.id}/service/complete"
+                              method="post" enctype="multipart/form-data"
+                              class="mt-3">
+                            <input type="hidden" name="csrf_token"
+                                   t-att-value="request.csrf_token()"/>
+                            <label class="form-label">Nombre del receptor</label>
+                            <input name="receiver_name" required="required"
+                                   class="form-control mb-2"/>
+                            <label class="form-label">Identificación del receptor</label>
+                            <input name="receiver_document" required="required"
+                                   class="form-control mb-2"/>
+                            <label class="form-label">Firma o acta firmada</label>
+                            <input name="signature_file" type="file"
+                                   required="required" class="form-control mb-2"/>
+                            <label class="form-label">
+                                Documentos posteriores pendientes
+                            </label>
+                            <input name="pending_document_count" type="number"
+                                   min="0" value="0" required="required"
+                                   class="form-control mb-2"/>
+                            <label class="form-label">Observaciones</label>
+                            <textarea name="observations"
+                                      class="form-control mb-2"/>
+                            <button class="btn btn-success">
+                                Finalizar y notificar servicio
+                            </button>
+                        </form>
+                        <div t-if="provider_order.execution_state == 'documentation_pending'"
+                             class="alert alert-warning">
+                            Servicio ejecutado. Envíe los documentos posteriores
+                            pendientes desde la sección documental.
+                        </div>
+                        <div t-if="provider_order.execution_state == 'completed'"
+                             class="alert alert-success">
+                            Servicio finalizado y entregado al proceso de liquidación.
+                        </div>
+                        <div t-if="provider_order.completion_pod_id" class="mt-2">
+                            POD: <strong t-esc="provider_order.completion_pod_id.name"/>
+                        </div>
+                        <div t-if="provider_order.execution_settlement_id"
+                             class="mt-2">
+                            Liquidación:
+                            <strong t-esc="provider_order.execution_settlement_id.name"/>.
+                            Total:
+                            <span t-field="provider_order.execution_settlement_id.amount_total"/>.
+                            Estado:
+                            <span t-field="provider_order.execution_settlement_id.state"/>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+    <template id="portal_tms_carrier_pending_documents_v2" name="Carrier pending documents">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <h2>Órdenes con documentación pendiente</h2>
+                <a href="/my/tms/carrier/orders"
+                   class="btn btn-outline-secondary mb-3">Todas las órdenes</a>
+                <div class="list-group">
+                    <a t-foreach="provider_orders" t-as="provider_order"
+                       t-attf-href="/my/tms/carrier/order/#{provider_order.id}"
+                       class="list-group-item list-group-item-action">
+                        <strong t-esc="provider_order.name"/>
+                        <span class="ms-2" t-esc="provider_order.service_order_name"/>
+                        <span class="badge text-bg-warning float-end">
+                            <t t-esc="provider_order.missing_document_count"/>
+                            faltante(s)
+                        </span>
+                    </a>
+                </div>
+                <div t-if="not provider_orders" class="alert alert-success">
+                    No existen órdenes con documentación pendiente.
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="incident_type_temperature_excursion" model="tms.incident.type">
+        <field name="name">Excursión de temperatura</field>
+        <field name="code">TEMP_EXCURSION</field>
+        <field name="severity">high</field>
+    </record>
+    <record id="event_vehicle_assigned" model="tms.event.type">
+        <field name="name">Vehículo asignado</field>
+        <field name="code">vehicle_assigned</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="event_driver_confirmed" model="tms.event.type">
+        <field name="name">Conductor confirmado</field>
+        <field name="code">driver_confirmed</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="event_heading_origin" model="tms.event.type">
+        <field name="name">Rumbo al origen</field>
+        <field name="code">heading_to_origin</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="event_arrived_origin" model="tms.event.type">
+        <field name="name">Arribo al origen</field>
+        <field name="code">arrived_origin</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="event_loading_started" model="tms.event.type">
+        <field name="name">Inicio de carga</field>
+        <field name="code">loading_started</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="event_loading_finished" model="tms.event.type">
+        <field name="name">Fin de carga</field>
+        <field name="code">loading_finished</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="event_departed_origin" model="tms.event.type">
+        <field name="name">Salida de origen</field>
+        <field name="code">departed_origin</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="event_in_transit" model="tms.event.type">
+        <field name="name">En tránsito</field>
+        <field name="code">in_transit</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="event_checkpoint" model="tms.event.type">
+        <field name="name">Punto de control</field>
+        <field name="code">checkpoint</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="event_arrived_destination" model="tms.event.type">
+        <field name="name">Arribo a destino</field>
+        <field name="code">arrived_destination</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="event_unloading_started" model="tms.event.type">
+        <field name="name">Inicio de descarga</field>
+        <field name="code">unloading_started</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="event_unloading_finished" model="tms.event.type">
+        <field name="name">Fin de descarga</field>
+        <field name="code">unloading_finished</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="event_delivered" model="tms.event.type">
+        <field name="name">Entregado</field>
+        <field name="code">delivered</field>
+        <field name="sequence">130</field>
+        <field name="closes_delivery">True</field>
+    </record>
+    <record id="event_pod_received" model="tms.event.type">
+        <field name="name">POD recibido</field>
+        <field name="code">pod_received</field>
+        <field name="sequence">140</field>
+    </record>
+    <record id="event_completed" model="tms.event.type">
+        <field name="name">Completado</field>
+        <field name="code">completed</field>
+        <field name="sequence">150</field>
+    </record>
+</odoo>

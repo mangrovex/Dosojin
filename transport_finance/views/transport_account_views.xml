@@ -1,0 +1,130 @@
+<odoo>
+    <record id="res_partner_view_form_transport_chassis_tax" model="ir.ui.view">
+        <field name="name">res.partner.form.transport.chassis.tax</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="invoice_chassis_with_vat" groups="transport.group_transport_user,transport.group_transport_finance,transport.group_transport_manager"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="transport_order_view_form_account" model="ir.ui.view">
+        <field name="name">transport.order.form.account</field>
+        <field name="model">transport.order</field>
+        <field name="inherit_id" ref="transport.transport_order_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_close_financial" type="object" string="Close financially" class="btn-primary"
+                        groups="transport.group_transport_finance" invisible="review_state != 'analyst_approved'"/>
+                <button name="action_create_charge_invoice" type="object" string="Create charge invoice"
+                        groups="transport.group_transport_finance" invisible="state in ('draft', 'cancelled')"/>
+                <button name="action_create_service_invoice" type="object" string="Crear factura de servicios"
+                        groups="transport.group_transport_finance" invisible="state in ('draft', 'cancelled')"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-money">
+                    <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                </button>
+                <button name="action_view_charges" type="object" class="oe_stat_button" icon="fa-list">
+                    <field name="charge_count" widget="statinfo" string="Charges"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='review']" position="inside">
+                <group string="Resumen operativo-financiero">
+                    <group>
+                        <field name="expected_revenue_amount" readonly="1"/>
+                        <field name="expected_cost_amount" readonly="1"/>
+                        <field name="committed_cost_amount" readonly="1"/>
+                        <field name="expected_margin_amount" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="revenue_amount" readonly="1"/>
+                        <field name="cost_amount" readonly="1"/>
+                        <field name="expense_amount" readonly="1"/>
+                        <field name="margin_amount" readonly="1"/>
+                        <field name="margin_percent" readonly="1"/>
+                    </group>
+                </group>
+                <group string="Cargos adicionales">
+                    <field name="charge_ids">
+                        <list editable="bottom">
+                            <field name="name"/>
+                            <field name="trip_id"/>
+                            <field name="stop_id"/>
+                            <field name="charge_type"/>
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="uom_name"/>
+                            <field name="unit_price"/>
+                            <field name="subtotal" readonly="1"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </group>
+                <group string="Desviaciones" invisible="state == 'draft'">
+                    <field name="revenue_deviation_amount" readonly="1"/>
+                    <field name="cost_deviation_amount" readonly="1"/>
+                    <field name="margin_deviation_amount" readonly="1"/>
+                </group>
+            </xpath>
+            <xpath expr="//page[@name='services']//field[@name='price_unit']" position="after">
+                <field name="tax_ids" widget="many2many_tags"/>
+            </xpath>
+            <xpath expr="//page[@name='route']//field[@name='stop_ids']/form/group" position="after">
+                <group string="Stand By" groups="transport.group_transport_operations,transport.group_transport_finance">
+                    <field name="standby_rule_id"/>
+                    <field name="standby_rule_warning" readonly="1" invisible="not standby_rule_warning"/>
+                    <field name="standby_actual_hours" readonly="1"/>
+                    <field name="free_time_hours"/>
+                    <field name="standby_excess_hours" readonly="1"/>
+                    <field name="standby_manual_override" string="Adjust Stand By"/>
+                    <field name="standby_manual_hours" invisible="not standby_manual_override"/>
+                    <field name="standby_adjustment_reason" invisible="not standby_manual_override"/>
+                    <button name="action_propose_standby_charge" type="object" string="Generate charge" invisible="not standby_excess_hours"/>
+                    <field name="standby_charge_ids" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="transport_standby_rule_view_list" model="ir.ui.view">
+        <field name="name">transport.standby.rule.list</field>
+        <field name="model">transport.standby.rule</field>
+        <field name="arch" type="xml"><list><field name="name"/><field name="customer_id"/><field name="service_type_id"/><field name="transport_mode"/><field name="stop_kind"/><field name="free_time_hours"/><field name="product_id"/><field name="price_per_hour"/></list></field>
+    </record>
+    <record id="transport_standby_rule_view_form" model="ir.ui.view">
+        <field name="name">transport.standby.rule.form</field>
+        <field name="model">transport.standby.rule</field>
+        <field name="arch" type="xml"><form string="Stand By Rule"><sheet><group><field name="name"/><field name="sequence"/><field name="company_id" groups="base.group_multi_company"/><field name="active"/></group><group><field name="customer_id"/><field name="service_type_id"/><field name="operation_kind"/><field name="transport_mode"/><field name="stop_kind"/></group><group string="Billing"><field name="free_time_hours"/><field name="product_id"/><field name="price_per_hour"/></group></sheet></form></field>
+    </record>
+    <record id="transport_standby_rule_action" model="ir.actions.act_window">
+        <field name="name">Stand By Rules</field><field name="res_model">transport.standby.rule</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="transport_menu_standby_rules" name="Stand By Rules" parent="transport.transport_menu_configuration" action="transport_standby_rule_action" sequence="50" groups="transport.group_transport_manager"/>
+    <record id="transport_order_view_list_finance" model="ir.ui.view">
+        <field name="name">transport.order.list.finance</field>
+        <field name="model">transport.order</field>
+        <field name="inherit_id" ref="transport.transport_order_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='review_state']" position="after">
+                <field name="expected_revenue_amount" optional="hide"/>
+                <field name="revenue_amount" optional="hide"/>
+                <field name="expected_cost_amount" optional="hide"/>
+                <field name="cost_amount" optional="hide"/>
+                <field name="margin_amount" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="transport_order_control_action" model="ir.actions.act_window">
+        <field name="name">Analyst and Financial Control</field>
+        <field name="res_model">transport.order</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="domain">[('state', 'not in', ('draft', 'cancelled'))]</field>
+        <field name="context">{'search_default_pending_analyst': 1}</field>
+    </record>
+    <menuitem id="transport_menu_finance" name="Finance" parent="transport.transport_menu_root" sequence="30"
+              groups="transport.group_transport_analyst,transport.group_transport_finance,transport.group_transport_manager"/>
+    <menuitem id="transport_menu_control" name="Analyst &amp; Financial Control"
+              parent="transport_menu_finance" action="transport_order_control_action" sequence="10"
+              groups="transport.group_transport_analyst,transport.group_transport_finance"/>
+</odoo>

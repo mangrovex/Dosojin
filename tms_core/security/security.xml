@@ -1,0 +1,63 @@
+<odoo>
+    <record id="module_category_tms" model="ir.module.category">
+        <field name="name">Transportation Management</field>
+        <field name="sequence">35</field>
+    </record>
+    <record id="privilege_tms" model="res.groups.privilege">
+        <field name="name">TMS</field>
+        <field name="category_id" ref="module_category_tms"/>
+        <field name="sequence">35</field>
+    </record>
+
+    <record id="tms_group_commercial" model="res.groups">
+        <field name="name">Commercial</field>
+        <field name="privilege_id" ref="privilege_tms"/>
+    </record>
+    <record id="tms_group_pricing" model="res.groups">
+        <field name="name">Pricing</field>
+        <field name="privilege_id" ref="privilege_tms"/>
+    </record>
+    <record id="tms_group_planner" model="res.groups">
+        <field name="name">Planner</field>
+        <field name="privilege_id" ref="privilege_tms"/>
+    </record>
+    <record id="tms_group_dispatcher" model="res.groups">
+        <field name="name">Dispatcher</field>
+        <field name="privilege_id" ref="privilege_tms"/>
+    </record>
+    <record id="tms_group_operations" model="res.groups">
+        <field name="name">Operations</field>
+        <field name="privilege_id" ref="privilege_tms"/>
+    </record>
+    <record id="tms_group_carrier_manager" model="res.groups">
+        <field name="name">Carrier Manager</field>
+        <field name="privilege_id" ref="privilege_tms"/>
+    </record>
+    <record id="tms_group_freight_auditor" model="res.groups">
+        <field name="name">Freight Auditor</field>
+        <field name="privilege_id" ref="privilege_tms"/>
+    </record>
+    <record id="tms_group_settlement" model="res.groups">
+        <field name="name">Settlement</field>
+        <field name="privilege_id" ref="privilege_tms"/>
+    </record>
+    <record id="tms_group_billing" model="res.groups">
+        <field name="name">Billing</field>
+        <field name="privilege_id" ref="privilege_tms"/>
+    </record>
+    <record id="tms_group_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="privilege_tms"/>
+        <field name="implied_ids" eval="[(4, ref('tms_group_commercial')), (4, ref('tms_group_pricing')), (4, ref('tms_group_planner')), (4, ref('tms_group_dispatcher')), (4, ref('tms_group_operations')), (4, ref('tms_group_carrier_manager'))]"/>
+    </record>
+    <record id="tms_group_internal_auditor" model="res.groups">
+        <field name="name">Internal Auditor</field>
+        <field name="privilege_id" ref="privilege_tms"/>
+    </record>
+    <record id="tms_group_administrator" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="privilege_id" ref="privilege_tms"/>
+        <field name="implied_ids" eval="[(4, ref('tms_group_manager')), (4, ref('tms_group_freight_auditor')), (4, ref('tms_group_settlement')), (4, ref('tms_group_billing')), (4, ref('tms_group_internal_auditor'))]"/>
+    </record>
+
+    </odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_service_order_tracking" model="ir.ui.view">
+        <field name="name">sale.order.form.tracking</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="tms_core.view_tms_service_order_form"/>
+        <field name="arch" type="xml"><xpath expr="//notebook" position="inside">
+            <page name="tracking" string="Tracking"><group><group><field
+                    name="last_event_id"/><field name="last_event_at"/><field
+                    name="tracking_eta"/><field name="tracking_delay_minutes"/></group><group><field
+                    name="tracking_token" password="True"/><field
+                    name="last_gps_position_id"/><button name="action_snapshot_eta" type="object"
+                                                         string="Guardar ETA"
+                                                         class="btn-primary"/><button
+                    name="action_regenerate_tracking_token" type="object"
+                    string="Regenerar enlace"/></group></group>
+                <field name="event_ids" readonly="1"><list><field name="actual_datetime"/><field
+                        name="event_type_id"/><field name="source"/><field name="latitude"/><field
+                        name="longitude"/></list></field>
+                <separator string="Posiciones GPS"/><field name="gps_position_ids"><list
+                        editable="bottom"><field name="recorded_at"/><field name="latitude"/><field
+                        name="longitude"/><field name="speed"/><field name="source"/></list></field>
+                <separator string="Historial ETA"/><field name="eta_snapshot_ids"
+                                                          readonly="1"><list><field
+                        name="calculated_at"/><field name="eta"/><field name="source"/><field
+                        name="remaining_distance"/></list></field>
+                <separator string="Alertas"/><field name="delay_alert_ids" readonly="1"><list><field
+                        name="detected_at"/><field name="delay_minutes"/><field
+                        name="severity"/><field name="state"/></list></field>
+            </page>
+        </xpath></field>
+    </record>
+</odoo>

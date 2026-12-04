@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rate_card_pricing,Rate card pricing,model_tms_rate_card,tms_core.tms_group_pricing,1,1,1,0
+access_rate_card_product_pricing,Rate card product pricing,model_tms_rate_card_product,tms_core.tms_group_pricing,1,1,1,1
+access_rate_rule_pricing,Rate rule pricing,model_tms_rate_rule,tms_core.tms_group_pricing,1,1,1,1
+access_rate_condition_pricing,Rate condition pricing,model_tms_rate_condition,tms_core.tms_group_pricing,1,1,1,1
+access_rate_surcharge_pricing,Rate surcharge pricing,model_tms_rate_surcharge,tms_core.tms_group_pricing,1,1,1,1
+access_quote_commercial,Quote commercial,model_tms_quote,tms_core.tms_group_commercial,1,1,1,0
+access_quote_option_commercial,Quote option commercial,model_tms_quote_option,tms_core.tms_group_commercial,1,1,1,0
+access_quote_manager,Quote manager,model_tms_quote,tms_core.tms_group_manager,1,1,1,1
+access_tms_rate_card_import_wizard_pricing,Access rate card import wizard pricing,model_tms_rate_card_import_wizard,tms_core.tms_group_pricing,1,1,1,1
+access_tms_rate_card_import_wizard_manager,Access rate card import wizard manager,model_tms_rate_card_import_wizard,tms_core.tms_group_manager,1,1,1,1

@@ -1,0 +1,538 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* transport_finance
+#
+msgid ""
+msgstr "Project-Id-Version: Odoo Server 19.0+e\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-10-06 18:21+0000\nPO-Revision-Date: 2026-10-06 18:21+0000\nLast-Translator: \nLanguage-Team: Español (Ecuador)\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nLanguage: es_EC\n"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: transport_finance
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_order_view_form_account
+msgid "Actual accounting result"
+msgstr "Resultado contable real"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__cost_amount
+msgid "Actual billed cost"
+msgstr "Costo real facturado por el proveedor"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__revenue_amount
+msgid "Actual invoiced revenue"
+msgstr "Ingreso real facturado"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__margin_amount
+msgid "Actual margin"
+msgstr "Margen real"
+
+#. module: transport_finance
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_order_view_form_account
+msgid "Adjust Stand By"
+msgstr "Ajustar Stand By"
+
+#. module: transport_finance
+#: model:ir.ui.menu,name:transport_finance.transport_menu_control
+msgid "Analyst & Financial Control"
+msgstr "Analista y control financiero"
+
+#. module: transport_finance
+#: model:ir.actions.act_window,name:transport_finance.transport_order_control_action
+msgid "Analyst and Financial Control"
+msgstr "Analista y control financiero"
+
+#. module: transport_finance
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_standby_rule_view_form
+msgid "Billing"
+msgstr "Facturación"
+
+#. module: transport_finance
+#: model:ir.model.fields.selection,name:transport_finance.selection__transport_charge__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__charge_count
+msgid "Charge Count"
+msgstr "Número de cargos"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__charge_type
+msgid "Charge Type"
+msgstr "Tipo de cargo"
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "Charge quantities and prices cannot be negative."
+msgstr "Las cantidades y los precios de los cargos no pueden ser negativos."
+
+#. module: transport_finance
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_order_view_form_account
+msgid "Charges"
+msgstr "Cargos"
+
+#. module: transport_finance
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_order_view_form_account
+msgid "Close financially"
+msgstr "Cerrar financieramente"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__committed_cost_amount
+msgid "Committed cost"
+msgstr "Costo comprometido"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__company_id
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__cost_deviation_amount
+msgid "Cost Deviation Amount"
+msgstr "Importe de la desviación del costo"
+
+#. module: transport_finance
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_order_view_form_account
+msgid "Create charge invoice"
+msgstr "Crear factura de cargos"
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "Create the carrier purchase order before financial closure."
+msgstr "Cree la orden de compra del transportista antes del cierre financiero."
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__create_uid
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__create_date
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__currency_id
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__currency_id
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__customer_id
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: transport_finance
+#: model:ir.model.fields.selection,name:transport_finance.selection__transport_charge__charge_type__revenue
+msgid "Customer charge"
+msgstr "Cargo al cliente"
+
+#. module: transport_finance
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_order_view_form_account
+msgid "Deviations"
+msgstr "Desviaciones"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__display_name
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__display_name
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__display_name
+#: model:ir.model.fields,field_description:transport_finance.field_transport_stop__display_name
+msgid "Display Name"
+msgstr "Nombre en pantalla"
+
+#. module: transport_finance
+#: model:ir.model.fields.selection,name:transport_finance.selection__transport_charge__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: transport_finance
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_order_view_form_account
+msgid "Estimate and commitment"
+msgstr "Estimación y compromiso"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__expected_cost_amount
+msgid "Expected cost"
+msgstr "Costo estimado"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__expected_margin_amount
+msgid "Expected margin"
+msgstr "Margen estimado"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__expected_revenue_amount
+msgid "Expected revenue"
+msgstr "Ingreso estimado"
+
+#. module: transport_finance
+#: model:ir.ui.menu,name:transport_finance.transport_menu_finance
+msgid "Finance"
+msgstr "Finanzas"
+
+#. module: transport_finance
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_order_view_form_account
+msgid "Financial"
+msgstr "Financiero"
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "Financial review completed and operation closed."
+msgstr "Revisión financiera completada y operación cerrada."
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "Financial review requires prior approval by the Analyst."
+msgstr "La revisión financiera requiere la aprobación previa del analista."
+
+#. module: transport_finance
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_order_view_form_account
+msgid "Generate charge"
+msgstr "Generar cargo"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_account_move_line__id
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__id
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__id
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__id
+#: model:ir.model.fields,field_description:transport_finance.field_transport_stop__id
+msgid "ID"
+msgstr "ID"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__free_time_hours
+msgid "Included free time (h)"
+msgstr "Tiempo libre incluido (h)"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__invoice_id
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__invoice_count
+msgid "Invoice Count"
+msgstr "Número de facturas"
+
+#. module: transport_finance
+#: model:ir.model.fields.selection,name:transport_finance.selection__transport_charge__state__invoiced
+msgid "Invoiced"
+msgstr "Facturado"
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_order_view_form_account
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: transport_finance
+#: model:ir.model,name:transport_finance.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__write_uid
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__write_date
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: transport_finance
+#: model:ir.model.fields,help:transport_finance.field_transport_standby_rule__customer_id
+msgid "Leave empty for a company default."
+msgstr "Deje vacío para utilizar el valor predeterminado de la empresa."
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__margin_deviation_amount
+msgid "Margin Deviation Amount"
+msgstr "Importe de la desviación del margen"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__margin_percent
+msgid "Margin Percent"
+msgstr "Porcentaje de margen"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__name
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid ""
+"No Stand By rule matches this stop; no charge will be proposed "
+"automatically."
+msgstr "Ninguna regla de Stand By coincide con esta parada; no se propondrá ningún cargo automáticamente."
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "No matching Stand By rule is configured for this stop."
+msgstr "No hay una regla de Stand By configurada que coincida con esta parada."
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "Only Financial can close an operation."
+msgstr "Solo el personal financiero puede cerrar una operación."
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "Only Financial can create a charge invoice."
+msgstr "Solo el personal financiero puede crear una factura de cargos."
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__expense_amount
+msgid "Open incident exposure"
+msgstr "Exposición por incidencias abiertas"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__operation_kind
+msgid "Operation Kind"
+msgstr "Tipo de operación"
+
+#. module: transport_finance
+#: model:ir.model.fields,help:transport_finance.field_account_move_line__transport_order_ids
+msgid ""
+"Operational units to which this commercial or supplier line is allocated."
+msgstr "Unidades operativas a las que se asigna esta línea de venta o de proveedor."
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__order_id
+msgid "Order"
+msgstr "Orden"
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "Post the carrier vendor bill before financial closure."
+msgstr "Publique la factura del transportista antes del cierre financiero."
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid ""
+"Post the customer invoice linked to this transport order before financial "
+"closure."
+msgstr "Publique la factura del cliente vinculada a esta orden de transporte antes del cierre financiero."
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__price_per_hour
+msgid "Price Per Hour"
+msgstr "Precio por hora"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__product_id
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__product_id
+msgid "Product"
+msgstr "Producto"
+
+#. module: transport_finance
+#: model:ir.model.fields.selection,name:transport_finance.selection__transport_charge__state__proposed
+msgid "Proposed"
+msgstr "Propuesto"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__quantity
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__revenue_deviation_amount
+msgid "Revenue Deviation Amount"
+msgstr "Importe de la desviación del ingreso"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__service_type_id
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__service_type_id
+msgid "Service Type"
+msgstr "Tipo de servicio"
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+#: model:ir.model.fields,field_description:transport_finance.field_transport_order__charge_ids
+msgid "Service charges"
+msgstr "Cargos por servicios"
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "Set a product on every proposed charge before invoicing."
+msgstr "Asigne un producto a cada cargo propuesto antes de facturar."
+
+#. module: transport_finance
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_order_view_form_account
+msgid "Stand By"
+msgstr "Stand By"
+
+#. module: transport_finance
+#: model_terms:ir.ui.view,arch_db:transport_finance.transport_standby_rule_view_form
+msgid "Stand By Rule"
+msgstr "Regla de Stand By"
+
+#. module: transport_finance
+#: model:ir.actions.act_window,name:transport_finance.transport_standby_rule_action
+#: model:ir.ui.menu,name:transport_finance.transport_menu_standby_rules
+msgid "Stand By Rules"
+msgstr "Reglas de Stand By"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_stop__standby_charge_ids
+msgid "Stand By charges"
+msgstr "Cargos por Stand By"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_stop__standby_rule_id
+msgid "Stand By rule"
+msgstr "Regla de Stand By"
+
+#. module: transport_finance
+#: model:ir.model.constraint,message:transport_finance.constraint_transport_standby_rule_nonnegative
+msgid "Stand By values cannot be negative."
+msgstr "Los valores de Stand By no pueden ser negativos."
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "Stand By: %s"
+msgstr "Stand By: %s"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__standby_rule_id
+msgid "Standby Rule"
+msgstr "Regla de Stand By"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_stop__standby_rule_warning
+msgid "Standby Rule Warning"
+msgstr "Advertencia de la regla de Stand By"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__state
+msgid "State"
+msgstr "Estado"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__stop_id
+msgid "Stop"
+msgstr "Parada"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__stop_kind
+msgid "Stop Kind"
+msgstr "Clase de parada"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__subtotal
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#. module: transport_finance
+#: model:ir.model.fields.selection,name:transport_finance.selection__transport_charge__charge_type__cost
+msgid "Supplier cost"
+msgstr "Costo del proveedor"
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "The charge stop must belong to its transport order."
+msgstr "La parada del cargo debe pertenecer a su orden de transporte."
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "The charge trip must execute its transport order."
+msgstr "El viaje del cargo debe ejecutar su orden de transporte."
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "There are no proposed customer charges to invoice."
+msgstr "No hay cargos propuestos al cliente para facturar."
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_standby_rule__transport_mode
+msgid "Transport Mode"
+msgstr "Modalidad de transporte"
+
+#. module: transport_finance
+#: model:ir.model,name:transport_finance.model_transport_order
+#: model:ir.model.fields,field_description:transport_finance.field_account_move_line__transport_order_id
+msgid "Transport Order"
+msgstr "Orden de transporte"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_account_move_line__transport_order_ids
+msgid "Transport Orders"
+msgstr "Órdenes de transporte"
+
+#. module: transport_finance
+#: model:ir.model,name:transport_finance.model_transport_charge
+msgid "Transport Service Charge"
+msgstr "Cargo por servicio de transporte"
+
+#. module: transport_finance
+#: model:ir.model,name:transport_finance.model_transport_standby_rule
+msgid "Transport Stand By Rule"
+msgstr "Regla de Stand By de transporte"
+
+#. module: transport_finance
+#: model:ir.model,name:transport_finance.model_transport_stop
+msgid "Transport Stop"
+msgstr "Parada de transporte"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__trip_id
+msgid "Trip"
+msgstr "Viaje"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__unit_price
+msgid "Unit Price"
+msgstr "Precio unitario"
+
+#. module: transport_finance
+#: model:ir.model.fields,field_description:transport_finance.field_transport_charge__uom_name
+msgid "Uom Name"
+msgstr "Nombre de la unidad de medida"
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "line_ids.transport_order_id"
+msgstr "line_ids.transport_order_id"
+
+#. module: transport_finance
+#. odoo-python
+#: code:addons/transport_finance/models/transport_account.py:0
+msgid "order_id"
+msgstr "order_id"
+

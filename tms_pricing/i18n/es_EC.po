@@ -1,0 +1,1387 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tms_pricing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-25 15:32+0000\n"
+"PO-Revision-Date: 2026-09-25 15:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid ""
+"\n"
+"Errores: %s"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__message_needaction
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: tms_pricing
+#: model_terms:ir.ui.view,arch_db:tms_pricing.view_rate_card_form
+msgid "Activar"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__activity_ids
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__activity_exception_decoration
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__activity_state
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__activity_state
+msgid "Activity State"
+msgstr "Estado de actividad"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__activity_type_icon
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__active
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__active
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__active
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__active
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_card__state__active
+msgid "Activo"
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "Adjunte un archivo Excel válido."
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__warnings
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__warnings
+msgid "Advertencias"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__chassis_rent
+msgid "Alquiler de chasis"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__generator_rent
+msgid "Alquiler de generador"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_quote__state__approved
+msgid "Aprobada"
+msgstr ""
+
+#. module: tms_pricing
+#: model_terms:ir.ui.view,arch_db:tms_pricing.view_quote_form
+msgid "Aprobar"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_card__state__archived
+msgid "Archivado"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_import_wizard__xlsx_file
+msgid "Archivo Excel"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__message_attachment_count
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__surcharge_type__helper
+msgid "Ayudante"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_quote__state__draft
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_card__state__draft
+msgid "Borrador"
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "CATALOGO-MAESTRO-%s"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_quote__state__calculated
+msgid "Calculada"
+msgstr ""
+
+#. module: tms_pricing
+#: model_terms:ir.ui.view,arch_db:tms_pricing.view_quote_form
+msgid "Calcular"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_condition__field_name
+msgid "Campo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__unit_field
+msgid "Campo de unidad"
+msgstr ""
+
+#. module: tms_pricing
+#: model_terms:ir.ui.view,arch_db:tms_pricing.view_tms_rate_card_import_wizard_form
+msgid "Cancelar"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__category
+msgid "Categoría"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__vehicle_category_id
+msgid "Categoría de vehículo"
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "Catálogo maestro de productos y servicios"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__partner_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__partner_id
+msgid "Cliente"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__surcharge_type__fuel
+msgid "Combustible"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__company_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__company_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__company_id
+msgid "Compañía"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__condition_ids
+msgid "Condiciones"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__conditions_applied
+msgid "Condiciones aplicadas"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model,name:tms_pricing.model_tms_rate_condition
+msgid "Condición tarifaria TMS"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_rule__service_type__consolidated
+msgid "Consolidado"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__cost_price
+msgid "Costo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__base_cost
+msgid "Costo base"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__estimated_cost
+msgid "Costo estimado"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__cost_per_kg
+msgid "Costo por kg"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__cost_per_km
+msgid "Costo por km"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.actions.act_window,name:tms_pricing.action_quotes
+#: model:ir.ui.menu,name:tms_pricing.menu_quotes
+msgid "Cotizaciones"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__quote_id
+msgid "Cotización"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model,name:tms_pricing.model_tms_quote
+msgid "Cotización TMS"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__create_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__create_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__create_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_import_wizard__create_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__create_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_condition__create_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__create_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__create_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__create_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__create_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_import_wizard__create_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__create_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_condition__create_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__create_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__purchase_account
+msgid "Cuenta de compra"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__cost_account
+msgid "Cuenta de costo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__sale_account
+msgid "Cuenta de venta"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__surcharge_type__custody
+msgid "Custodia"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__code
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__code
+msgid "Código"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__code_auxiliary
+msgid "Código auxiliar"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__catalog_code
+msgid "Código catálogo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__barcode
+msgid "Código de barras"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_rule__service_type__dedicated
+msgid "Dedicado"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__surcharge_type__demurrage
+msgid "Demora"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__destination_id
+msgid "Destino"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__surcharge_type__container_return
+msgid "Devolución de contenedor"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__display_name
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__display_name
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__display_name
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_import_wizard__display_name
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__display_name
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_condition__display_name
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__display_name
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__display_name
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_service_order__display_name
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_service_request__display_name
+msgid "Display Name"
+msgstr "Nombre en pantalla"
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_condition__field_name__distance
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__unit_field__distance
+msgid "Distancia"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__maximum_distance
+msgid "Distancia máxima"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__minimum_distance
+msgid "Distancia mínima"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__credit_days
+msgid "Días de plazo"
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "El archivo no contiene filas de datos."
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.constraint,message:tms_pricing.constraint_tms_rate_card_code_company_unique
+msgid "El código del tarifario debe ser único por compañía."
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.constraint,message:tms_pricing.constraint_tms_rate_rule_ranges_check
+msgid "El peso máximo debe ser mayor o igual al mínimo."
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/models/pricing.py:0
+msgid "El tarifario requiere al menos una regla."
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__surcharge_type__waiting
+msgid "Espera"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__state
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__state
+msgid "Estado"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_rule__service_type__express
+msgid "Express"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__flat_freight
+msgid "Falso flete"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__last_purchase_invoice_date
+msgid "Fecha de factura"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__incoming_movement_date
+msgid "Fecha de movimiento"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__calculation__fixed
+msgid "Fijo"
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "Fila %s: código de producto requerido."
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "Fila %s: falta ASOCIADO, RUTAS o TARIFA."
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "Fila %s: no se pudo obtener/crear el tarifario: %s"
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "Fila %s: origen o destino no se pudo resolver."
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "Fila %s: ruta no válida: %s"
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "Fila %s: tarifa no válida: %s"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__date_end
+msgid "Fin de vigencia"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_service_order__service_pricing_mode__own_fleet
+msgid "Flota propia"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__message_follower_ids
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__message_partner_ids
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: tms_pricing
+#: model:ir.model.fields,help:tms_pricing.field_tms_quote__activity_type_icon
+#: model:ir.model.fields,help:tms_pricing.field_tms_rate_card__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome; p. ej., fa-tasks"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__force_create_product
+msgid "Forzar sincronización de producto"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__has_message
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_condition__field_name__waiting_hours
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__unit_field__waiting_hours
+msgid "Horas de espera"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__free_hours_load
+msgid "Horas libres carga inmediata"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__free_hours_location
+msgid "Horas libres ubicación/retiro"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_sale_order_line__id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_import_wizard__id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_condition__id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_service_order__id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_service_request__id
+msgid "ID"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__activity_exception_icon
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: tms_pricing
+#: model:ir.model.fields,help:tms_pricing.field_tms_quote__activity_exception_icon
+#: model:ir.model.fields,help:tms_pricing.field_tms_rate_card__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad con excepción."
+
+#. module: tms_pricing
+#: model:ir.model.fields,help:tms_pricing.field_tms_quote__message_needaction
+#: model:ir.model.fields,help:tms_pricing.field_tms_rate_card__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los mensajes nuevos requieren su atención."
+
+#. module: tms_pricing
+#: model:ir.model.fields,help:tms_pricing.field_tms_quote__message_has_error
+#: model:ir.model.fields,help:tms_pricing.field_tms_quote__message_has_sms_error
+#: model:ir.model.fields,help:tms_pricing.field_tms_rate_card__message_has_error
+#: model:ir.model.fields,help:tms_pricing.field_tms_rate_card__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "Importación completada"
+msgstr ""
+
+#. module: tms_pricing
+#: model_terms:ir.ui.view,arch_db:tms_pricing.view_tms_rate_card_import_wizard_form
+msgid "Importar"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_import_wizard__import_as_master_catalog
+msgid "Importar como catálogo maestro de productos/servicios"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.actions.act_window,name:tms_pricing.action_tms_rate_card_import_wizard
+#: model:ir.ui.menu,name:tms_pricing.menu_tms_rate_card_import
+msgid "Importar tarifario"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model,name:tms_pricing.model_tms_rate_card_import_wizard
+msgid "Importar tarifario desde Excel"
+msgstr ""
+
+#. module: tms_pricing
+#: model_terms:ir.ui.view,arch_db:tms_pricing.view_tms_rate_card_import_wizard_form
+msgid "Importar tarifas"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__date_start
+msgid "Inicio de vigencia"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__inventory
+msgid "Inventariable"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__message_is_follower
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_condition__field_name__empty_km
+msgid "Km vacíos"
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "La librería openpyxl no está instalada en el entorno de Odoo."
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.constraint,message:tms_pricing.constraint_tms_rate_card_dates_check
+msgid "La vigencia final no puede ser anterior a la inicial."
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__write_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__write_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__write_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_import_wizard__write_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__write_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_condition__write_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__write_uid
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__write_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__write_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__write_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_import_wizard__write_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__write_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_condition__write_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__write_date
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__lead_time
+msgid "Lead Time"
+msgstr "Plazo de entrega"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__can_use_manual_name
+msgid "Maneja nombre manual"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,help:tms_pricing.field_tms_rate_card_import_wizard__import_as_master_catalog
+msgid ""
+"Marca esta opción para registrar el archivo como datos maestros y sin "
+"asociarlo a un proveedor específico."
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__gross_margin
+msgid "Margen bruto"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__minimum_margin_percentage
+msgid "Margen mínimo (%)"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__message_has_error
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega de mensajes"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__message_ids
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__cargo_mode
+msgid "Modo de carga"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_service_order__service_pricing_mode
+msgid "Modo de precio"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__currency_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__currency_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__currency_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__currency_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__currency_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__currency_id
+msgid "Moneda"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__amount
+msgid "Monto"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__surcharge_amount
+msgid "Monto de recargos"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__my_activity_date_deadline
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Mi fecha límite de actividad"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__activity_calendar_event_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Próximo evento de calendario de actividad"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__activity_date_deadline
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Próxima fecha límite de actividad"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__activity_summary
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__activity_summary
+msgid "Next Activity Summary"
+msgstr "Próximo resumen de actividad"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__activity_type_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__activity_type_id
+msgid "Next Activity Type"
+msgstr "Próximo tipo de actividad"
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/models/pricing.py:0
+msgid "No existe una regla tarifaria vigente aplicable."
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "No hay librerías disponibles para leer Excel. Instale openpyxl o xlrd."
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "No se pudo crear u obtener el tarifario de importación."
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid ""
+"No se pudo detectar el formato del archivo. Use el formato histórico "
+"(ASOCIADO/RUTAS/TARIFA) o el de catálogo FZT."
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/models/pricing.py:0
+msgid "No se pudo determinar un producto para facturación."
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "No se pudo leer el archivo. Verifique que sea .xls o .xlsx válido."
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/models/pricing.py:0
+msgid "No se puede facturar una orden de venta cancelada para este servicio."
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__name
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__name
+msgid "Nombre"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__name
+msgid "Nombre de opción"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__name
+msgid "Nombre de recargo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__name
+msgid "Nombre de regla"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_import_wizard__filename
+msgid "Nombre del archivo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__message_needaction_counter
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__message_has_error_counter
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: tms_pricing
+#: model:ir.model.fields,help:tms_pricing.field_tms_quote__message_needaction_counter
+#: model:ir.model.fields,help:tms_pricing.field_tms_rate_card__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren acción"
+
+#. module: tms_pricing
+#: model:ir.model.fields,help:tms_pricing.field_tms_quote__message_has_error_counter
+#: model:ir.model.fields,help:tms_pricing.field_tms_rate_card__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__name
+msgid "Número de cotización"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__option_ids
+msgid "Opciones"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_sale_order_line__tms_quote_option_id
+msgid "Opción de cotización"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model,name:tms_pricing.model_tms_quote_option
+msgid "Opción de cotización TMS"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__selected_option_id
+msgid "Opción seleccionada"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_condition__operator
+msgid "Operador"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_sale_order_line__tms_service_order_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__service_order_id
+msgid "Orden de servicio"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model,name:tms_pricing.model_tms_service_order
+msgid "Orden de servicio de transporte"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__origin_id
+msgid "Origen"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__surcharge_type__other
+msgid "Otro"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__manual_price
+msgid "PVP manual"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__price_1
+msgid "PVP1"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__price_1_with_tax
+msgid "PVP1 + IVA"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__price_2
+msgid "PVP2"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__price_2_with_tax
+msgid "PVP2 + IVA"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__price_3
+msgid "PVP3"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__price_3_with_tax
+msgid "PVP3 + IVA"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__price_dist
+msgid "PVPDist"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__price_dist_with_tax
+msgid "PVPDist + IVA"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__for_pos
+msgid "Para POS"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__for_import
+msgid "Para importación"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__for_purchase
+msgid "Para la compra"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__for_sale
+msgid "Para la venta"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__for_purchase_order
+msgid "Para orden de compra"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_condition__field_name__stops
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__unit_field__stops
+msgid "Paradas"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__surcharge_type__toll
+msgid "Peaje"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__surcharge_type__overnight
+msgid "Pernoctación"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_condition__field_name__weight
+msgid "Peso"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__maximum_weight
+msgid "Peso máximo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__minimum_weight
+msgid "Peso mínimo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__product_tmpl_id
+msgid "Plantilla de producto"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_quote__state__pending_approval
+msgid "Por aprobar"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__calculation__per_unit
+msgid "Por unidad"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__percentage
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__calculation__percentage
+msgid "Porcentaje"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__ice_percentage
+msgid "Porcentaje ICE"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__vat_percentage
+msgid "Porcentaje IVA"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__margin_percentage
+msgid "Porcentaje de margen"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__base_sale_price
+msgid "Precio base de venta"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__sale_price
+msgid "Precio de venta"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__max_price
+msgid "Precio máximo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.ui.menu,name:tms_pricing.menu_pricing
+msgid "Pricing"
+msgstr "Tarifación"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__priority
+msgid "Prioridad"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__product_id
+msgid "Producto Odoo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_service_request__service_product_tmpl_id
+msgid "Producto solicitado"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__rate_card_product_id
+msgid "Producto tarifario"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_service_order__service_product_tmpl_id
+msgid "Producto vinculado"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model,name:tms_pricing.model_tms_rate_card_product
+msgid "Producto y servicio del tarifario"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__catalog_product_ids
+#: model_terms:ir.ui.view,arch_db:tms_pricing.view_rate_card_form
+msgid "Productos y servicios"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_service_order__service_pricing_mode__external_provider
+msgid "Proveedor externo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model,name:tms_pricing.model_tms_rate_surcharge
+msgid "Recargo tarifario TMS"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__surcharge_ids
+#: model_terms:ir.ui.view,arch_db:tms_pricing.view_rate_card_form
+msgid "Recargos"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_quote__state__rejected
+msgid "Rechazada"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_import_wizard__replace_existing_rules
+msgid "Reemplazar reglas y catálogo del tarifario"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__rate_rule_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_condition__rate_rule_id
+msgid "Regla tarifaria"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model,name:tms_pricing.model_tms_rate_rule
+msgid "Regla tarifaria TMS"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__rule_ids
+#: model_terms:ir.ui.view,arch_db:tms_pricing.view_rate_card_form
+msgid "Reglas"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__requires_approval
+msgid "Requiere aprobación"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__activity_user_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__route_raw
+msgid "Ruta original"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__message_has_sms_error
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/models/pricing.py:0
+msgid "SO-%s"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model,name:tms_pricing.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Línea de la orden de venta"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_condition__sequence
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__sequence
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__sequence
+msgid "Secuencia"
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/models/pricing.py:0
+msgid "Seleccione una opción calculada."
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__serialized
+msgid "Seriado"
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/models/pricing.py:0
+msgid "Servicio de viaje %s"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,help:tms_pricing.field_tms_rate_card_import_wizard__replace_existing_rules
+msgid ""
+"Si está activo, se eliminan reglas y productos del tarifario antes de "
+"importar."
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_surcharge__surcharge_type__overweight
+msgid "Sobrepeso"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model,name:tms_pricing.model_tms_service_request
+msgid "Solicitud de transporte"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,help:tms_pricing.field_tms_quote__activity_state
+#: model:ir.model.fields,help:tms_pricing.field_tms_rate_card__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__minimum_stock
+msgid "Stock mínimo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__sale_per_kg
+msgid "Tarifa venta por kg"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__sale_per_km
+msgid "Tarifa venta por km"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote_option__rate_card_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__rate_card_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__rate_card_id
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__rate_card_id
+msgid "Tarifario"
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/wizard/rate_card_import.py:0
+msgid "Tarifario %s"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model,name:tms_pricing.model_tms_rate_card
+msgid "Tarifario TMS"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.actions.act_window,name:tms_pricing.action_rate_cards
+#: model:ir.ui.menu,name:tms_pricing.menu_rate_cards
+msgid "Tarifarios"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__has_photos
+msgid "Tiene fotos"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__product_type
+msgid "Tipo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__calculation
+msgid "Tipo de cálculo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__operation_type
+msgid "Tipo de operación"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__surcharge_type
+msgid "Tipo de recargo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__service_type
+msgid "Tipo de servicio"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__personnel_expense_type
+msgid "Tipo gasto personal"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__service_type
+msgid "Tipo producto"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__carrier_id
+msgid "Transportista"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,help:tms_pricing.field_tms_quote__activity_exception_decoration
+#: model:ir.model.fields,help:tms_pricing.field_tms_rate_card__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad con excepción en el registro."
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_surcharge__threshold
+msgid "Umbral"
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/models/pricing.py:0
+msgid "Un gerente debe aprobar márgenes inferiores al mínimo."
+msgstr ""
+
+#. module: tms_pricing
+#. odoo-python
+#: code:addons/tms_pricing/models/pricing.py:0
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__uom_name
+msgid "Unidad"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_condition__value
+msgid "Valor"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__ice_value
+msgid "Valor ICE"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_quote__state__expired
+msgid "Vencida"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_card__state__expired
+msgid "Vencido"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields.selection,name:tms_pricing.selection__tms_rate_condition__field_name__volume
+msgid "Volumen"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__maximum_volume
+msgid "Volumen máximo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_rule__minimum_volume
+msgid "Volumen mínimo"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__valid_until
+msgid "Válida hasta"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_quote__website_message_ids
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: tms_pricing
+#: model:ir.model.fields,help:tms_pricing.field_tms_quote__website_message_ids
+#: model:ir.model.fields,help:tms_pricing.field_tms_rate_card__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicaciones del sitio web"
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__last_purchase_invoice
+msgid "Últ. Fac. de compra"
+msgstr ""
+
+#. module: tms_pricing
+#: model:ir.model.fields,field_description:tms_pricing.field_tms_rate_card_product__last_incoming_movement
+msgid "Últ. Mov. de ingreso"
+msgstr ""

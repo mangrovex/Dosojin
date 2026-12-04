@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_gps_position_company" model="ir.rule">
+        <field name="name">TMS GPS position company</field>
+        <field name="model_id" ref="model_tms_gps_position"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_eta_snapshot_company" model="ir.rule">
+        <field name="name">TMS ETA snapshot company</field>
+        <field name="model_id" ref="model_tms_eta_snapshot"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_delay_alert_company" model="ir.rule">
+        <field name="name">TMS delay alert company</field>
+        <field name="model_id" ref="model_tms_delay_alert"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

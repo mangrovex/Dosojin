@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="settlement_demo" model="tms.settlement">
+        <field name="service_order_id" ref="tms_core.order_demo_scheduled"/>
+        <field name="trip_id" ref="tms_dispatch.trip_scheduled_external_demo"/>
+        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="freight_audit_id" ref="tms_freight_audit.freight_audit_demo"/>
+        <field name="state">review</field>
+    </record>
+    <record id="settlement_line_freight_demo" model="tms.settlement.line">
+        <field name="settlement_id" ref="settlement_demo"/>
+        <field name="concept_type">contracted</field>
+        <field name="name">Flete contratado demo</field>
+        <field name="effect">addition</field>
+        <field name="amount">1080</field>
+        <field name="approved" eval="True"/>
+    </record>
+    <record id="settlement_line_discount_demo" model="tms.settlement.line">
+        <field name="settlement_id" ref="settlement_demo"/>
+        <field name="concept_type">discount</field>
+        <field name="name">Descuento administrativo demo</field>
+        <field name="effect">deduction</field>
+        <field name="amount">20</field>
+        <field name="approved" eval="True"/>
+    </record>
+</odoo>

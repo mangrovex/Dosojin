@@ -1,0 +1,2169 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tms_carrier
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-25 15:32+0000\n"
+"PO-Revision-Date: 2026-09-25 15:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tms_carrier
+#: model:mail.template,body_html:tms_carrier.mail_template_carrier_resources_assigned
+msgid ""
+"<div>\n"
+"                <p>El proveedor <strong t-out=\"object.provider_id.display_name\"/>\n"
+"                    asignó recursos para la orden <strong t-out=\"object.name\"/>.</p>\n"
+"                <ul>\n"
+"                    <li>Vehículo:\n"
+"                        <t t-out=\"object.resource_assignment_id.vehicle_id.vehicle_id.display_name\"/></li>\n"
+"                    <li>Conductor:\n"
+"                        <t t-out=\"object.resource_assignment_id.driver_id.display_name\"/></li>\n"
+"                    <li>Inicio: <t t-out=\"object.planned_start\"/></li>\n"
+"                    <li>Fin: <t t-out=\"object.planned_end\"/></li>\n"
+"                </ul>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,body_html:tms_carrier.mail_template_carrier_documents_sent
+msgid ""
+"<div>\n"
+"                <p>El proveedor <strong t-out=\"object.provider_id.display_name\"/>\n"
+"                    envió la documentación de la orden <strong t-out=\"object.name\"/>.</p>\n"
+"                <p>Los archivos se encuentran adjuntos y registrados en el TMS.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,body_html:tms_carrier.mail_template_carrier_order_accepted
+msgid ""
+"<div>\n"
+"                <p>El proveedor <strong t-out=\"object.provider_id.display_name\"/> aceptó la orden\n"
+"                    <strong t-out=\"object.name\"/>.</p>\n"
+"                <p>Orden de trabajo del proveedor:\n"
+"                    <strong t-out=\"object.provider_work_order_reference\"/>.</p>\n"
+"                <p t-if=\"object.provider_response_note\">\n"
+"                    Observación: <t t-out=\"object.provider_response_note\"/>\n"
+"                </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,body_html:tms_carrier.mail_template_carrier_order_rejected
+msgid ""
+"<div>\n"
+"                <p>El proveedor <strong t-out=\"object.provider_id.display_name\"/> no acepta la orden\n"
+"                    <strong t-out=\"object.name\"/>.</p>\n"
+"                <p>Motivo: <t t-out=\"object.rejection_reason\"/></p>\n"
+"                <p>El servicio volvió a la bandeja de búsqueda de proveedor.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,body_html:tms_carrier.mail_template_carrier_service_order
+msgid ""
+"<div>\n"
+"                <p>Estimado proveedor <t t-out=\"object.provider_id.display_name\"/>,</p>\n"
+"                <p>Farletza le envía la orden de servicio <strong t-out=\"object.name\"/>.</p>\n"
+"                <ul>\n"
+"                    <li>Servicio TMS: <t t-out=\"object.service_order_id.name\"/></li>\n"
+"                    <li>Origen: <t t-out=\"object.service_order_id.origin_id.display_name\"/></li>\n"
+"                    <li>Destino: <t t-out=\"object.service_order_id.destination_id.display_name\"/></li>\n"
+"                    <li>Inicio planificado: <t t-out=\"object.service_order_id.planned_start\"/></li>\n"
+"                    <li>Fin planificado: <t t-out=\"object.service_order_id.planned_end\"/></li>\n"
+"                </ul>\n"
+"                <p>Por favor confirme la recepción y continúe con el registro de la orden.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__account_manager_notified_at
+msgid "Account Manager Notified At"
+msgstr "Responsable de cuenta notificado el"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__state__accepted
+msgid "Aceptada"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_document__reception_result__accepted
+msgid "Aceptado"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_document_reception_wizard__reception_result__accepted
+msgid "Aceptar"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_service_order_form
+msgid "Aceptar y registrar"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__message_needaction
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__message_needaction
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__message_needaction
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__message_needaction
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__activity_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__activity_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__activity_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__activity_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__activity_exception_decoration
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__activity_exception_decoration
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__activity_exception_decoration
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__activity_exception_decoration
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__activity_state
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__activity_state
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__activity_state
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__activity_state
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__activity_state
+msgid "Activity State"
+msgstr "Estado de actividad"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__activity_type_icon
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__activity_type_icon
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__activity_type_icon
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__activity_type_icon
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_tender__state__awarded
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_tender_offer__state__awarded
+msgid "Adjudicada"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tender_form
+msgid "Adjudicar"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__agreed_amount
+msgid "Agreed Amount"
+msgstr "Importe acordado"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__amount
+msgid "Amount"
+msgstr "Importe"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_resource_assignment__state__assigned
+msgid "Asignado"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_search_wizard_form
+msgid "Asignar y enviar orden"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "Asigne los recursos antes de definir la documentación."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__assigned_at
+msgid "Assigned At"
+msgstr "Asignado el"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__assigned_by_id
+msgid "Assigned By"
+msgstr "Asignado por"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__attachment_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__attachment_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__attachment_id
+msgid "Attachment"
+msgstr "Adjunto"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__message_attachment_count
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__message_attachment_count
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__message_attachment_count
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__message_attachment_count
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__authorization_expiry
+msgid "Authorization Expiry"
+msgstr "Vencimiento de autorización"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__authorized_cargo_modes
+msgid "Authorized Cargo Modes"
+msgstr "Modalidades de carga autorizadas"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__available
+msgid "Available"
+msgstr "Disponible"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__awarded_offer_id
+msgid "Awarded Offer"
+msgstr "Oferta adjudicada"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_profile__state__blocked
+msgid "Bloqueado"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_profile__state__draft
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__state__draft
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_tender__state__draft
+msgid "Borrador"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_search_wizard_form
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_service_order_form_provider_search
+msgid "Buscar proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model,name:tms_carrier.model_tms_carrier_search_wizard
+msgid "Búsqueda de proveedor para servicio TMS"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__rating_ids
+msgid "Calificaciones"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model,name:tms_carrier.model_tms_carrier_rating
+msgid "Calificación de transportista TMS"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__rating
+msgid "Calificación promedio"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__state__cancelled
+msgid "Cancelada"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_search_wizard_form
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_document_reception_wizard_form
+msgid "Cancelar"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__candidate_count
+msgid "Candidate Count"
+msgstr "Número de candidatos"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_document__document_type__cargo
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_document_reception_wizard__document_type__cargo
+msgid "Carga"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_document__state__uploaded
+msgid "Cargado"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__cargo_mode
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__cargo_mode
+msgid "Cargo Mode"
+msgstr "Modalidad de carga"
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "Cargue al menos un documento antes de enviarlo."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__carrier_profile_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__carrier_profile_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_rating__carrier_profile_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__carrier_profile_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__carrier_profile_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__carrier_profile_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__carrier_profile_id
+msgid "Carrier Profile"
+msgstr "Perfil de transportista"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__carrier_service_order_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__carrier_service_order_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__carrier_service_order_id
+msgid "Carrier Service Order"
+msgstr "Orden de servicio del transportista"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_document__document_type__certificate
+msgid "Certificado"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__company_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__company_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__company_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_rating__company_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__company_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__company_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__company_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__company_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__company_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__document_reception_state__complete
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__documentation_state__complete
+msgid "Completa"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__compliance_score
+msgid "Compliance Score"
+msgstr "Puntaje de cumplimiento"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_document__document_type__driver
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_document_reception_wizard__document_type__driver
+msgid "Conductor"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_driver__partner_id
+msgid "Conductor externo."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model,name:tms_carrier.model_tms_carrier_driver
+msgid "Conductor habilitado TMS"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_driver__employee_id
+msgid "Conductor propio."
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_carrier_profile_form
+msgid "Conductores"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__create_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__create_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__create_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_rating__create_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__create_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__create_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__create_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__create_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__create_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__create_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__create_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__create_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__create_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__create_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_rating__create_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__create_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__create_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__create_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__create_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__create_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__create_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__create_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__currency_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: tms_carrier
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_profile__authorized_cargo_modes
+msgid "Códigos separados por coma."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__deadline
+msgid "Deadline"
+msgstr "Fecha límite"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__destination_id
+msgid "Destination"
+msgstr "Destino"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__destination_name
+msgid "Destination Name"
+msgstr "Nombre del destino"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__display_name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__display_name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__display_name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_rating__display_name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__display_name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__display_name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__display_name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__display_name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__display_name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__display_name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_service_order__display_name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__display_name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__document_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__document_id
+msgid "Document"
+msgstr "Documento"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__document_reception_completed_at
+msgid "Document Reception Completed At"
+msgstr "Recepción documental completada el"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__document_reception_completed_by_id
+msgid "Document Reception Completed By"
+msgstr "Recepción documental completada por"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__document_reception_state
+msgid "Document Reception State"
+msgstr "Estado de recepción documental"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__document_type
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__document_type
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__document_type
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_service_order_form
+msgid "Documentación"
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,subject:tms_carrier.mail_template_carrier_documents_sent
+msgid "Documentación del proveedor para {{ object.name }}"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__service_document_ids
+msgid "Documentación del servicio"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid "Documentación del servicio validada como completa por %s."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid ""
+"Documentación marcada incompleta por %(user)s: %(accepted)s aceptado(s), "
+"%(rejected)s rechazado(s)."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.actions.act_window,name:tms_carrier.action_tms_carrier_pending_documents
+#: model:ir.ui.menu,name:tms_carrier.menu_tms_carrier_pending_documents
+msgid "Documentación pendiente"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "Documentación recibida del proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__documentation_required
+msgid "Documentation Required"
+msgstr "Documentación requerida"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__documentation_state
+msgid "Documentation State"
+msgstr "Estado de documentación"
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid ""
+"Documento %(document)s registrado por %(user)s con resultado %(result)s."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model,name:tms_carrier.model_tms_carrier_document
+msgid "Documento de transportista TMS"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model,name:tms_carrier.model_tms_carrier_service_document
+msgid "Documento del servicio enviado por proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/carrier.py:0
+msgid "Documento vencido o inválido: %s"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_carrier_profile_form
+msgid "Documentos"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.actions.act_window,name:tms_carrier.action_tms_carrier_service_documents
+msgid "Documentos de proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__available_document_count
+msgid "Documentos disponibles"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__sent_document_count
+msgid "Documentos enviados"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__missing_document_count
+msgid "Documentos faltantes"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.actions.act_window,name:tms_carrier.action_tms_documents_to_register
+#: model:ir.ui.menu,name:tms_carrier.menu_tms_documents_to_register
+msgid "Documentos por registrar"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.ui.menu,name:tms_carrier.menu_tms_carrier_service_documents
+msgid "Documentos recibidos"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__required_document_count
+msgid "Documentos requeridos"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__documents_activity_id
+msgid "Documents Activity"
+msgstr "Actividad de documentos"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__documents_sent_at
+msgid "Documents Sent At"
+msgstr "Documentos enviados el"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__documents_sent_by_id
+msgid "Documents Sent By"
+msgstr "Documentos enviados por"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__driver_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__driver_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__driver_id
+msgid "Driver"
+msgstr "Conductor"
+
+#. module: tms_carrier
+#: model:ir.model.constraint,message:tms_carrier.constraint_tms_carrier_driver_owner_check
+msgid ""
+"El conductor debe relacionarse con un empleado propio o un contacto externo,"
+" no ambos."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/carrier.py:0
+msgid "El conductor no está habilitado o su licencia venció."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "El conductor no pertenece al proveedor asignado."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "El conductor ya está asignado en el intervalo planificado."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid "El documento ya fue registrado."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "El estado solo puede cambiarse mediante las acciones de la orden."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "El proveedor %s no tiene correo electrónico."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid ""
+"El proveedor aceptó la orden y registró la orden de trabajo %(reference)s."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "El proveedor asignó vehículo %(vehicle)s y conductor %(driver)s."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "El proveedor confirmó la recepción de la orden."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "El proveedor envió %(count)s documento(s) al responsable."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "El proveedor pertenece a otra compañía."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "El proveedor rechazó la orden. Motivo: %s"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "El responsable de cuenta %s no tiene correo electrónico."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid "El servicio no requiere documentación."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/carrier.py:0
+msgid "El transportista no está autorizado para esta modalidad de carga."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/carrier.py:0
+msgid "El transportista no está homologado o su RUC no está verificado."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.constraint,message:tms_carrier.constraint_tms_tender_offer_carrier_tender_unique
+msgid "El transportista solo puede presentar una oferta por licitación."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/carrier.py:0
+msgid "El vehículo no está habilitado o su autorización venció."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "El vehículo no pertenece al proveedor asignado."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "El vehículo ya está asignado en el intervalo planificado."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.constraint,message:tms_carrier.constraint_tms_carrier_vehicle_vehicle_company_unique
+msgid "El vehículo ya está registrado para un transportista en esta compañía."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__eligible_profile_ids
+msgid "Eligible Profile"
+msgstr "Perfil elegible"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__employee_id
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_profile__state__review
+msgid "En revisión"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__enabled
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__enabled
+msgid "Enabled"
+msgstr "Habilitado"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__state__sent
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_tender__state__sent
+msgid "Enviada"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_document__state__sent
+msgid "Enviado"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tender_form
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_service_order_form
+msgid "Enviar"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_tender__state__evaluated
+msgid "Evaluada"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tender_form
+msgid "Evaluar"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "Existen documentos cargados; la orden debe tratarlos como requeridos."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/carrier.py:0
+msgid "Existen documentos obligatorios inválidos o vencidos."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_tender__state__expired
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_tender_offer__state__expired
+msgid "Expirada"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__expiry_date
+msgid "Expiry Date"
+msgstr "Fecha de vencimiento"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__external_reference
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__external_reference
+msgid "External Reference"
+msgstr "Referencia externa"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__message_follower_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__message_follower_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__message_follower_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__message_follower_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__message_partner_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__message_partner_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__message_partner_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__message_partner_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: tms_carrier
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_profile__activity_type_icon
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_resource_assignment__activity_type_icon
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_document__activity_type_icon
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_order__activity_type_icon
+#: model:ir.model.fields,help:tms_carrier.field_tms_tender__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome; p. ej., fa-tasks"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__has_message
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__has_message
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__has_message
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__has_message
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: tms_carrier
+#: model:ir.ui.menu,name:tms_carrier.menu_carrier_profiles
+msgid "Homologación"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_profile__state__approved
+msgid "Homologado"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_carrier_profile_form
+msgid "Homologar"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_rating__id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_service_order__id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__id
+msgid "ID"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__activity_exception_icon
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__activity_exception_icon
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__activity_exception_icon
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__activity_exception_icon
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: tms_carrier
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_profile__activity_exception_icon
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_resource_assignment__activity_exception_icon
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_document__activity_exception_icon
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_order__activity_exception_icon
+#: model:ir.model.fields,help:tms_carrier.field_tms_tender__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad con excepción."
+
+#. module: tms_carrier
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_profile__message_needaction
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_resource_assignment__message_needaction
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_document__message_needaction
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_order__message_needaction
+#: model:ir.model.fields,help:tms_carrier.field_tms_tender__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los mensajes nuevos requieren su atención."
+
+#. module: tms_carrier
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_profile__message_has_error
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_profile__message_has_sms_error
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_resource_assignment__message_has_error
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_resource_assignment__message_has_sms_error
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_document__message_has_error
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_document__message_has_sms_error
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_order__message_has_error
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_order__message_has_sms_error
+#: model:ir.model.fields,help:tms_carrier.field_tms_tender__message_has_error
+#: model:ir.model.fields,help:tms_carrier.field_tms_tender__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__incident_score
+msgid "Incident Score"
+msgstr "Puntaje de incidentes"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__document_reception_state__incomplete
+msgid "Incompleta"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid "Indique la novedad cuando el documento es rechazado."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Ingrese el motivo por el que no acepta la orden."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_tender_offer__state__invited
+msgid "Invitada"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/carrier.py:0
+msgid "Invite al menos un transportista."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__message_is_follower
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__message_is_follower
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__message_is_follower
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__message_is_follower
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__issue_date
+msgid "Issue Date"
+msgstr "Fecha de emisión"
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid ""
+"La búsqueda de proveedor requiere una orden por planificar o en licitación."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.constraint,message:tms_carrier.constraint_tms_carrier_rating_score_check
+msgid "La calificación debe estar entre cero y cinco."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+#: model:ir.model.constraint,message:tms_carrier.constraint_tms_carrier_service_order_required_document_count_check
+msgid "La cantidad de documentos requeridos debe ser mayor que cero."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "La cantidad de documentos requeridos no es válida."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid ""
+"La documentación continúa incompleta: %(sent)s de %(required)s documentos "
+"enviados."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.constraint,message:tms_carrier.constraint_tms_carrier_driver_license_company_unique
+msgid "La licencia ya está registrada en esta compañía."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "La orden debe estar aceptada para asignar recursos."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "La orden debe estar aceptada."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.constraint,message:tms_carrier.constraint_tms_carrier_resource_assignment_provider_order_unique
+msgid "La orden del proveedor ya tiene recursos asignados."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "La orden no admite nueva documentación en su estado actual."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "La orden no tiene recursos asignados."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "La orden no tiene un responsable de cuenta para notificar."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "La orden todavía no fue enviada a un proveedor."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "La orden ya tiene recursos asignados."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "La orden ya tiene un proveedor asignado."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__write_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__write_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__write_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_rating__write_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__write_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__write_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__write_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__write_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__write_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__write_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__write_uid
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__write_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__write_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__write_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_rating__write_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__write_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__write_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__write_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__write_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__write_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__write_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__write_date
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_resource_assignment__state__released
+msgid "Liberado"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "Libere la asignación; no elimine su trazabilidad."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_document__document_type__license
+msgid "Licencia"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__license_category
+msgid "License Category"
+msgstr "Categoría de licencia"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__license_expiry
+msgid "License Expiry"
+msgstr "Vencimiento de licencia"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__license_number
+msgid "License Number"
+msgstr "Número de licencia"
+
+#. module: tms_carrier
+#: model:ir.actions.act_window,name:tms_carrier.action_tenders
+#: model:ir.ui.menu,name:tms_carrier.menu_tenders
+msgid "Licitaciones"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model,name:tms_carrier.model_tms_tender
+msgid "Licitación TMS"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_service_order_document_reception
+msgid "Marcar completa"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_service_order_document_reception
+msgid "Marcar incompleta"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_service_order_form
+msgid "Marcar recibida"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "Marque que el servicio requiere documentación."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_document__document_type__registration
+msgid "Matrícula"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__message_has_error
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__message_has_error
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__message_has_error
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__message_has_error
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega de mensajes"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__message_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__message_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__message_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__message_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__rejection_reason
+msgid "Motivo de rechazo"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__my_activity_date_deadline
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__my_activity_date_deadline
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__my_activity_date_deadline
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__my_activity_date_deadline
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Mi fecha límite de actividad"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__name
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__activity_calendar_event_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__activity_calendar_event_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__activity_calendar_event_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__activity_calendar_event_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Próximo evento de calendario de actividad"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__activity_date_deadline
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__activity_date_deadline
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__activity_date_deadline
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__activity_date_deadline
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Próxima fecha límite de actividad"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__activity_summary
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__activity_summary
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__activity_summary
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__activity_summary
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__activity_summary
+msgid "Next Activity Summary"
+msgstr "Próximo resumen de actividad"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__activity_type_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__activity_type_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__activity_type_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__activity_type_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__activity_type_id
+msgid "Next Activity Type"
+msgstr "Próximo tipo de actividad"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__document_reception_state__not_applicable
+msgid "No aplica"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "No cambie la cantidad requerida después de iniciar el flujo."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "No está configurada la plantilla de notificación."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "No está configurada la plantilla de orden al proveedor."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid "No existen documentos enviados para revisar."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/carrier.py:0
+msgid "No existen ofertas recibidas."
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_search_wizard_form
+msgid "No existen proveedores homologados y elegibles para esta modalidad."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "No puede eliminarse documentación ya enviada."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "No puede eliminarse una orden que ya fue enviada."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "No puede responder una orden asignada a otro proveedor."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__documentation_state__not_required
+msgid "No requerida"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "No se encontraron los recursos seleccionados."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "No se pudo identificar al usuario que responde la orden."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/carrier.py:0
+msgid "No se puede validar un documento vencido."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid "No tiene permisos para registrar documentos."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_rating__notes
+msgid "Notes"
+msgstr "Notas"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__message_needaction_counter
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__message_needaction_counter
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__message_needaction_counter
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__message_needaction_counter
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__message_has_error_counter
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__message_has_error_counter
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__message_has_error_counter
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__message_has_error_counter
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: tms_carrier
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_profile__message_needaction_counter
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_resource_assignment__message_needaction_counter
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_document__message_needaction_counter
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_order__message_needaction_counter
+#: model:ir.model.fields,help:tms_carrier.field_tms_tender__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren acción"
+
+#. module: tms_carrier
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_profile__message_has_error_counter
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_resource_assignment__message_has_error_counter
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_document__message_has_error_counter
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_order__message_has_error_counter
+#: model:ir.model.fields,help:tms_carrier.field_tms_tender__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__provider_response_note
+msgid "Observación del proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model,name:tms_carrier.model_tms_tender_offer
+msgid "Oferta de licitación TMS"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_tender__state__offer_received
+msgid "Oferta recibida"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__offer_ids
+msgid "Offer"
+msgstr "Oferta"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__operation_type
+msgid "Operation Type"
+msgstr "Tipo de operación"
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_service_order__carrier_service_order_id
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_service_order_form_provider_search
+msgid "Orden al proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Orden de proveedor aceptada"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Orden de proveedor rechazada"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__service_order_name
+msgid "Orden de servicio"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model,name:tms_carrier.model_tms_service_order
+msgid "Orden de servicio de transporte"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model,name:tms_carrier.model_tms_carrier_service_order
+msgid "Orden de servicio enviada al proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,subject:tms_carrier.mail_template_carrier_service_order
+msgid ""
+"Orden de servicio {{ object.name }} - {{ object.service_order_id.name }}"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__provider_work_order_reference
+msgid "Orden de trabajo del proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Orden enviada al correo %s."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Orden enviada al proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,subject:tms_carrier.mail_template_carrier_order_accepted
+msgid ""
+"Orden {{ object.name }} aceptada por {{ object.provider_id.display_name }}"
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,subject:tms_carrier.mail_template_carrier_order_rejected
+msgid ""
+"Orden {{ object.name }} rechazada por {{ object.provider_id.display_name }}"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__origin_id
+msgid "Origin"
+msgstr "Origen"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__origin_name
+msgid "Origin Name"
+msgstr "Nombre del origen"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_document__document_type__other
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_document__document_type__other
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_document_reception_wizard__document_type__other
+msgid "Otro"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_driver__partner_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__partner_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__provider_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__provider_id
+msgid "Partner"
+msgstr "Contacto"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_document__state__pending
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__documentation_state__pending
+msgid "Pendiente"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__document_reception_state__pending
+msgid "Pendiente de registro"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model,name:tms_carrier.model_tms_carrier_profile
+msgid "Perfil de transportista TMS"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_document__document_type__permit
+msgid "Permiso"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__planned_end
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__planned_end
+msgid "Planned End"
+msgstr "Fin planificado"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__planned_start
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__planned_start
+msgid "Planned Start"
+msgstr "Inicio planificado"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__documentation_state__undecided
+msgid "Por definir"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_tender_offer__state__submitted
+msgid "Presentada"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__carrier_profile_id
+msgid "Proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Proveedor %(provider)s asignado y orden %(provider_order)s enviada."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_service_order__carrier_profile_id
+msgid "Proveedor asignado"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_service_order__provider_assigned_at
+msgid "Provider Assigned At"
+msgstr "Proveedor asignado el"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_service_order__provider_search_started_at
+msgid "Provider Search Started At"
+msgstr "Búsqueda de proveedor iniciada el"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_document__document_type__policy
+msgid "Póliza"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_rating__rating_date
+msgid "Rating Date"
+msgstr "Fecha de calificación"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__received_at
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__received_at
+msgid "Received At"
+msgstr "Recibido el"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__received_by_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__received_by_id
+msgid "Received By"
+msgstr "Recibido por"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__reception_notes
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__reception_notes
+msgid "Reception Notes"
+msgstr "Notas de recepción"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__reception_result
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_document_reception_wizard__reception_result
+msgid "Reception Result"
+msgstr "Resultado de recepción"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__state__rejected
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_tender__state__rejected
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_tender_offer__state__rejected
+msgid "Rechazada"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_document__state__rejected
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_document__reception_result__rejected
+msgid "Rechazado"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_service_order_form
+msgid "Rechazar"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__state__received
+msgid "Recibida"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__recipient_email
+msgid "Recipient Email"
+msgstr "Correo electrónico del destinatario"
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_service_order_form
+msgid "Recursos"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.actions.act_window,name:tms_carrier.action_tms_carrier_resource_assignments
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__resource_state__assigned
+#: model:ir.ui.menu,name:tms_carrier.menu_tms_carrier_resource_assignments
+msgid "Recursos asignados"
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,subject:tms_carrier.mail_template_carrier_resources_assigned
+msgid "Recursos asignados para {{ object.name }}"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+#: model:ir.model,name:tms_carrier.model_tms_carrier_resource_assignment
+msgid "Recursos asignados por el proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_order__resource_state__pending
+msgid "Recursos pendientes"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__registered_document_count
+msgid "Registered Document Count"
+msgstr "Número de documentos registrados"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_document__state__rejected
+msgid "Registrado con novedad"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_document__state__registered
+msgid "Registrado y aceptado"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_service_document_reception_list
+msgid "Registrar"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_document_reception_wizard__reception_result__rejected
+msgid "Registrar con novedad"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_service_document_reception_form
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_document_reception_wizard_form
+msgid "Registrar documento"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_document_reception_wizard_form
+msgid "Registrar documento recibido"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Registre el número de orden de trabajo del proveedor."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid "Registre todos los documentos enviados antes de completar."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model,name:tms_carrier.model_tms_document_reception_wizard
+msgid "Registro de documento recibido"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__rejected_document_count
+msgid "Rejected Document Count"
+msgstr "Número de documentos rechazados"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__required_for_assignment
+msgid "Required For Assignment"
+msgstr "Requerido para la asignación"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__resource_assignment_id
+msgid "Resource Assignment"
+msgstr "Asignación de recursos"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__resource_state
+msgid "Resource State"
+msgstr "Estado de recursos"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__resources_activity_id
+msgid "Resources Activity"
+msgstr "Actividad de recursos"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__resources_notified_at
+msgid "Resources Notified At"
+msgstr "Recursos notificados el"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__responded_at
+msgid "Responded At"
+msgstr "Respondido el"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__responded_by_id
+msgid "Responded By"
+msgstr "Respondido por"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_service_order__account_manager_id
+msgid "Responsable de la cuenta"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__response_datetime
+msgid "Response Datetime"
+msgstr "Fecha y hora de respuesta"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__response_score
+msgid "Response Score"
+msgstr "Puntaje de respuesta"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__activity_user_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__activity_user_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__activity_user_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__activity_user_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_tms_carrier_service_order_form
+msgid "Respuesta del proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "Revise la orden %(order)s del proveedor %(provider)s."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid ""
+"Revise la respuesta del proveedor %(provider)s para la orden %(order)s."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__message_has_sms_error
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__message_has_sms_error
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__message_has_sms_error
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__message_has_sms_error
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_rating__score
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__score
+msgid "Score"
+msgstr "Puntaje"
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "Se notificó %(event)s al responsable %(manager)s."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Se notificó la respuesta %(response)s al responsable %(manager)s."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid ""
+"Se requieren %(required)s documentos aceptados y existen %(registered)s."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Seleccione un proveedor elegible."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/carrier.py:0
+msgid "Seleccione una oferta evaluada."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Seleccione y valide un proveedor antes de asignar la orden."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__sent_at
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__sent_at
+msgid "Sent At"
+msgstr "Enviado el"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__sent_by_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__sent_by_id
+msgid "Sent By"
+msgstr "Enviado por"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__service_document_count
+msgid "Service Document Count"
+msgstr "Número de documentos del servicio"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_rating__service_order_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_search_wizard__service_order_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__service_order_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__service_order_id
+msgid "Service Order"
+msgstr "Orden de servicio"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_document__document_type__service
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_document_reception_wizard__document_type__service
+msgid "Servicio"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.actions.act_window,name:tms_carrier.action_tms_services_without_provider
+#: model:ir.ui.menu,name:tms_carrier.menu_tms_services_without_provider
+msgid "Servicios sin proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid ""
+"Solo el proveedor o un responsable autorizado puede responder la orden."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid ""
+"Solo puede asignarse proveedor a una orden por planificar o en licitación."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Solo puede enviarse una orden en borrador."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.constraint,message:tms_carrier.constraint_tms_carrier_profile_partner_company_unique
+msgid "Solo puede existir un perfil del transportista por compañía."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid "Solo puede registrar documentos de sus propias cuentas."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid "Solo puede registrar un documento enviado."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Solo una orden enviada o recibida puede aceptarse."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Solo una orden enviada o recibida puede rechazarse."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "Solo una orden enviada puede marcarse como recibida."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_document__state
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__state
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__state
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__state
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__state
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__state
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__state
+msgid "State"
+msgstr "Estado"
+
+#. module: tms_carrier
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_profile__activity_state
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_resource_assignment__activity_state
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_document__activity_state
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_order__activity_state
+#: model:ir.model.fields,help:tms_carrier.field_tms_tender__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,name:tms_carrier.mail_template_carrier_documents_sent
+msgid "TMS: Documentación enviada por proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,name:tms_carrier.mail_template_carrier_service_order
+msgid "TMS: Orden de servicio al proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,name:tms_carrier.mail_template_carrier_order_accepted
+msgid "TMS: Proveedor acepta orden"
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,name:tms_carrier.mail_template_carrier_order_rejected
+msgid "TMS: Proveedor rechaza orden"
+msgstr ""
+
+#. module: tms_carrier
+#: model:mail.template,name:tms_carrier.mail_template_carrier_resources_assigned
+msgid "TMS: Recursos asignados por proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__tax_id_verified
+msgid "Tax Id Verified"
+msgstr "RUC verificado"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__tender_id
+msgid "Tender"
+msgstr "Licitación"
+
+#. module: tms_carrier
+#: model:ir.actions.act_window,name:tms_carrier.action_carrier_profiles
+#: model:ir.ui.menu,name:tms_carrier.menu_carrier
+msgid "Transportistas"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_profile__activity_exception_decoration
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_resource_assignment__activity_exception_decoration
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_document__activity_exception_decoration
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_order__activity_exception_decoration
+#: model:ir.model.fields,help:tms_carrier.field_tms_tender__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad con excepción en el registro."
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid "Use la acción Registrar para modificar la recepción documental."
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/document_reception.py:0
+msgid "Use las acciones documentales para modificar la recepción."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.ui.menu,name:tms_carrier.menu_tms_services_document_reception
+msgid "Validación documental"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.actions.act_window,name:tms_carrier.action_tms_services_document_reception
+msgid "Validación documental por servicio"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__vehicle_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__vehicle_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__vehicle_id
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender_offer__vehicle_id
+msgid "Vehicle"
+msgstr "Vehículo"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_service_document__document_type__vehicle
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_document_reception_wizard__document_type__vehicle
+msgid "Vehículo"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model,name:tms_carrier.model_tms_carrier_vehicle
+msgid "Vehículo habilitado de transportista"
+msgstr ""
+
+#. module: tms_carrier
+#: model_terms:ir.ui.view,arch_db:tms_carrier.view_carrier_profile_form
+msgid "Vehículos"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_document__state__expired
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_profile__state__expired
+msgid "Vencido"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/carrier.py:0
+msgid "Verifique el RUC antes de homologar."
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__volume_capacity
+msgid "Volume Capacity"
+msgstr "Capacidad de volumen"
+
+#. module: tms_carrier
+#: model:ir.model.fields.selection,name:tms_carrier.selection__tms_carrier_document__state__valid
+msgid "Válido"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_profile__website_message_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_resource_assignment__website_message_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_document__website_message_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_service_order__website_message_ids
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_tender__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: tms_carrier
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_profile__website_message_ids
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_resource_assignment__website_message_ids
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_document__website_message_ids
+#: model:ir.model.fields,help:tms_carrier.field_tms_carrier_service_order__website_message_ids
+#: model:ir.model.fields,help:tms_carrier.field_tms_tender__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicaciones del sitio web"
+
+#. module: tms_carrier
+#: model:ir.model.fields,field_description:tms_carrier.field_tms_carrier_vehicle__weight_capacity
+msgid "Weight Capacity"
+msgstr "Capacidad de peso"
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "aceptada"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "la asignación de recursos"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/service_fulfillment.py:0
+msgid "la documentación"
+msgstr ""
+
+#. module: tms_carrier
+#. odoo-python
+#: code:addons/tms_carrier/models/provider_search.py:0
+msgid "rechazada"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.ui.menu,name:tms_carrier.menu_tms_carrier_service_orders
+msgid "Órdenes al proveedor"
+msgstr ""
+
+#. module: tms_carrier
+#: model:ir.actions.act_window,name:tms_carrier.action_tms_carrier_service_orders
+msgid "Órdenes enviadas a proveedores"
+msgstr ""

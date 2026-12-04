@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_settlement,Settlement,tms.settlement,tms_core.tms_group_settlement,cru,
+rule_settlement_company,Settlement company,tms.settlement,,crud,"[('company_id', 'in', company_ids)]"
+access_settlement_line,Settlement line,tms.settlement.line,tms_core.tms_group_settlement,crud,
+rule_settlement_line_company,Settlement line company,tms.settlement.line,,crud,"[('company_id', 'in', company_ids)]"

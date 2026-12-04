@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_alias_tms_service_request" model="mail.alias">
+        <field name="alias_name">tms-service-request</field>
+        <field name="alias_model_id" ref="model_tms_service_request"/>
+        <field name="alias_contact">everyone</field>
+        <field name="alias_defaults">{"source": "email", "state": "received"}</field>
+    </record>
+</odoo>

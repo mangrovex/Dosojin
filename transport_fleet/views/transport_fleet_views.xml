@@ -1,0 +1,26 @@
+<odoo>
+    <record id="transport_trip_view_form_fleet" model="ir.ui.view">
+        <field name="name">transport.trip.form.fleet</field>
+        <field name="model">transport.trip</field>
+        <field name="inherit_id" ref="transport.transport_trip_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='external_driver_id']" position="before">
+                <field name="fleet_vehicle_id" invisible="execution_mode != 'own'" readonly="state != 'draft'"/>
+                <field name="driver_employee_id" invisible="execution_mode != 'own'" readonly="state != 'draft'"/>
+                <field name="own_driver_identification" invisible="execution_mode != 'own'" readonly="1"/>
+                <field name="fleet_vehicle_plate" invisible="execution_mode != 'own'" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="transport_trip_dispatch_board_fleet" model="ir.ui.view">
+        <field name="name">transport.trip.dispatch.board.fleet</field>
+        <field name="model">transport.trip</field>
+        <field name="inherit_id" ref="transport.transport_trip_dispatch_board_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='external_vehicle_plate']" position="before">
+                <field name="fleet_vehicle_id" optional="hide"/>
+                <field name="driver_employee_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

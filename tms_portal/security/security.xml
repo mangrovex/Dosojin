@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_tms_provider_order_portal" model="ir.rule">
+        <field name="name">TMS provider orders by portal provider</field>
+        <field name="model_id" ref="tms_manex_provider.model_tms_provider_order"/>
+        <field name="domain_force">[('provider_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id),
+                                    ('company_id', 'in', company_ids)]</field>
+        <field name="groups"
+               eval="[(4, ref('base.group_portal')), (4, ref('tms_manex_core.group_tms_provider'))]"/>
+    </record>
+    <record id="rule_tms_transport_order_portal_partner" model="ir.rule">
+        <field name="name">TMS transport orders by portal partner</field>
+        <field name="model_id" ref="tms_manex_core.model_tms_transport_order"/>
+        <field name="domain_force">[('|'),
+                                    ('provider_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id),
+                                    ('partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id),
+                                    ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+</odoo>

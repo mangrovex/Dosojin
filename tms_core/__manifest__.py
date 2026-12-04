@@ -1,0 +1,22 @@
+{
+    "name": "TMS Core",
+    "summary": "Solicitudes y órdenes de servicio del TMS Enterprise",
+    "version": "20.0.2.3.1",
+    "category": "Manexware/Transportation",
+    "author": "Manexware",
+    "website": "https://www.manexware.com",
+    "license": "OEEL-1",
+    "depends": ["base", "mail", "contacts", "crm", "sale_management"],
+    "data": [
+        "security/security.xml",
+        "data/sequence.xml",
+        "data/outbox_cron.xml",
+        "data/service_request_alias.xml",
+        "views/service_order_views.xml",
+        "views/service_registration_views.xml",
+        'security/ir.access.csv',
+    ],
+    "assets": {},
+    "installable": True,
+    "application": True,
+}

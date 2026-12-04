@@ -1,0 +1,575 @@
+<odoo>
+    <record id="transport_order_view_list" model="ir.ui.view">
+        <field name="name">transport.order.list</field>
+        <field name="model">transport.order</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'completed'" decoration-warning="document_status == 'missing'">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="operation_kind"/>
+                <field name="origin_location_id"/>
+                <field name="destination_location_id"/>
+                <field name="planned_start"/>
+                <field name="state" widget="badge"/>
+                <field name="review_state" widget="badge"/>
+                <field name="duration_deviation_hours" optional="hide"/>
+                <field name="document_status" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="transport_order_view_search" model="ir.ui.view">
+        <field name="name">transport.order.search</field>
+        <field name="model">transport.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="customer_reference"/>
+                <field name="carrier_id"/>
+                <filter string="My orders" name="my_orders" domain="[('coordinator_id', '=', uid)]"/>
+                <filter string="Pending planning" name="ready" domain="[('state', 'in', ('draft', 'ready'))]"/>
+                <filter string="In progress" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Pending analyst review" name="pending_analyst" domain="[('review_state', '=', 'pending')]"/>
+                <filter string="Returned by analyst" name="returned_analyst" domain="[('review_state', '=', 'returned')]"/>
+                <filter string="Ready for Financial" name="ready_financial" domain="[('review_state', '=', 'analyst_approved')]"/>
+                <filter string="Financially closed" name="financial_closed" domain="[('review_state', '=', 'financial_closed')]"/>
+                <filter string="Local" name="local" domain="[('operation_kind', '=', 'local')]"/>
+                <filter string="Import" name="import" domain="[('operation_kind', '=', 'import')]"/>
+                <filter string="Export" name="export" domain="[('operation_kind', '=', 'export')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="transport_order_view_form" model="ir.ui.view">
+        <field name="name">transport.order.form</field>
+        <field name="model">transport.order</field>
+        <field name="arch" type="xml">
+            <form string="Orden de transporte">
+                <header>
+                    <button name="action_plan" type="object" string="Planificar" class="btn-primary"
+                            groups="transport.group_transport_operations" invisible="state not in ('draft', 'ready')"/>
+                    <button name="action_cancel" type="object" string="Cancelar"
+                            groups="transport.group_transport_operations" invisible="state not in ('draft', 'ready', 'planned')"/>
+                    <button name="action_submit_for_analysis" type="object" string="Enviar a analista" class="btn-primary"
+                            groups="transport.group_transport_operations"
+                            invisible="state != 'completed' or review_state not in ('none', 'returned')"/>
+                    <button name="action_approve_analysis" type="object" string="Aprobar revisión" class="btn-primary"
+                            groups="transport.group_transport_analyst" invisible="review_state != 'pending'"/>
+                    <button name="action_return_to_coordinator" type="object" string="Devolver a coordinador"
+                            groups="transport.group_transport_analyst" invisible="review_state != 'pending'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,planned,in_progress,delivered,completed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_trips" type="object" class="oe_stat_button" icon="fa-truck">
+                            <field name="trip_count" widget="statinfo" string="Trips"/>
+                        </button>
+                        <button name="action_view_incidents" type="object" class="oe_stat_button"
+                                icon="fa-exclamation-triangle">
+                            <field name="incident_count" widget="statinfo" string="Incidents"/>
+                        </button>
+                        <button name="action_view_operational_guides" type="object" class="oe_stat_button"
+                                icon="fa-file-text-o" invisible="not operational_guide_count">
+                            <field name="operational_guide_count" widget="statinfo" string="Guía operativa"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Documents missing" bg_color="text-bg-warning"
+                            invisible="document_status != 'missing'"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Orden">
+                            <field name="customer_id" readonly="state not in ('draft', 'ready')"/>
+                            <field name="operation_kind" readonly="state not in ('draft', 'ready')"/>
+                            <field name="international_transport_mode" invisible="operation_kind not in ('import', 'export')"
+                                   readonly="state not in ('draft', 'ready')"/>
+                            <field name="transport_mode" readonly="state not in ('draft', 'ready')"/>
+                            <field name="planned_start" readonly="state not in ('draft', 'ready')"/>
+                            <field name="customer_reference" readonly="state not in ('draft', 'ready')"/>
+                            <field name="origin_location_id" readonly="state not in ('draft', 'ready')"/>
+                            <field name="destination_location_id" readonly="state not in ('draft', 'ready')"/>
+                            <field name="origin_partner_id" invisible="origin_location_id" readonly="1"/>
+                            <field name="destination_partner_id" invisible="destination_location_id" readonly="1"/>
+                        </group>
+                        <group string="Operación">
+                            <field name="coordinator_id" readonly="state not in ('draft', 'ready')"/>
+                            <field name="planned_end" readonly="state not in ('draft', 'ready')"/>
+                            <field name="document_status" readonly="1"/>
+                            <field name="document_missing_count" readonly="1" invisible="document_status == 'not_required'"/>
+                        </group>
+                    </group>
+                    <group string="Datos operativos" invisible="state not in ('draft', 'ready', 'planned')">
+                        <field name="contact_id"/>
+                        <field name="external_reference"/>
+                        <field name="movement_type"/>
+                        <field name="operation_origin" readonly="1"/>
+                        <field name="service_type_id"/>
+                        <field name="execution_mode"/>
+                        <field name="external_driver_id" invisible="execution_mode != 'subcontracted'"/>
+                        <field name="external_vehicle_plate" invisible="execution_mode != 'subcontracted'"/>
+                        <field name="carrier_id" invisible="execution_mode != 'subcontracted'"/>
+                        <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                    </group>
+                    <notebook>
+                        <page string="Servicios" name="services">
+                            <p class="text-muted" invisible="service_line_ids">Agregue los servicios que el cliente adquiere usando productos de tipo servicio existentes.</p>
+                            <field name="service_line_ids" readonly="state not in ('draft', 'ready')">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                    <field name="quantity"/>
+                                    <field name="product_uom_id"/>
+                                    <field name="price_unit"/>
+                                    <field name="price_subtotal" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Ruta y carga" name="route">
+                            <group string="Carga">
+                                <field name="package_total" readonly="1"/>
+                                <field name="weight_total" readonly="1"/>
+                                <field name="volume_total" readonly="1"/>
+                            </group>
+                            <field name="cargo_ids" readonly="state not in ('draft', 'ready')">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                    <field name="package_qty"/>
+                                    <field name="package_uom"/>
+                                    <field name="weight"/>
+                                    <field name="reference"/>
+                                    <field name="cargo_type" optional="hide"/>
+                                    <field name="volume"/>
+                                </list>
+                            </field>
+                            <separator string="Paradas y citas"/>
+                            <field name="stop_ids" readonly="state not in ('draft', 'ready')">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="stop_type_id"/>
+                                    <field name="stop_kind"/>
+                                    <field name="trip_id"/>
+                                    <field name="name"/>
+                                    <field name="location_id"/>
+                                    <field name="partner_id" invisible="location_id" readonly="1"/>
+                                    <field name="contact_id"/>
+                                    <field name="planned_arrival"/>
+                                    <field name="planned_departure"/>
+                                    <field name="actual_arrival" readonly="1"/>
+                                    <field name="actual_service_start"/>
+                                    <field name="actual_service_end"/>
+                                    <field name="actual_departure" readonly="1"/>
+                                    <field name="appointment_datetime"/>
+                                    <field name="free_time_hours"/>
+                                    <field name="standby_excess_hours" readonly="1"/>
+                                </list>
+                                <form string="Stop">
+                                    <group>
+                                        <field name="sequence"/>
+                                        <field name="stop_type_id"/>
+                                        <field name="stop_kind"/>
+                                        <field name="trip_id"/>
+                                        <field name="name"/>
+                                        <field name="location_id"/>
+                                        <field name="partner_id" invisible="location_id" readonly="1"/>
+                                        <field name="contact_id"/>
+                                        <field name="planned_arrival"/>
+                                        <field name="planned_departure"/>
+                                        <field name="actual_arrival" readonly="1"/>
+                                        <field name="actual_service_start"/>
+                                        <field name="actual_service_end"/>
+                                        <field name="actual_departure" readonly="1"/>
+                                        <field name="appointment_kind"/>
+                                        <field name="appointment_datetime"/>
+                                        <field name="appointment_reference"/>
+                                        <field name="free_time_hours"/>
+                                        <field name="standby_actual_hours" readonly="1"/>
+                                        <field name="standby_excess_hours" readonly="1"/>
+                                        <field name="standby_manual_override"/>
+                                        <field name="standby_manual_hours" invisible="not standby_manual_override"/>
+                                        <field name="standby_adjustment_reason" invisible="not standby_manual_override"/>
+                                    </group>
+                                    <field name="instructions" placeholder="Operational instructions"/>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Cargo" name="cargo" invisible="1">
+                            <group>
+                                <field name="package_total" readonly="1"/>
+                                <field name="weight_total" readonly="1"/>
+                                <field name="volume_total" readonly="1"/>
+                            </group>
+                            <separator/>
+                            <field name="cargo_ids" readonly="state not in ('draft', 'ready')">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                    <field name="package_qty"/>
+                                    <field name="package_uom"/>
+                                    <field name="weight"/>
+                                    <field name="reference"/>
+                                    <field name="cargo_type" optional="hide"/>
+                                    <field name="volume"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Documentos" name="documents">
+                            <field name="document_ids">
+                                <list editable="bottom">
+                                    <field name="document_type_id"/>
+                                    <field name="reference"/>
+                                    <field name="document_date"/>
+                                    <field name="expiry_date"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                                <form string="Transport Document">
+                                    <group>
+                                        <field name="document_type_id"/>
+                                        <field name="reference"/>
+                                        <field name="document_date"/>
+                                        <field name="expiry_date"/>
+                                        <field name="state"/>
+                                    </group>
+                                    <field name="attachment_ids" widget="many2many_binary"/>
+                                    <field name="notes" placeholder="Validation notes"/>
+                                </form>
+                            </field>
+                            <separator string="Comprobante de entrega (POD)"/>
+                            <field name="pod_ids">
+                                <list editable="bottom">
+                                    <field name="received_by"/>
+                                    <field name="delivered_at"/>
+                                    <field name="trip_id"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                                <form string="Comprobante de entrega">
+                                    <group><field name="received_by"/><field name="delivered_at"/><field name="trip_id"/><field name="state"/></group>
+                                    <field name="attachment_ids" widget="many2many_binary"/>
+                                    <field name="exception_notes" placeholder="Observaciones de entrega"/>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Operación" name="execution">
+                            <group>
+                                <group string="Ejecución subcontratada" invisible="execution_mode != 'subcontracted'">
+                                    <field name="carrier_id" readonly="state not in ('draft', 'ready', 'planned')"/>
+                                    <field name="external_driver_id" readonly="state not in ('draft', 'ready', 'planned')"/>
+                                    <field name="external_vehicle_plate" readonly="state not in ('draft', 'ready', 'planned')"/>
+                                </group>
+                                <group string="Tiempos reales">
+                                    <field name="actual_start" readonly="1"/>
+                                    <field name="actual_end" readonly="1"/>
+                                    <field name="planned_duration_hours" readonly="1"/>
+                                    <field name="actual_duration_hours" readonly="1"/>
+                                </group>
+                            </group>
+                            <field name="event_ids">
+                                <list editable="bottom">
+                                    <field name="event_datetime"/>
+                                    <field name="event_type_id"/>
+                                    <field name="trip_id"/>
+                                    <field name="stop_id"/>
+                                    <field name="location"/>
+                                    <field name="user_id"/>
+                                </list>
+                            </field>
+                            <field name="notes" placeholder="Notas operativas"/>
+                        </page>
+                        <page string="Comprobante de entrega" name="pod" invisible="1">
+                            <field name="pod_ids">
+                                <list editable="bottom">
+                                    <field name="received_by"/>
+                                    <field name="delivered_at"/>
+                                    <field name="trip_id"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                                <form string="Proof of Delivery">
+                                    <group>
+                                        <field name="received_by"/>
+                                        <field name="delivered_at"/>
+                                        <field name="trip_id"/>
+                                        <field name="state"/>
+                                    </group>
+                                    <field name="attachment_ids" widget="many2many_binary"/>
+                                    <field name="exception_notes" placeholder="Delivery observations"/>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Incidencias" name="incidents">
+                            <field name="incident_ids">
+                                <list editable="bottom">
+                                    <field name="incident_datetime"/>
+                                    <field name="incident_type_id"/>
+                                    <field name="trip_id"/>
+                                    <field name="responsible_id"/>
+                                    <field name="estimated_cost"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Costos y facturación" name="review">
+                            <group>
+                                <group string="Control">
+                                    <field name="review_state" readonly="1" widget="badge"/>
+                                    <field name="analyst_id" readonly="1"/>
+                                    <field name="analyst_reviewed_at" readonly="1"/>
+                                    <field name="financial_reviewer_id" readonly="1"/>
+                                    <field name="financial_reviewed_at" readonly="1"/>
+                                </group>
+                                <group string="Analyst findings" groups="transport.group_transport_analyst">
+                                    <field name="analyst_note" readonly="review_state != 'pending'" placeholder="State the inconsistency before returning the operation"/>
+                                </group>
+                                <group string="Financial notes" groups="transport.group_transport_finance">
+                                    <field name="financial_note" readonly="review_state != 'analyst_approved'"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notas" name="notes" invisible="1">
+                            <field name="notes" placeholder="Operational notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="transport_incident_view_form" model="ir.ui.view">
+        <field name="name">transport.incident.form</field>
+        <field name="model">transport.incident</field>
+        <field name="arch" type="xml">
+            <form string="Incident">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="open,resolved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="incident_type_id" placeholder="Incident type"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Incident details">
+                            <field name="order_id"/>
+                            <field name="trip_id" domain="[('order_ids', 'in', [order_id])]"/>
+                            <field name="responsible_id"/>
+                        </group>
+                        <group string="Registration">
+                            <field name="incident_datetime"/>
+                            <field name="estimated_cost"/>
+                            <field name="currency_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Evidence" name="evidence">
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" nolabel="1" placeholder="Describe the incident and its impact"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="transport_trip_view_list" model="ir.ui.view">
+        <field name="name">transport.trip.list</field>
+        <field name="model">transport.trip</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'completed'">
+                <field name="name"/>
+                <field name="order_ids" widget="many2many_tags"/>
+                <field name="execution_mode"/>
+                <field name="carrier_id"/>
+                <field name="planned_start"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="transport_trip_view_form" model="ir.ui.view">
+        <field name="name">transport.trip.form</field>
+        <field name="model">transport.trip</field>
+        <field name="arch" type="xml">
+            <form string="Trip">
+                <header>
+                    <button name="action_assign" type="object" string="Assign resources" class="btn-primary"
+                            groups="transport.group_transport_operations" invisible="state != 'draft'"/>
+                    <button name="action_dispatch" type="object" string="Dispatch" class="btn-primary"
+                            groups="transport.group_transport_operations" invisible="state != 'assigned'"/>
+                    <button name="action_start_transit" type="object" string="Start transit"
+                            groups="transport.group_transport_operations" invisible="state != 'dispatched'"/>
+                    <button name="action_deliver" type="object" string="Record delivery"
+                            groups="transport.group_transport_operations" invisible="state not in ('dispatched', 'in_transit')"/>
+                    <button name="action_complete" type="object" string="Complete" groups="transport.group_transport_operations" invisible="state != 'delivered'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            groups="transport.group_transport_operations" invisible="state not in ('draft', 'assigned')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,assigned,dispatched,in_transit,delivered,completed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_operational_guides" type="object" class="oe_stat_button"
+                                icon="fa-file-text-o" invisible="not operational_guide_count">
+                            <field name="operational_guide_count" widget="statinfo" string="Guía operativa"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Orders">
+                            <field name="order_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                            <field name="execution_mode" readonly="state != 'draft'"/>
+                            <field name="carrier_id" invisible="execution_mode != 'subcontracted'"
+                                   readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Resource and schedule">
+                            <field name="external_driver_id" invisible="execution_mode != 'subcontracted'"
+                                   readonly="state != 'draft'"/>
+                            <field name="external_driver_identification" invisible="execution_mode != 'subcontracted'" readonly="1"/>
+                            <field name="external_vehicle_plate" invisible="execution_mode != 'subcontracted'"
+                                   readonly="state != 'draft'"/>
+                            <field name="chassis_reference" readonly="state != 'draft'"/>
+                            <field name="planned_start" readonly="state != 'draft'"/>
+                            <field name="planned_end" readonly="state != 'draft'"/>
+                            <field name="actual_start"/>
+                            <field name="actual_end"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Execution stops" name="stops">
+                            <field name="stop_ids" domain="[('order_id', 'in', order_ids)]" readonly="state not in ('draft', 'assigned')">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="order_id"/>
+                                    <field name="stop_kind"/>
+                                    <field name="location_id"/>
+                                    <field name="partner_id" invisible="location_id" readonly="1"/>
+                                    <field name="appointment_datetime"/>
+                                    <field name="standby_excess_hours" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Dispatch notes" name="notes">
+                            <field name="notes" placeholder="Dispatch notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="transport_order_action" model="ir.actions.act_window">
+        <field name="name">Transport Orders</field>
+        <field name="res_model">transport.order</field>
+        <field name="view_mode">list,form,kanban,pivot,graph</field>
+        <field name="search_view_id" ref="transport_order_view_search"/>
+    </record>
+    <record id="transport_trip_action" model="ir.actions.act_window">
+        <field name="name">Trips</field>
+        <field name="res_model">transport.trip</field>
+        <field name="view_mode">list,form,kanban,pivot,graph</field>
+    </record>
+    <record id="transport_trip_dispatch_board_view" model="ir.ui.view">
+        <field name="name">transport.trip.dispatch.board</field>
+        <field name="model">transport.trip</field>
+        <field name="arch" type="xml">
+            <list string="Operations board" decoration-warning="state in ('draft', 'assigned')" decoration-danger="is_delayed or has_open_incident" decoration-success="state in ('delivered', 'completed')">
+                <field name="planned_start"/>
+                <field name="primary_order_id"/>
+                <field name="dispatch_customer_id"/>
+                <field name="dispatch_operation_kind"/>
+                <field name="dispatch_transport_mode"/>
+                <field name="dispatch_origin_location_id"/>
+                <field name="dispatch_destination_location_id"/>
+                <field name="carrier_id"/>
+                <field name="external_vehicle_plate"/>
+                <field name="external_driver_id"/>
+                <field name="external_driver_identification" optional="hide"/>
+                <field name="is_delayed" optional="hide"/>
+                <field name="has_open_incident" optional="hide"/>
+                <field name="state" widget="badge"/>
+                <button name="action_open_assignment" type="object" string="Assign" icon="fa-user-plus" invisible="state != 'draft'"/>
+                <button name="action_start_execution" type="object" string="Start" icon="fa-play" invisible="state not in ('assigned', 'dispatched')"/>
+                <button name="action_deliver" type="object" string="Deliver" icon="fa-check" invisible="state not in ('dispatched', 'in_transit')"/>
+                <button name="action_generate_operational_guide" type="object" string="Guide" icon="fa-file-text-o" invisible="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+    <record id="transport_trip_dispatch_calendar_view" model="ir.ui.view">
+        <field name="name">transport.trip.dispatch.calendar</field>
+        <field name="model">transport.trip</field>
+        <field name="arch" type="xml">
+            <calendar string="Operations calendar" date_start="planned_start" date_stop="planned_end" color="state" mode="week" event_open_popup="true">
+                <field name="name"/>
+                <field name="primary_order_id"/>
+                <field name="dispatch_customer_id"/>
+                <field name="dispatch_origin_location_id"/>
+                <field name="dispatch_destination_location_id"/>
+                <field name="external_driver_id"/>
+                <field name="external_vehicle_plate"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="transport_trip_dispatch_search_view" model="ir.ui.view">
+        <field name="name">transport.trip.dispatch.search</field>
+        <field name="model">transport.trip</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="primary_order_id"/>
+                <field name="dispatch_customer_id"/>
+                <field name="external_driver_id"/>
+                <field name="external_vehicle_plate"/>
+                <filter name="unassigned" string="Unassigned" domain="[('state', '=', 'draft')]"/>
+                <filter name="active" string="In execution" domain="[('state', 'in', ('assigned', 'dispatched', 'in_transit'))]"/>
+                <filter name="exceptions" string="Open incidents" domain="[('order_ids.incident_ids.state', '=', 'open')]"/>
+                <group>
+                    <filter name="group_date" string="Planned date" context="{'group_by': 'planned_start:day'}"/>
+                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                    <filter name="group_driver" string="Driver" context="{'group_by': 'external_driver_id'}"/>
+                    <filter name="group_vehicle" string="Vehicle plate" context="{'group_by': 'external_vehicle_plate'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="transport_trip_dispatch_board_action" model="ir.actions.act_window">
+        <field name="name">Operations Board</field>
+        <field name="res_model">transport.trip</field>
+        <field name="view_mode">list,calendar,kanban,form</field>
+        <field name="view_id" ref="transport_trip_dispatch_board_view"/>
+        <field name="search_view_id" ref="transport_trip_dispatch_search_view"/>
+        <field name="domain">[('state', 'not in', ('completed', 'cancelled'))]</field>
+    </record>
+
+    <menuitem id="transport_menu_root" name="Transport" sequence="20"
+              groups="transport.group_transport_user,transport.group_transport_operations,transport.group_transport_analyst,transport.group_transport_finance,transport.group_transport_manager"/>
+    <menuitem id="transport_menu_operations" name="Operations" parent="transport_menu_root" sequence="10"
+              groups="transport.group_transport_operations,transport.group_transport_manager"/>
+    <menuitem id="transport_menu_orders" name="Transport Orders" parent="transport_menu_operations"
+              action="transport_order_action" sequence="10"/>
+    <menuitem id="transport_menu_trips" name="Trips" parent="transport_menu_operations" action="transport_trip_action"
+              sequence="20"/>
+    <menuitem id="transport_menu_dispatch_board" name="Operations Board" parent="transport_menu_operations" action="transport_trip_dispatch_board_action"
+              sequence="15"/>
+    <menuitem id="transport_menu_configuration" name="Configuration" parent="transport_menu_root" sequence="90"
+              groups="transport.group_transport_manager"/>
+</odoo>

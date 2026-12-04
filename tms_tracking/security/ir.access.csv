@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_tms_gps_position_user,tms.gps.position user,tms.gps.position,tms_core.tms_group_operations,cru,
+access_tms_tracking_manager,tms.gps.position manager,tms.gps.position,tms_core.tms_group_manager,crud,
+rule_gps_position_company,TMS GPS position company,tms.gps.position,,crud,"[('company_id', 'in', company_ids)]"
+access_tms_eta_snapshot_user,tms.eta.snapshot user,tms.eta.snapshot,tms_core.tms_group_operations,cru,
+access_tms_eta_manager,tms.eta.snapshot manager,tms.eta.snapshot,tms_core.tms_group_manager,crud,
+rule_eta_snapshot_company,TMS ETA snapshot company,tms.eta.snapshot,,crud,"[('company_id', 'in', company_ids)]"
+access_tms_delay_alert_user,tms.delay.alert user,tms.delay.alert,tms_core.tms_group_operations,cru,
+access_tms_alert_manager,tms.delay.alert manager,tms.delay.alert,tms_core.tms_group_manager,crud,
+rule_delay_alert_company,TMS delay alert company,tms.delay.alert,,crud,"[('company_id', 'in', company_ids)]"

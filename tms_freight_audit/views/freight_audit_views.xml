@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_freight_audit_list" model="ir.ui.view">
+        <field name="name">tms.freight.audit.list</field>
+        <field name="model">tms.freight.audit</field>
+        <field name="arch" type="xml"><list><field name="name"/><field
+                name="service_order_id"/><field name="trip_id"/><field name="carrier_id"/><field
+                name="approved_amount"/><field name="invoiced_amount"/><field
+                name="difference_amount"/><field name="material_discrepancy_count"/><field
+                name="state" widget="badge"/></list></field>
+    </record>
+    <record id="view_freight_audit_form" model="ir.ui.view">
+        <field name="name">tms.freight.audit.form</field>
+        <field name="model">tms.freight.audit</field>
+        <field name="arch" type="xml"><form><header><button name="action_run_audit" type="object"
+                                                            string="Ejecutar auditoría"
+                                                            class="btn-primary"
+                                                            invisible="state not in ('draft','review_required')"/><button
+                name="action_approve" type="object" string="Aprobar" class="btn-success"
+                invisible="state not in ('matched','within_tolerance','review_required')"/><field
+                name="state" widget="statusbar"/></header><sheet><group><group><field
+                name="name"/><field name="service_order_id"/><field name="trip_id"/><field
+                name="carrier_id"/><field name="pod_id"/></group><group><field
+                name="vendor_bill_id"/><field name="contractual_amount"/><field
+                name="approved_amount"/><field name="invoiced_amount"/><field
+                name="tolerance_amount"/><field
+                name="difference_amount"/></group></group><notebook><page name="lines"
+                                                                          string="Comparación"><field
+                name="line_ids"><list editable="bottom"><field name="concept"/><field
+                name="contractual_amount"/><field name="approved_amount"/><field
+                name="invoiced_amount"/><field name="authorized"/></list></field></page><page
+                name="discrepancies" string="Discrepancias"><field
+                name="discrepancy_ids"><list><field name="discrepancy_type"/><field
+                name="description"/><field name="difference_amount"/><field name="material"/><field
+                name="state"/></list></field></page></notebook></sheet><chatter/></form></field>
+    </record>
+    <record id="action_freight_audits" model="ir.actions.act_window">
+        <field name="name">Auditoría de fletes</field>
+        <field name="res_model">tms.freight.audit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_freight_audit" name="Auditoría de fletes" parent="tms_core.menu_tms_financial_control"
+              action="action_freight_audits" sequence="10"
+              groups="tms_core.tms_group_freight_auditor"/>
+</odoo>

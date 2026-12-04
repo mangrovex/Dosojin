@@ -1,0 +1,193 @@
+<odoo>
+    <template id="transport_delivery_guide_xml" name="Ecuador transport delivery guide">
+        <guiaRemision id="comprobante" version="1.1.0">
+            <infoTributaria>
+                <ambiente t-out="environment"/>
+                <tipoEmision>1</tipoEmision>
+                <razonSocial t-out="guide.company_id.l10n_ec_legal_name or guide.company_id.name"/>
+                <nombreComercial t-out="guide.company_id.partner_id.commercial_company_name or guide.company_id.name"/>
+                <ruc t-out="guide.company_id.vat"/>
+                <claveAcceso t-out="guide.access_key"/>
+                <codDoc>06</codDoc>
+                <estab t-out="guide.establishment"/>
+                <ptoEmi t-out="guide.emission_point"/>
+                <secuencial t-out="guide.sequence_number"/>
+                <dirMatriz t-out="guide.company_id.partner_id.contact_address or guide.company_id.name"/>
+            </infoTributaria>
+            <infoGuiaRemision>
+                <dirEstablecimiento t-out="guide.company_id.partner_id.contact_address or guide.company_id.name"/>
+                <dirPartida t-out="guide.departure_address"/>
+                <razonSocialTransportista t-out="guide.carrier_id.name"/>
+                <tipoIdentificacionTransportista t-out="carrier_sri_code"/>
+                <rucTransportista t-out="carrier_identification"/>
+                <obligadoContabilidad t-out="'SI' if guide.company_id.l10n_ec_forced_accounting else 'NO'"/>
+                <fechaIniTransporte t-out="guide.start_date.strftime('%d/%m/%Y')"/>
+                <fechaFinTransporte t-out="guide.end_date.strftime('%d/%m/%Y')"/>
+                <placa t-out="guide.plate_number.replace('-', '')"/>
+            </infoGuiaRemision>
+            <destinatarios>
+                <destinatario>
+                    <identificacionDestinatario t-out="recipient_identification"/>
+                    <razonSocialDestinatario t-out="guide.recipient_id.commercial_partner_id.name"/>
+                    <dirDestinatario t-out="guide.arrival_address"/>
+                    <motivoTraslado t-out="guide.transfer_reason"/>
+                    <codEstabDestino t-out="guide.establishment"/>
+                    <ruta t-out="'%s - %s' % (guide.departure_address, guide.arrival_address)"/>
+                    <detalles>
+                        <detalle t-foreach="guide.line_ids" t-as="line">
+                            <codigoInterno t-out="line.code or 'N/A'"/>
+                            <descripcion t-out="line.description"/>
+                            <cantidad t-out="line.quantity"/>
+                        </detalle>
+                    </detalles>
+                </destinatario>
+            </destinatarios>
+        </guiaRemision>
+    </template>
+
+    <record id="transport_delivery_guide_view_list" model="ir.ui.view">
+        <field name="name">transport.delivery.guide.list</field>
+        <field name="model">transport.delivery.guide</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="trip_id"/>
+                <field name="order_id"/>
+                <field name="recipient_id"/>
+                <field name="document_number"/>
+                <field name="state" widget="badge"/>
+                <field name="authorization_number"/>
+            </list>
+        </field>
+    </record>
+    <record id="transport_delivery_guide_view_form" model="ir.ui.view">
+        <field name="name">transport.delivery.guide.form</field>
+        <field name="model">transport.delivery.guide</field>
+        <field name="arch" type="xml">
+            <form string="SRI Electronic Delivery Guide">
+                <header>
+                    <button name="action_issue" type="object" string="Issue SRI electronic guide" class="btn-primary"
+                            invisible="state not in ('draft', 'validated', 'signed', 'to_send')"
+                            groups="transport.group_transport_operations"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,to_send,authorized,rejected,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Transport">
+                            <field name="trip_id" readonly="state != 'draft'"/>
+                            <field name="order_id" readonly="state != 'draft'"/>
+                            <field name="recipient_id" readonly="state != 'draft'"/>
+                            <field name="transfer_reason" readonly="state != 'draft'"/>
+                            <field name="carrier_id" readonly="state != 'draft'"/>
+                            <field name="driver_name" readonly="state != 'draft'"/>
+                            <field name="plate_number" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="SRI">
+                            <field name="establishment" readonly="state != 'draft'"/>
+                            <field name="emission_point" readonly="state != 'draft'"/>
+                            <field name="document_number" readonly="1"/>
+                            <field name="access_key" readonly="1"/>
+                            <field name="authorization_number" readonly="1"/>
+                            <field name="authorization_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="departure_location_id" readonly="state != 'draft'"/>
+                        <field name="departure_stop_id" readonly="state != 'draft'" invisible="1"/>
+                        <field name="departure_address" readonly="state != 'draft'"/>
+                        <field name="arrival_location_id" readonly="state != 'draft'"/>
+                        <field name="arrival_stop_id" readonly="state != 'draft'" invisible="1"/>
+                        <field name="arrival_address" readonly="state != 'draft'"/>
+                        <field name="start_date" readonly="state != 'draft'"/>
+                        <field name="end_date" readonly="state != 'draft'"/>
+                    </group>
+                    <field name="sri_error" readonly="1" invisible="not sri_error"/>
+                    <notebook>
+                        <page string="Goods">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="cargo_id"/>
+                                    <field name="product_id"/>
+                                    <field name="code"/>
+                                    <field name="description"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_name"/>
+                                    <field name="package_information"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="transport_delivery_guide_action" model="ir.actions.act_window">
+        <field name="name">SRI Electronic Delivery Guides</field>
+        <field name="res_model">transport.delivery.guide</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="transport_menu_delivery_guides" name="SRI Electronic Delivery Guides" parent="transport.transport_menu_operations"
+              action="transport_delivery_guide_action" sequence="25"
+              groups="transport.group_transport_operations,transport.group_transport_finance"/>
+    <record id="transport_trip_view_form_delivery_guide" model="ir.ui.view">
+        <field name="name">transport.trip.form.delivery.guide</field>
+        <field name="model">transport.trip</field>
+        <field name="inherit_id" ref="transport.transport_trip_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_delivery_guides" type="object" class="oe_stat_button"
+                            icon="fa-file-text-o">
+                        <field name="delivery_guide_count" widget="statinfo" string="SRI Guides"/>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_issue_delivery_guide" type="object" string="Issue SRI electronic guide"
+                        class="btn-secondary" groups="transport.group_transport_operations"
+                        invisible="not requires_delivery_guide or state not in ('draft', 'assigned')"/>
+            </xpath>
+            <xpath expr="//field[@name='actual_end']" position="after">
+                <field name="requires_delivery_guide" readonly="state not in ('draft', 'assigned')"/>
+                <field name="delivery_guide_state" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="transport_order_view_form_delivery_guide" model="ir.ui.view">
+        <field name="name">transport.order.form.delivery.guide</field>
+        <field name="model">transport.order</field>
+        <field name="inherit_id" ref="transport.transport_order_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_delivery_guides" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                    <field name="delivery_guide_count" widget="statinfo" string="SRI Guides"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='document_status']" position="after">
+                <field name="delivery_guide_state" readonly="1" widget="badge"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_issue_delivery_guides" type="object" string="Issue SRI electronic guide"
+                        class="btn-secondary" groups="transport.group_transport_operations"
+                        invisible="state not in ('planned', 'in_progress')"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="transport_trip_dispatch_board_delivery_guide" model="ir.ui.view">
+        <field name="name">transport.trip.dispatch.board.delivery.guide</field>
+        <field name="model">transport.trip</field>
+        <field name="inherit_id" ref="transport.transport_trip_dispatch_board_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="delivery_guide_state" widget="badge"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

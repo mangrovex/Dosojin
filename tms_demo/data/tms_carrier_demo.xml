@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="partner_demo_carrier" model="res.partner">
+        <field name="name">Transportes Andinos Demo S.A.</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="vat">0999999998001</field>
+        <field name="email">operaciones.transportista.demo@example.com</field>
+        <field name="phone">+593 4 600 2000</field>
+    </record>
+    <record id="partner_demo_external_driver" model="res.partner">
+        <field name="name">Luis Andrade - Chofer externo (Demo)</field>
+        <field name="email">luis.andrade.demo@example.com</field>
+    </record>
+    <record id="attachment_demo_carrier_policy" model="ir.attachment">
+        <field name="name">poliza_transportista_demo.txt</field>
+        <field name="type">binary</field>
+        <field name="raw" eval="'Documento de demostración - no válido para producción.'.encode()"/>
+        <field name="mimetype">text/plain</field>
+    </record>
+    <record id="carrier_profile_demo" model="tms.carrier.profile">
+        <field name="partner_id" ref="partner_demo_carrier"/>
+        <field name="state">approved</field>
+        <field name="tax_id_verified" eval="True"/>
+        <field name="authorized_cargo_modes">loose,fcl,lcl</field>
+    </record>
+    <record id="carrier_document_demo" model="tms.carrier.document">
+        <field name="carrier_profile_id" ref="carrier_profile_demo"/>
+        <field name="document_type">policy</field>
+        <field name="name">Póliza de responsabilidad demo</field>
+        <field name="attachment_id" ref="attachment_demo_carrier_policy"/>
+        <field name="issue_date" eval="datetime.today() - relativedelta(months=1)"/>
+        <field name="expiry_date" eval="datetime.today() + relativedelta(years=1)"/>
+        <field name="state">valid</field>
+    </record>
+    <record id="fleet_brand_demo" model="fleet.vehicle.model.brand">
+        <field name="name">Hino Demo</field>
+    </record>
+    <record id="fleet_model_demo" model="fleet.vehicle.model">
+        <field name="name">Serie 500 Demo</field>
+        <field name="brand_id" ref="fleet_brand_demo"/>
+    </record>
+    <record id="fleet_vehicle_external_demo" model="fleet.vehicle">
+        <field name="model_id" ref="fleet_model_demo"/>
+        <field name="license_plate">DEMO-EXT-01</field>
+    </record>
+    <record id="carrier_vehicle_demo" model="tms.carrier.vehicle">
+        <field name="carrier_profile_id" ref="carrier_profile_demo"/>
+        <field name="vehicle_id" ref="fleet_vehicle_external_demo"/>
+        <field name="weight_capacity">12000</field>
+        <field name="volume_capacity">48</field>
+        <field name="authorization_expiry" eval="datetime.today() + relativedelta(years=1)"/>
+    </record>
+    <record id="carrier_driver_demo" model="tms.carrier.driver">
+        <field name="name">Luis Andrade - Chofer externo (Demo)</field>
+        <field name="carrier_profile_id" ref="carrier_profile_demo"/>
+        <field name="partner_id" ref="partner_demo_external_driver"/>
+        <field name="license_number">DEMO-LIC-EXT-001</field>
+        <field name="license_category">E</field>
+        <field name="license_expiry" eval="datetime.today() + relativedelta(years=2)"/>
+    </record>
+    <record id="carrier_rating_demo" model="tms.carrier.rating">
+        <field name="carrier_profile_id" ref="carrier_profile_demo"/>
+        <field name="score">4.7</field>
+        <field name="notes">Transportista de demostración con buen cumplimiento.</field>
+    </record>
+    <record id="carrier_order_scheduled_demo" model="tms.carrier.service.order">
+        <field name="service_order_id" ref="tms_core.order_demo_scheduled"/>
+        <field name="carrier_profile_id" ref="carrier_profile_demo"/>
+        <field name="agreed_amount">1080</field>
+        <field name="state">accepted</field>
+        <field name="provider_work_order_reference">OT-DEMO-001</field>
+    </record>
+    <record id="carrier_assignment_scheduled_demo" model="tms.carrier.resource.assignment">
+        <field name="carrier_service_order_id" ref="carrier_order_scheduled_demo"/>
+        <field name="vehicle_id" ref="carrier_vehicle_demo"/>
+        <field name="driver_id" ref="carrier_driver_demo"/>
+        <field name="assigned_at" eval="datetime.now()"/>
+        <field name="assigned_by_id" ref="base.user_admin"/>
+    </record>
+    <record id="carrier_order_scheduled_demo" model="tms.carrier.service.order">
+        <field name="resource_assignment_id" ref="carrier_assignment_scheduled_demo"/>
+    </record>
+    <record id="tender_demo" model="tms.tender">
+        <field name="service_order_id" ref="tms_core.order_demo_delayed"/>
+        <field name="deadline" eval="datetime.now() + relativedelta(days=1)"/>
+        <field name="state">offer_received</field>
+    </record>
+    <record id="tender_offer_demo" model="tms.tender.offer">
+        <field name="tender_id" ref="tender_demo"/>
+        <field name="carrier_profile_id" ref="carrier_profile_demo"/>
+        <field name="amount">490</field>
+        <field name="available" eval="True"/>
+        <field name="state">submitted</field>
+        <field name="vehicle_id" ref="carrier_vehicle_demo"/>
+        <field name="driver_id" ref="carrier_driver_demo"/>
+    </record>
+</odoo>

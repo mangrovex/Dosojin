@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_transport_delivery_guide" model="ir.sequence">
+        <field name="name">Transport Delivery Guide</field>
+        <field name="code">transport.delivery.guide</field>
+        <field name="padding">9</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_trip_company" model="ir.rule">
+        <field name="name">Trip company</field>
+        <field name="model_id" ref="model_tms_trip"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dispatch_plan_company" model="ir.rule">
+        <field name="name">Dispatch plan company</field>
+        <field name="model_id" ref="model_tms_dispatch_plan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_trip_leg_company" model="ir.rule">
+        <field name="name">Trip leg company</field>
+        <field name="model_id" ref="model_tms_trip_leg"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_trip_stop_company" model="ir.rule">
+        <field name="name">Trip stop company</field>
+        <field name="model_id" ref="model_tms_trip_stop"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_load_company" model="ir.rule">
+        <field name="name">Load company</field>
+        <field name="model_id" ref="model_tms_load"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_load_line_company" model="ir.rule">
+        <field name="name">Load line company</field>
+        <field name="model_id" ref="model_tms_load_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_resource_assignment_company" model="ir.rule">
+        <field name="name">Resource assignment company</field>
+        <field name="model_id" ref="model_tms_resource_assignment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_vehicle_availability_company" model="ir.rule">
+        <field name="name">Vehicle availability company</field>
+        <field name="model_id" ref="model_tms_vehicle_availability"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_driver_availability_company" model="ir.rule">
+        <field name="name">Driver availability company</field>
+        <field name="model_id" ref="model_tms_driver_availability"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_transport_guide_company" model="ir.rule">
+        <field name="name">Transport guide company</field>
+        <field name="model_id" ref="model_tms_transport_guide"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dock_company" model="ir.rule">
+        <field name="name">Dock company</field>
+        <field name="model_id" ref="model_tms_dock"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dock_appointment_company" model="ir.rule">
+        <field name="name">Dock appointment company</field>
+        <field name="model_id" ref="model_tms_dock_appointment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_yard_visit_company" model="ir.rule">
+        <field name="name">Yard visit company</field>
+        <field name="model_id" ref="model_tms_yard_visit"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_transport_guide_commercial_account" model="ir.rule">
+        <field name="name">Transport guide commercial account</field>
+        <field name="model_id" ref="model_tms_transport_guide"/>
+        <field name="groups" eval="[(4, ref('tms_core.tms_group_commercial'))]"/>
+        <field name="domain_force">[('service_order_id.account_manager_id', '=', user.id)]</field>
+    </record>
+</odoo>

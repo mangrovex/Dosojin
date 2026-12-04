@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_event_company" model="ir.rule">
+        <field name="name">Event company</field>
+        <field name="model_id" ref="model_tms_event"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_incident_company" model="ir.rule">
+        <field name="name">Incident company</field>
+        <field name="model_id" ref="model_tms_incident"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_pod_company" model="ir.rule">
+        <field name="name">POD company</field>
+        <field name="model_id" ref="model_tms_pod"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_document_requirement_company" model="ir.rule">
+        <field name="name">Document requirement company</field>
+        <field name="model_id" ref="model_tms_document_requirement"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_document_checklist_company" model="ir.rule">
+        <field name="name">Document checklist company</field>
+        <field name="model_id" ref="model_tms_document_checklist"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_temperature_log_company" model="ir.rule">
+        <field name="name">Temperature log company</field>
+        <field name="model_id" ref="model_tms_temperature_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

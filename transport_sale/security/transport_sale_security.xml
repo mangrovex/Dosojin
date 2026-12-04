@@ -1,0 +1,5 @@
+<odoo>
+    <record id="transport.group_transport_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_manager'))]"/>
+    </record>
+    </odoo>

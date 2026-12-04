@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="trip_delayed_unassigned_demo" model="tms.trip">
+        <field name="service_order_ids" eval="[(6, 0, [ref('tms_core.order_demo_delayed')])]"/>
+        <field name="planned_departure" eval="datetime.now() - relativedelta(days=1)"/>
+        <field name="planned_arrival" eval="datetime.now() - relativedelta(hours=2)"/>
+        <field name="origin_id" ref="tms_core.partner_demo_origin_guayaquil"/>
+        <field name="destination_id" ref="tms_core.partner_demo_destination_cuenca"/>
+        <field name="state">planned</field>
+    </record>
+</odoo>

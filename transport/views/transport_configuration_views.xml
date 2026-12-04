@@ -1,0 +1,183 @@
+<odoo>
+    <record id="product_category_view_form_transport_scope" model="ir.ui.view">
+        <field name="name">product.category.form.transport.scope</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="transport_operation_scope"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="product_template_view_form_transport_kind" model="ir.ui.view">
+        <field name="name">product.template.form.transport.kind</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="transport_service_kind" invisible="type != 'service'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="transport_location_view_list" model="ir.ui.view">
+        <field name="name">transport.location.list</field>
+        <field name="model">transport.location</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="location_type"/>
+                <field name="partner_id"/>
+                <field name="city"/>
+                <field name="country_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="transport_location_view_form" model="ir.ui.view">
+        <field name="name">transport.location.form</field>
+        <field name="model">transport.location</field>
+        <field name="arch" type="xml">
+            <form string="Transport Location"><sheet><group><group>
+                <field name="name"/><field name="location_type"/><field name="partner_id"/><field name="code"/>
+            </group><group>
+                <field name="street"/><field name="street2"/><field name="city"/><field name="zip"/>
+                <field name="state_id"/><field name="country_id"/><field name="company_id" groups="base.group_multi_company"/><field name="active"/>
+            </group></group>
+                <group string="Operational access">
+                    <group><field name="operating_hours"/><field name="google_maps_url" widget="url"/></group>
+                    <group><field name="circulation_restrictions"/><field name="route_restrictions"/></group>
+                </group>
+                <group string="Access instructions"><field name="instructions" nolabel="1"/></group>
+            </sheet></form>
+        </field>
+    </record>
+    <record id="transport_location_action" model="ir.actions.act_window">
+        <field name="name">Locations</field><field name="res_model">transport.location</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="transport_service_type_view_list" model="ir.ui.view">
+        <field name="name">transport.service.type.list</field>
+        <field name="model">transport.service.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="operation_kind"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="transport_stop_type_view_list" model="ir.ui.view">
+        <field name="name">transport.stop.type.list</field>
+        <field name="model">transport.stop.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="transport_document_type_view_list" model="ir.ui.view">
+        <field name="name">transport.document.type.list</field>
+        <field name="model">transport.document.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="transport_document_requirement_view_list" model="ir.ui.view">
+        <field name="name">transport.document.requirement.list</field>
+        <field name="model">transport.document.requirement</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="document_type_id"/>
+                <field name="operation_kind"/>
+                <field name="execution_mode"/>
+                <field name="blocking_stage"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="transport_event_type_view_list" model="ir.ui.view">
+        <field name="name">transport.event.type.list</field>
+        <field name="model">transport.event.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="stop_effect"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="transport_incident_type_view_list" model="ir.ui.view">
+        <field name="name">transport.incident.type.list</field>
+        <field name="model">transport.incident.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="transport_service_type_action" model="ir.actions.act_window">
+        <field name="name">Service Types</field>
+        <field name="res_model">transport.service.type</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="transport_stop_type_action" model="ir.actions.act_window">
+        <field name="name">Stop Types</field>
+        <field name="res_model">transport.stop.type</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="transport_document_type_action" model="ir.actions.act_window">
+        <field name="name">Document Types</field>
+        <field name="res_model">transport.document.type</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="transport_document_requirement_action" model="ir.actions.act_window">
+        <field name="name">Document Requirements</field>
+        <field name="res_model">transport.document.requirement</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="transport_event_type_action" model="ir.actions.act_window">
+        <field name="name">Event Types</field>
+        <field name="res_model">transport.event.type</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="transport_incident_type_action" model="ir.actions.act_window">
+        <field name="name">Incident Types</field>
+        <field name="res_model">transport.incident.type</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="transport_menu_service_types" name="Service Types" parent="transport_menu_configuration"
+              action="transport_service_type_action" sequence="10"/>
+    <menuitem id="transport_menu_locations" name="Locations" parent="transport_menu_configuration"
+              action="transport_location_action" sequence="5"/>
+    <menuitem id="transport_menu_stop_types" name="Stop Types" parent="transport_menu_configuration"
+              action="transport_stop_type_action" sequence="20"/>
+    <menuitem id="transport_menu_document_types" name="Document Types" parent="transport_menu_configuration"
+              action="transport_document_type_action" sequence="30"/>
+    <menuitem id="transport_menu_document_requirements" name="Document Requirements"
+              parent="transport_menu_configuration" action="transport_document_requirement_action" sequence="40"/>
+    <menuitem id="transport_menu_event_types" name="Event Types" parent="transport_menu_configuration"
+              action="transport_event_type_action" sequence="50"/>
+    <menuitem id="transport_menu_incident_types" name="Incident Types" parent="transport_menu_configuration"
+              action="transport_incident_type_action" sequence="60"/>
+</odoo>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="event_running_departure_demo" model="tms.event">
+        <field name="trip_id" ref="tms_dispatch.trip_running_external_demo"/>
+        <field name="service_order_id" ref="tms_core.order_demo_running"/>
+        <field name="event_type_id" ref="event_departed_origin"/>
+        <field name="actual_datetime" eval="datetime.now() - relativedelta(hours=3)"/>
+        <field name="latitude">-2.170998</field>
+        <field name="longitude">-79.922359</field>
+        <field name="source">mobile</field>
+        <field name="notes">Salida registrada desde la aplicación móvil demo.</field>
+    </record>
+    <record id="event_running_checkpoint_demo" model="tms.event">
+        <field name="trip_id" ref="tms_dispatch.trip_running_external_demo"/>
+        <field name="service_order_id" ref="tms_core.order_demo_running"/>
+        <field name="event_type_id" ref="event_checkpoint"/>
+        <field name="actual_datetime" eval="datetime.now() - relativedelta(hours=1)"/>
+        <field name="latitude">-2.900128</field>
+        <field name="longitude">-79.005896</field>
+        <field name="source">gps</field>
+        <field name="notes">Punto de control automático demo.</field>
+    </record>
+    <record id="incident_type_traffic_demo" model="tms.incident.type">
+        <field name="name">Congestión vial demo</field>
+        <field name="code">DEMO_TRAFFIC</field>
+        <field name="severity">medium</field>
+    </record>
+    <record id="incident_running_demo" model="tms.incident">
+        <field name="name">Demora por congestión demo</field>
+        <field name="trip_id" ref="tms_dispatch.trip_running_external_demo"/>
+        <field name="service_order_id" ref="tms_core.order_demo_running"/>
+        <field name="incident_type_id" ref="incident_type_traffic_demo"/>
+        <field name="incident_datetime" eval="datetime.now() - relativedelta(minutes=45)"/>
+        <field name="description">Congestión temporal en el acceso a Cuenca.</field>
+        <field name="state">investigating</field>
+    </record>
+    <record id="attachment_pod_signature_demo" model="ir.attachment">
+        <field name="name">firma_pod_demo.txt</field>
+        <field name="type">binary</field>
+        <field name="raw" eval="'Firma de demostración - no válida para producción.'.encode()"/>
+        <field name="mimetype">text/plain</field>
+    </record>
+    <record id="document_requirement_pod_demo" model="tms.document.requirement">
+        <field name="name">Firma del receptor (Demo)</field>
+        <field name="operation_type">warehouse_to_warehouse</field>
+        <field name="cargo_mode">loose</field>
+        <field name="required_for_close" eval="True"/>
+    </record>
+    <record id="pod_completed_demo" model="tms.pod">
+        <field name="name">POD-DEMO-001</field>
+        <field name="trip_id" ref="tms_dispatch.trip_completed_own_demo"/>
+        <field name="service_order_id" ref="tms_core.order_demo_completed"/>
+        <field name="receiver_name">Ana Torres (Demo)</field>
+        <field name="receiver_document">0912345678</field>
+        <field name="delivery_datetime" eval="datetime.now() - relativedelta(days=2)"/>
+        <field name="signature_attachment_id" ref="attachment_pod_signature_demo"/>
+        <field name="delivery_result">complete</field>
+        <field name="state">validated</field>
+    </record>
+    <record id="pod_checklist_demo" model="tms.document.checklist">
+        <field name="pod_id" ref="pod_completed_demo"/>
+        <field name="requirement_id" ref="document_requirement_pod_demo"/>
+        <field name="completed" eval="True"/>
+        <field name="attachment_id" ref="attachment_pod_signature_demo"/>
+    </record>
+    <record id="event_completed_demo" model="tms.event">
+        <field name="trip_id" ref="tms_dispatch.trip_completed_own_demo"/>
+        <field name="service_order_id" ref="tms_core.order_demo_completed"/>
+        <field name="event_type_id" ref="event_completed"/>
+        <field name="actual_datetime" eval="datetime.now() - relativedelta(days=2)"/>
+        <field name="source">backend</field>
+    </record>
+</odoo>

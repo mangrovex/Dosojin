@@ -1,0 +1,186 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* transport_sale
+#
+msgid ""
+msgstr "Project-Id-Version: Odoo Server 19.0+e\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-10-06 18:23+0000\nPO-Revision-Date: 2026-10-06 18:23+0000\nLast-Translator: \nLanguage-Team: Español (Ecuador)\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nLanguage: es_EC\n"
+
+#. module: transport_sale
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__transport_carrier_id
+msgid "Carrier"
+msgstr "Transportista"
+
+#. module: transport_sale
+#: model:ir.ui.menu,name:transport_sale.transport_menu_commercial
+msgid "Commercial"
+msgstr "Comercial"
+
+#. module: transport_sale
+#: model:ir.model.fields,field_description:transport_sale.field_transport_order__sale_line_quantity
+msgid "Commercial Delivered Quantity"
+msgstr "Cantidad entregada de la línea de venta"
+
+#. module: transport_sale
+#: model_terms:ir.ui.view,arch_db:transport_sale.transport_order_view_form_sale
+msgid "Commercial execution"
+msgstr "Ejecución comercial"
+
+#. module: transport_sale
+#: model:ir.model.fields,field_description:transport_sale.field_product_product__is_transport_service
+#: model:ir.model.fields,field_description:transport_sale.field_product_template__is_transport_service
+msgid "Creates Transport Order"
+msgstr "Genera una orden de transporte"
+
+#. module: transport_sale
+#. odoo-python
+#: code:addons/transport_sale/models/transport_sale.py:0
+msgid "Destination"
+msgstr "Destino"
+
+#. module: transport_sale
+#: model:ir.model.fields,field_description:transport_sale.field_product_template__display_name
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order__display_name
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:transport_sale.field_transport_order__display_name
+msgid "Display Name"
+msgstr "Nombre en pantalla"
+
+#. module: transport_sale
+#: model:ir.model.fields,field_description:transport_sale.field_product_template__id
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order__id
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__id
+#: model:ir.model.fields,field_description:transport_sale.field_transport_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: transport_sale
+#. odoo-python
+#: code:addons/transport_sale/models/transport_sale.py:0
+msgid "Origin"
+msgstr "Origen"
+
+#. module: transport_sale
+#: model:ir.model.fields.selection,name:transport_sale.selection__sale_order_line__transport_execution_mode__own
+msgid "Own Fleet"
+msgstr "Flota propia"
+
+#. module: transport_sale
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__transport_planned_start
+msgid "Planned Start"
+msgstr "Inicio planificado"
+
+#. module: transport_sale
+#: model:ir.model,name:transport_sale.model_product_template
+msgid "Product"
+msgstr "Producto"
+
+#. module: transport_sale
+#: model:ir.model.fields,help:transport_sale.field_transport_order__sale_line_quantity
+msgid ""
+"Quantity of this sales line delivered when this transport order is "
+"delivered."
+msgstr "Cantidad de esta línea de venta que se considera entregada cuando se entrega esta orden de transporte."
+
+#. module: transport_sale
+#: model:ir.ui.menu,name:transport_sale.transport_menu_quotations
+msgid "Quotations"
+msgstr "Cotizaciones"
+
+#. module: transport_sale
+#: model:ir.model,name:transport_sale.model_sale_order
+msgid "Sales Order"
+msgstr "Orden de venta"
+
+#. module: transport_sale
+#: model:ir.model,name:transport_sale.model_sale_order_line
+#: model:ir.model.fields,field_description:transport_sale.field_transport_order__sale_line_id
+msgid "Sales Order Line"
+msgstr "Línea de la orden de venta"
+
+#. module: transport_sale
+#. odoo-python
+#: code:addons/transport_sale/models/transport_sale.py:0
+msgid ""
+"Set origin and destination on every transport service line before confirming"
+" the quotation."
+msgstr "Defina el origen y el destino en cada línea de servicio de transporte antes de confirmar la cotización."
+
+#. module: transport_sale
+#: model:ir.model.fields.selection,name:transport_sale.selection__sale_order_line__transport_execution_mode__subcontracted
+msgid "Subcontracted"
+msgstr "Subcontratado"
+
+#. module: transport_sale
+#. odoo-python
+#: code:addons/transport_sale/models/transport_sale.py:0
+msgid "The commercial delivered quantity must be greater than zero."
+msgstr "La cantidad entregada de la línea de venta debe ser mayor que cero."
+
+#. module: transport_sale
+#: model_terms:ir.ui.view,arch_db:transport_sale.sale_order_view_form_transport
+msgid "Transport"
+msgstr "Transporte"
+
+#. module: transport_sale
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__transport_destination_id
+msgid "Transport Destination"
+msgstr "Destino del transporte"
+
+#. module: transport_sale
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__transport_execution_mode
+msgid "Transport Execution Mode"
+msgstr "Modalidad de ejecución del transporte"
+
+#. module: transport_sale
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__transport_operation_kind
+msgid "Transport Operation Kind"
+msgstr "Tipo de operación de transporte"
+
+#. module: transport_sale
+#: model:ir.model,name:transport_sale.model_transport_order
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__transport_order_id
+msgid "Transport Order"
+msgstr "Orden de transporte"
+
+#. module: transport_sale
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order__transport_order_count
+msgid "Transport Order Count"
+msgstr "Número de órdenes de transporte"
+
+#. module: transport_sale
+#. odoo-python
+#: code:addons/transport_sale/models/transport_sale.py:0
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__transport_order_ids
+msgid "Transport Orders"
+msgstr "Órdenes de transporte"
+
+#. module: transport_sale
+#: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__transport_origin_id
+msgid "Transport Origin"
+msgstr "Origen del transporte"
+
+#. module: transport_sale
+#: model_terms:ir.ui.view,arch_db:transport_sale.sale_order_view_form_transport
+msgid "Transport orders"
+msgstr "Órdenes de transporte"
+
+#. module: transport_sale
+#. odoo-python
+#: code:addons/transport_sale/models/transport_sale.py:0
+msgid ""
+"Transport services managed by TMS require a whole number of operational "
+"units."
+msgstr "Los servicios de transporte gestionados por el TMS requieren un número entero de unidades operativas."
+
+#. module: transport_sale
+#. odoo-python
+#: code:addons/transport_sale/models/transport_sale.py:0
+msgid "id"
+msgstr "id"
+
+#. module: transport_sale
+#. odoo-python
+#: code:addons/transport_sale/models/transport_sale.py:0
+msgid "sale_line_id"
+msgstr "sale_line_id"
+

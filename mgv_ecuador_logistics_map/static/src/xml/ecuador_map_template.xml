@@ -1,0 +1,978 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="mgv_ecuador_logistics_map.EcuadorMapDashboard">
+        <div t-attf-class="ecuador-logistics-dashboard o_action {{ state.darkMode ? 'dark-mode' : '' }} {{ state.isFullscreen ? 'fullscreen-mode' : '' }}">
+            <!-- Header -->
+            <div class="dashboard-header d-flex justify-content-between align-items-center p-3 bg-white border-bottom">
+                <div class="d-flex align-items-center">
+                    <div class="mexico-flag-icon me-3">
+                        <div class="flag-stripe green"></div>
+                        <div class="flag-stripe white"></div>
+                        <div class="flag-stripe red"></div>
+                    </div>
+                    <div>
+                        <h2 class="mb-0">Mapa Logistico de Ecuador</h2>
+                        <small class="text-muted">Dashboard interactivo de entregas y almacenes</small>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 align-items-center">
+                    <!-- Search Box -->
+                    <div class="search-box position-relative">
+                        <input type="text" class="form-control form-control-sm search-input"
+                               placeholder="Buscar estado, almacen..."
+                               t-model="state.searchQuery"
+                               t-on-input="onSearchInput"
+                               t-on-focus="() => this.state.showSearchResults = true"/>
+                        <i class="fa fa-search search-icon"/>
+                        <div t-if="state.showSearchResults and state.searchResults.length > 0"
+                             class="search-results">
+                            <t t-foreach="state.searchResults" t-as="result" t-key="result.id">
+                                <div class="search-result-item"
+                                     t-on-click="() => this.onSearchResultClick(result)">
+                                    <i t-attf-class="fa {{ result.type === 'state' ? 'fa-map-marker' : 'fa-building' }} me-2"/>
+                                    <span t-esc="result.name"/>
+                                    <small class="text-muted ms-2"
+                                           t-esc="result.type === 'state' ? result.code : result.state_name"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Date Filter -->
+                    <div class="btn-group">
+                        <button t-attf-class="btn btn-sm {{ state.filterPeriod === 'today' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                t-on-click="() => this.setFilter('today')">Hoy</button>
+                        <button t-attf-class="btn btn-sm {{ state.filterPeriod === 'week' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                t-on-click="() => this.setFilter('week')">Semana</button>
+                        <button t-attf-class="btn btn-sm {{ state.filterPeriod === 'month' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                t-on-click="() => this.setFilter('month')">Mes</button>
+                        <button t-attf-class="btn btn-sm {{ state.filterPeriod === 'all' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                t-on-click="() => this.setFilter('all')">Todo</button>
+                    </div>
+
+                    <!-- View Mode -->
+                    <button class="btn btn-outline-primary btn-sm" t-on-click="toggleViewMode">
+                        <i t-attf-class="fa fa-{{ state.viewMode === 'map' ? 'list' : state.viewMode === 'list' ? 'line-chart' : 'map' }} me-1"/>
+                        <t t-if="state.viewMode === 'map'">Lista</t>
+                        <t t-elif="state.viewMode === 'list'">Graficas</t>
+                        <t t-else="">Mapa</t>
+                    </button>
+
+                    <!-- Export Button -->
+                    <div class="dropdown">
+                        <button class="btn btn-outline-success btn-sm dropdown-toggle"
+                                data-bs-toggle="dropdown">
+                            <i class="fa fa-download me-1"/>
+                            Exportar
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" t-on-click.prevent="exportToExcel">
+                                <i class="fa fa-file-excel-o me-2 text-success"/>Excel (.xlsx)
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" t-on-click.prevent="exportToPDF">
+                                <i class="fa fa-file-pdf-o me-2 text-danger"/>PDF
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" t-on-click.prevent="printDashboard">
+                                <i class="fa fa-print me-2"/>Imprimir
+                            </a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Dark Mode Toggle -->
+                    <button class="btn btn-outline-secondary btn-sm" t-on-click="toggleDarkMode"
+                            title="Modo oscuro">
+                        <i t-attf-class="fa fa-{{ state.darkMode ? 'sun-o' : 'moon-o' }}"/>
+                    </button>
+
+                    <!-- Fullscreen Toggle -->
+                    <button class="btn btn-outline-secondary btn-sm" t-on-click="toggleFullscreen"
+                            title="Pantalla completa">
+                        <i t-attf-class="fa fa-{{ state.isFullscreen ? 'compress' : 'expand' }}"/>
+                    </button>
+
+                    <!-- Refresh -->
+                    <button class="btn btn-outline-secondary btn-sm" t-on-click="refreshData"
+                            title="Actualizar">
+                        <i class="fa fa-refresh"/>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div t-if="state.loading" class="loading-overlay">
+                <div class="spinner-container">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="mt-2">Cargando datos...</p>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div t-else="" class="dashboard-content p-3">
+                <!-- KPI Cards Row -->
+                <div class="row g-3 mb-4">
+                    <div class="col-xl-2 col-lg-3 col-md-6">
+                        <div class="kpi-card warehouses" t-on-click="viewAllWarehouses">
+                            <div class="kpi-icon">
+                                <i class="fa fa-building"/>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-value"
+                                      t-esc="state.dashboardData.warehouse_count || 0"/>
+                                <span class="kpi-label">Almacenes</span>
+                            </div>
+                            <div class="kpi-trend">
+                                <i class="fa fa-map-marker"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-6">
+                        <div class="kpi-card pending" t-on-click="viewPendingDeliveries">
+                            <div class="kpi-icon">
+                                <i class="fa fa-clock-o"/>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-value"
+                                      t-esc="state.dashboardData.pending_deliveries || 0"/>
+                                <span class="kpi-label">Pendientes</span>
+                            </div>
+                            <div class="kpi-trend warning">
+                                <i class="fa fa-exclamation-triangle"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-6">
+                        <div class="kpi-card completed" t-on-click="viewCompletedDeliveries">
+                            <div class="kpi-icon">
+                                <i class="fa fa-check-circle"/>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-value"
+                                      t-esc="state.dashboardData.completed_today || 0"/>
+                                <span class="kpi-label">Hoy</span>
+                            </div>
+                            <div class="kpi-trend success">
+                                <i class="fa fa-arrow-up"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-6">
+                        <div class="kpi-card total" t-on-click="viewAllDeliveries">
+                            <div class="kpi-icon">
+                                <i class="fa fa-truck"/>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-value"
+                                      t-esc="state.dashboardData.total_deliveries || 0"/>
+                                <span class="kpi-label">Total</span>
+                            </div>
+                            <div class="kpi-trend">
+                                <span class="success-rate"
+                                      t-esc="state.dashboardData.success_rate || '0%'"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-6">
+                        <div class="kpi-card states-active">
+                            <div class="kpi-icon">
+                                <i class="fa fa-globe"/>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-value"
+                                      t-esc="state.dashboardData.active_states || 0"/>
+                                <span class="kpi-label">Estados Activos</span>
+                            </div>
+                            <div class="kpi-trend">
+                                <span class="text-muted">/32</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-6">
+                        <div class="kpi-card partners" t-on-click="viewAllPartners">
+                            <div class="kpi-icon">
+                                <i class="fa fa-users"/>
+                            </div>
+                            <div class="kpi-content">
+                                <span class="kpi-value"
+                                      t-esc="state.dashboardData.total_partners || 0"/>
+                                <span class="kpi-label">Contactos</span>
+                            </div>
+                            <div class="kpi-trend">
+                                <i class="fa fa-address-book"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <!-- Map Section -->
+                    <div t-attf-class="col-lg-{{ state.selectedState ? '8' : '9' }}">
+                        <div class="card map-card h-100">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">
+                                    <i class="fa fa-map me-2 text-primary"/>
+                                    <t t-if="state.viewMode === 'map'">Mapa de Ecuador</t>
+                                    <t t-elif="state.viewMode === 'list'">Estados de Ecuador</t>
+                                    <t t-else="">Analisis de Entregas</t>
+                                    <span class="badge bg-success ms-2">32 Estados</span>
+                                </h5>
+                                <div class="map-controls" t-if="state.viewMode === 'map'">
+                                    <button class="btn btn-sm btn-outline-secondary"
+                                            t-on-click="zoomIn" title="Acercar">
+                                        <i class="fa fa-plus"/>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary"
+                                            t-on-click="zoomOut" title="Alejar">
+                                        <i class="fa fa-minus"/>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary"
+                                            t-on-click="resetZoom" title="Reset">
+                                        <i class="fa fa-crosshairs"/>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <!-- Map View -->
+                                <t t-if="state.viewMode === 'map'">
+                                    <div class="mexico-map-container"
+                                         t-att-style="'transform: scale(' + state.zoomLevel + ')'">
+                                        <!-- Accurate Ecuador SVG Map -->
+                                        <svg viewBox="0 0 1000 620" class="mexico-map-svg"
+                                             preserveAspectRatio="xMidYMid meet">
+                                            <!-- Ocean background -->
+                                            <rect width="1000" height="620" fill="#e8f4f8"
+                                                  class="map-background"/>
+
+                                            <!-- Baja California Norte -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="BCN"
+                                                  t-att-fill="getStateColor('BCN')"
+                                                  d="M45,35 L75,25 L95,35 L100,65 L95,110 L85,160 L70,195 L55,180 L45,130 L40,80 Z"
+                                                  t-on-click="() => this.onStateClick('BCN')"/>
+
+                                            <!-- Baja California Sur -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="BCS"
+                                                  t-att-fill="getStateColor('BCS')"
+                                                  d="M55,180 L70,195 L80,220 L85,270 L75,320 L55,350 L35,330 L30,280 L40,230 Z"
+                                                  t-on-click="() => this.onStateClick('BCS')"/>
+
+                                            <!-- Sonora -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="SON"
+                                                  t-att-fill="getStateColor('SON')"
+                                                  d="M95,35 L200,20 L280,35 L310,85 L290,140 L240,170 L170,160 L120,140 L100,100 Z"
+                                                  t-on-click="() => this.onStateClick('SON')"/>
+
+                                            <!-- Chihuahua -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="CHH"
+                                                  t-att-fill="getStateColor('CHH')"
+                                                  d="M280,35 L390,25 L430,60 L440,130 L420,200 L350,230 L290,200 L290,140 L310,85 Z"
+                                                  t-on-click="() => this.onStateClick('CHH')"/>
+
+                                            <!-- Coahuila -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="COA"
+                                                  t-att-fill="getStateColor('COA')"
+                                                  d="M390,25 L510,20 L560,60 L550,140 L510,200 L440,210 L420,200 L440,130 L430,60 Z"
+                                                  t-on-click="() => this.onStateClick('COA')"/>
+
+                                            <!-- Nuevo Leon -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="NLE"
+                                                  t-att-fill="getStateColor('NLE')"
+                                                  d="M510,20 L590,30 L620,80 L610,160 L560,200 L510,200 L550,140 L560,60 Z"
+                                                  t-on-click="() => this.onStateClick('NLE')"/>
+
+                                            <!-- Tamaulipas -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="TAM"
+                                                  t-att-fill="getStateColor('TAM')"
+                                                  d="M590,30 L680,50 L710,130 L690,230 L620,280 L560,260 L560,200 L610,160 L620,80 Z"
+                                                  t-on-click="() => this.onStateClick('TAM')"/>
+
+                                            <!-- Sinaloa -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="SIN"
+                                                  t-att-fill="getStateColor('SIN')"
+                                                  d="M120,140 L170,160 L240,170 L270,220 L240,290 L180,320 L130,280 L100,220 L85,160 Z"
+                                                  t-on-click="() => this.onStateClick('SIN')"/>
+
+                                            <!-- Durango -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="DUR"
+                                                  t-att-fill="getStateColor('DUR')"
+                                                  d="M240,170 L290,200 L350,230 L370,280 L340,350 L280,360 L240,320 L240,290 L270,220 Z"
+                                                  t-on-click="() => this.onStateClick('DUR')"/>
+
+                                            <!-- Zacatecas -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="ZAC"
+                                                  t-att-fill="getStateColor('ZAC')"
+                                                  d="M350,230 L420,200 L460,250 L450,330 L400,370 L340,370 L340,350 L370,280 Z"
+                                                  t-on-click="() => this.onStateClick('ZAC')"/>
+
+                                            <!-- San Luis Potosi -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="SLP"
+                                                  t-att-fill="getStateColor('SLP')"
+                                                  d="M420,200 L510,200 L560,260 L540,340 L490,380 L450,370 L450,330 L460,250 Z"
+                                                  t-on-click="() => this.onStateClick('SLP')"/>
+
+                                            <!-- Nayarit -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="NAY"
+                                                  t-att-fill="getStateColor('NAY')"
+                                                  d="M180,320 L240,320 L260,370 L230,420 L170,400 L140,350 Z"
+                                                  t-on-click="() => this.onStateClick('NAY')"/>
+
+                                            <!-- Jalisco -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="JAL"
+                                                  t-att-fill="getStateColor('JAL')"
+                                                  d="M240,320 L340,370 L370,420 L340,490 L260,480 L200,440 L200,400 L230,420 L260,370 Z"
+                                                  t-on-click="() => this.onStateClick('JAL')"/>
+
+                                            <!-- Aguascalientes -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="AGS"
+                                                  t-att-fill="getStateColor('AGS')"
+                                                  d="M340,370 L380,350 L400,380 L385,410 L360,410 L340,390 Z"
+                                                  t-on-click="() => this.onStateClick('AGS')"/>
+
+                                            <!-- Guanajuato -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="GUA"
+                                                  t-att-fill="getStateColor('GUA')"
+                                                  d="M380,350 L450,370 L470,420 L450,460 L400,460 L370,420 L385,410 L400,380 Z"
+                                                  t-on-click="() => this.onStateClick('GUA')"/>
+
+                                            <!-- Queretaro -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="QUE"
+                                                  t-att-fill="getStateColor('QUE')"
+                                                  d="M450,370 L490,350 L510,390 L495,430 L470,420 Z"
+                                                  t-on-click="() => this.onStateClick('QUE')"/>
+
+                                            <!-- Hidalgo -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="HID"
+                                                  t-att-fill="getStateColor('HID')"
+                                                  d="M490,350 L540,340 L570,390 L550,440 L510,440 L495,430 L510,390 Z"
+                                                  t-on-click="() => this.onStateClick('HID')"/>
+
+                                            <!-- Colima -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="COL"
+                                                  t-att-fill="getStateColor('COL')"
+                                                  d="M220,470 L260,480 L270,510 L240,530 L200,510 Z"
+                                                  t-on-click="() => this.onStateClick('COL')"/>
+
+                                            <!-- Michoacan -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="MIC"
+                                                  t-att-fill="getStateColor('MIC')"
+                                                  d="M260,480 L400,460 L430,500 L400,550 L320,560 L270,530 L270,510 Z"
+                                                  t-on-click="() => this.onStateClick('MIC')"/>
+
+                                            <!-- Estado de Ecuador -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="MEX"
+                                                  t-att-fill="getStateColor('MEX')"
+                                                  d="M450,460 L510,440 L540,480 L520,530 L470,530 L430,500 Z"
+                                                  t-on-click="() => this.onStateClick('MEX')"/>
+
+                                            <!-- Ciudad de Ecuador -->
+                                            <path class="ecuador-province-path cdmx"
+                                                  data-state-code="CMX"
+                                                  t-att-fill="getStateColor('CMX')"
+                                                  d="M495,475 L515,480 L515,505 L495,505 Z"
+                                                  t-on-click="() => this.onStateClick('CMX')"/>
+
+                                            <!-- Morelos -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="MOR"
+                                                  t-att-fill="getStateColor('MOR')"
+                                                  d="M485,520 L520,530 L520,560 L485,560 Z"
+                                                  t-on-click="() => this.onStateClick('MOR')"/>
+
+                                            <!-- Tlaxcala -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="TLA"
+                                                  t-att-fill="getStateColor('TLA')"
+                                                  d="M540,450 L570,445 L580,475 L555,485 Z"
+                                                  t-on-click="() => this.onStateClick('TLA')"/>
+
+                                            <!-- Puebla -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="PUE"
+                                                  t-att-fill="getStateColor('PUE')"
+                                                  d="M540,480 L600,460 L630,520 L590,580 L520,560 L520,530 Z"
+                                                  t-on-click="() => this.onStateClick('PUE')"/>
+
+                                            <!-- Veracruz -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="VER"
+                                                  t-att-fill="getStateColor('VER')"
+                                                  d="M560,260 L690,230 L730,340 L700,450 L660,520 L630,520 L600,460 L570,390 L540,340 Z"
+                                                  t-on-click="() => this.onStateClick('VER')"/>
+
+                                            <!-- Guerrero -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="GRO"
+                                                  t-att-fill="getStateColor('GRO')"
+                                                  d="M320,560 L400,550 L470,530 L520,560 L530,610 L450,620 L350,600 Z"
+                                                  t-on-click="() => this.onStateClick('GRO')"/>
+
+                                            <!-- Oaxaca -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="OAX"
+                                                  t-att-fill="getStateColor('OAX')"
+                                                  d="M520,560 L590,580 L660,520 L720,540 L700,600 L610,620 L530,610 Z"
+                                                  t-on-click="() => this.onStateClick('OAX')"/>
+
+                                            <!-- Chiapas -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="CHP"
+                                                  t-att-fill="getStateColor('CHP')"
+                                                  d="M720,540 L790,510 L830,560 L800,620 L720,620 L700,600 Z"
+                                                  t-on-click="() => this.onStateClick('CHP')"/>
+
+                                            <!-- Tabasco -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="TAB"
+                                                  t-att-fill="getStateColor('TAB')"
+                                                  d="M700,450 L790,430 L820,480 L790,510 L720,540 L660,520 Z"
+                                                  t-on-click="() => this.onStateClick('TAB')"/>
+
+                                            <!-- Campeche -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="CAM"
+                                                  t-att-fill="getStateColor('CAM')"
+                                                  d="M790,430 L870,400 L900,470 L860,540 L820,530 L820,480 Z"
+                                                  t-on-click="() => this.onStateClick('CAM')"/>
+
+                                            <!-- Yucatan -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="YUC"
+                                                  t-att-fill="getStateColor('YUC')"
+                                                  d="M870,350 L950,330 L980,400 L950,470 L900,470 L870,400 Z"
+                                                  t-on-click="() => this.onStateClick('YUC')"/>
+
+                                            <!-- Quintana Roo -->
+                                            <path class="ecuador-province-path"
+                                                  data-state-code="ROO"
+                                                  t-att-fill="getStateColor('ROO')"
+                                                  d="M950,330 L990,350 L995,480 L940,550 L900,530 L900,470 L950,470 L980,400 Z"
+                                                  t-on-click="() => this.onStateClick('ROO')"/>
+
+                                            <!-- Warehouse markers -->
+                                            <g class="warehouse-markers">
+                                                <t t-foreach="state.warehousesData" t-as="wh"
+                                                   t-key="wh.id">
+                                                    <g class="warehouse-marker animated-marker"
+                                                       t-att-data-warehouse-id="wh.id"
+                                                       t-att-transform="'translate(' + getWarehouseX(wh) + ',' + getWarehouseY(wh) + ')'"
+                                                       t-on-click.stop="() => this.viewWarehouse(wh.id)">
+                                                        <circle r="12" fill="#714B67" stroke="#fff"
+                                                                stroke-width="3" class="marker-bg"/>
+                                                        <circle r="5" fill="#fff"
+                                                                class="marker-inner"/>
+                                                        <title t-esc="wh.name"/>
+                                                    </g>
+                                                </t>
+                                            </g>
+
+                                            <!-- Legend -->
+                                            <g class="map-legend" transform="translate(20, 520)">
+                                                <rect x="0" y="0" width="200" height="90"
+                                                      fill="white" fill-opacity="0.95" rx="8"/>
+                                                <text x="10" y="20" font-weight="bold"
+                                                      font-size="12"
+                                                      fill="#333">Actividad de Entregas</text>
+
+                                                <rect x="10" y="30" width="25" height="12"
+                                                      fill="#E8E8E8" rx="2"/>
+                                                <text x="40" y="40" font-size="10"
+                                                      fill="#666">Sin actividad</text>
+
+                                                <rect x="10" y="48" width="25" height="12"
+                                                      fill="#81C784" rx="2"/>
+                                                <text x="40" y="58" font-size="10"
+                                                      fill="#666">Baja (1-10)</text>
+
+                                                <rect x="100" y="30" width="25" height="12"
+                                                      fill="#4CAF50" rx="2"/>
+                                                <text x="130" y="40" font-size="10"
+                                                      fill="#666">Media (11-30)</text>
+
+                                                <rect x="100" y="48" width="25" height="12"
+                                                      fill="#1B5E20" rx="2"/>
+                                                <text x="130" y="58" font-size="10"
+                                                      fill="#666">Alta (30+)</text>
+
+                                                <circle cx="22" cy="75" r="8" fill="#714B67"
+                                                        stroke="#fff" stroke-width="2"/>
+                                                <text x="40" y="79" font-size="10"
+                                                      fill="#666">Almacen</text>
+                                            </g>
+                                        </svg>
+
+                                        <!-- State Tooltip -->
+                                        <div t-if="state.hoveredState" class="state-tooltip"
+                                             t-att-style="'left:' + state.tooltipX + 'px; top:' + state.tooltipY + 'px'">
+                                            <strong t-esc="state.hoveredState.name"/>
+                                            <div class="tooltip-stats">
+                                                <span><i class="fa fa-truck"/> <t
+                                                        t-esc="state.hoveredState.delivery_count"/> entregas</span>
+                                                <span><i class="fa fa-building"/> <t
+                                                        t-esc="state.hoveredState.warehouse_count"/> almacenes</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <!-- List View -->
+                                <t t-elif="state.viewMode === 'list'">
+                                    <div class="table-responsive state-list">
+                                        <table class="table table-hover mb-0">
+                                            <thead class="table-light sticky-top">
+                                                <tr>
+                                                    <th class="sortable"
+                                                        t-on-click="() => this.sortBy('name')">
+                                                        Estado <i
+                                                            t-attf-class="fa fa-sort{{ state.sortField === 'name' ? (state.sortOrder === 'asc' ? '-asc' : '-desc') : '' }}"/>
+                                                    </th>
+                                                    <th>Codigo</th>
+                                                    <th>Region</th>
+                                                    <th class="text-center sortable"
+                                                        t-on-click="() => this.sortBy('warehouse_count')">
+                                                        <i class="fa fa-building"/> Almacenes <i
+                                                            t-attf-class="fa fa-sort{{ state.sortField === 'warehouse_count' ? (state.sortOrder === 'asc' ? '-asc' : '-desc') : '' }}"/>
+                                                    </th>
+                                                    <th class="text-center sortable"
+                                                        t-on-click="() => this.sortBy('delivery_count')">
+                                                        <i class="fa fa-truck"/> Entregas <i
+                                                            t-attf-class="fa fa-sort{{ state.sortField === 'delivery_count' ? (state.sortOrder === 'asc' ? '-asc' : '-desc') : '' }}"/>
+                                                    </th>
+                                                    <th class="text-center sortable"
+                                                        t-on-click="() => this.sortBy('partner_count')">
+                                                        <i class="fa fa-users"/> Contactos <i
+                                                            t-attf-class="fa fa-sort{{ state.sortField === 'partner_count' ? (state.sortOrder === 'asc' ? '-asc' : '-desc') : '' }}"/>
+                                                    </th>
+                                                    <th class="text-center">Actividad</th>
+                                                    <th>Acciones</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="getSortedStates()" t-as="st"
+                                                   t-key="st.id">
+                                                    <tr class="state-row"
+                                                        t-on-click="() => this.onStateClick(st.code)">
+                                                        <td>
+                                                            <div class="d-flex align-items-center">
+                                                                <div class="state-color-indicator"
+                                                                     t-att-style="'background-color:' + getStateColor(st.code)"/>
+                                                                <strong t-esc="st.name"/>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <span class="badge bg-secondary"
+                                                                  t-esc="st.code"/>
+                                                        </td>
+                                                        <td>
+                                                            <span t-attf-class="badge region-badge region-{{ st.region }}"
+                                                                  t-esc="st.region || '-'"/>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <span class="stat-badge warehouses"
+                                                                  t-esc="st.warehouse_count"/>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <span class="stat-badge deliveries"
+                                                                  t-esc="st.delivery_count"/>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <span class="stat-badge partners"
+                                                                  t-esc="st.partner_count"/>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <div class="activity-bar">
+                                                                <div class="activity-fill"
+                                                                     t-att-style="'width:' + getActivityPercent(st) + '%'"/>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="btn-group btn-group-sm">
+                                                                <button class="btn btn-outline-primary"
+                                                                        title="Ver entregas"
+                                                                        t-on-click.stop="() => this.viewStateDeliveries(st.id)">
+                                                                    <i class="fa fa-truck"/>
+                                                                </button>
+                                                                <button class="btn btn-outline-secondary"
+                                                                        title="Ver almacenes"
+                                                                        t-on-click.stop="() => this.viewStateWarehouses(st.id)">
+                                                                    <i class="fa fa-building"/>
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </t>
+
+                                <!-- Charts View -->
+                                <t t-else="">
+                                    <div class="charts-container p-4">
+                                        <div class="row g-4">
+                                            <!-- Deliveries by Province Chart -->
+                                            <div class="col-md-6">
+                                                <div class="chart-card">
+                                                    <h6 class="chart-title">
+                                                        <i class="fa fa-bar-chart me-2"/>
+                                                        Top 10 Estados por Entregas
+                                                    </h6>
+                                                    <div class="chart-wrapper">
+                                                        <canvas t-ref="deliveriesChart"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Warehouses by Region Pie -->
+                                            <div class="col-md-6">
+                                                <div class="chart-card">
+                                                    <h6 class="chart-title">
+                                                        <i class="fa fa-pie-chart me-2"/>
+                                                        Almacenes por Region
+                                                    </h6>
+                                                    <div class="chart-wrapper">
+                                                        <canvas t-ref="warehousesChart"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Timeline Chart -->
+                                            <div class="col-12">
+                                                <div class="chart-card">
+                                                    <h6 class="chart-title">
+                                                        <i class="fa fa-line-chart me-2"/>
+                                                        Tendencia de Entregas (ultimos 7 dias)
+                                                    </h6>
+                                                    <div class="chart-wrapper chart-wrapper-wide">
+                                                        <canvas t-ref="timelineChart"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Sidebar -->
+                    <div t-attf-class="col-lg-{{ state.selectedState ? '4' : '3' }}">
+                        <!-- State Details Panel -->
+                        <t t-if="state.selectedState">
+                            <div class="card state-details-card h-100">
+                                <div class="card-header state-header"
+                                     t-att-style="'background: linear-gradient(135deg, ' + getStateColor(state.selectedState.code) + ', #714B67)'">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h5 class="mb-0 text-white"
+                                                t-esc="state.selectedState.name"/>
+                                            <small class="text-white-50"
+                                                   t-esc="state.selectedState.code"/>
+                                        </div>
+                                        <button class="btn btn-sm btn-light"
+                                                t-on-click="clearSelection">
+                                            <i class="fa fa-times"/>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="region-tag mb-3">
+                                        <span t-attf-class="badge region-badge region-{{ state.selectedState.region }}"
+                                              t-esc="state.selectedState.region"/>
+                                    </div>
+
+                                    <!-- Mini Map -->
+                                    <div class="mini-map mb-4">
+                                        <svg viewBox="0 0 200 150" class="mini-map-svg">
+                                            <rect width="200" height="150" fill="#e8f4f8" rx="8"/>
+                                            <circle t-att-cx="getMiniMapX(state.selectedState.code)"
+                                                    t-att-cy="getMiniMapY(state.selectedState.code)"
+                                                    r="8" fill="#E74C3C" class="pulse-dot"/>
+                                            <circle t-att-cx="getMiniMapX(state.selectedState.code)"
+                                                    t-att-cy="getMiniMapY(state.selectedState.code)"
+                                                    r="4" fill="#fff"/>
+                                        </svg>
+                                    </div>
+
+                                    <!-- Stats Grid -->
+                                    <div class="stats-grid mb-4">
+                                        <div class="stat-box"
+                                             t-on-click="() => this.viewStateWarehouses(state.selectedState.id)">
+                                            <div class="stat-icon warehouses">
+                                                <i class="fa fa-building"/>
+                                            </div>
+                                            <div class="stat-value"
+                                                 t-esc="state.selectedState.warehouse_count"/>
+                                            <div class="stat-label">Almacenes</div>
+                                        </div>
+                                        <div class="stat-box"
+                                             t-on-click="() => this.viewStateDeliveries(state.selectedState.id)">
+                                            <div class="stat-icon deliveries">
+                                                <i class="fa fa-truck"/>
+                                            </div>
+                                            <div class="stat-value"
+                                                 t-esc="state.selectedState.delivery_count"/>
+                                            <div class="stat-label">Entregas</div>
+                                        </div>
+                                        <div class="stat-box"
+                                             t-on-click="() => this.viewStatePartners(state.selectedState.id)">
+                                            <div class="stat-icon partners">
+                                                <i class="fa fa-users"/>
+                                            </div>
+                                            <div class="stat-value"
+                                                 t-esc="state.selectedState.partner_count"/>
+                                            <div class="stat-label">Contactos</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Delivery Status -->
+                                    <div class="delivery-status-section mb-4"
+                                         t-if="state.selectedState.delivery_count > 0">
+                                        <h6 class="text-muted mb-3">
+                                            <i class="fa fa-pie-chart me-2"/>Estado de Entregas
+                                        </h6>
+                                        <div class="status-bars">
+                                            <div class="status-bar-item">
+                                                <div class="d-flex justify-content-between mb-1">
+                                                    <small>Pendientes</small>
+                                                    <small t-esc="state.selectedState.pending_count || 0"/>
+                                                </div>
+                                                <div class="progress" style="height: 6px;">
+                                                    <div class="progress-bar bg-warning"
+                                                         t-att-style="'width:' + getStatusPercent(state.selectedState, 'pending') + '%'"/>
+                                                </div>
+                                            </div>
+                                            <div class="status-bar-item mt-2">
+                                                <div class="d-flex justify-content-between mb-1">
+                                                    <small>En Proceso</small>
+                                                    <small t-esc="state.selectedState.in_progress_count || 0"/>
+                                                </div>
+                                                <div class="progress" style="height: 6px;">
+                                                    <div class="progress-bar bg-info"
+                                                         t-att-style="'width:' + getStatusPercent(state.selectedState, 'in_progress') + '%'"/>
+                                                </div>
+                                            </div>
+                                            <div class="status-bar-item mt-2">
+                                                <div class="d-flex justify-content-between mb-1">
+                                                    <small>Completadas</small>
+                                                    <small t-esc="state.selectedState.completed_count || 0"/>
+                                                </div>
+                                                <div class="progress" style="height: 6px;">
+                                                    <div class="progress-bar bg-success"
+                                                         t-att-style="'width:' + getStatusPercent(state.selectedState, 'completed') + '%'"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Quick Actions -->
+                                    <div class="quick-actions">
+                                        <h6 class="text-muted mb-3">Acciones Rapidas</h6>
+                                        <div class="d-grid gap-2">
+                                            <button class="btn btn-primary"
+                                                    t-on-click="() => this.viewStateDeliveries(state.selectedState.id)">
+                                                <i class="fa fa-truck me-2"/>
+                                                Ver Entregas
+                                            </button>
+                                            <button class="btn btn-outline-primary"
+                                                    t-on-click="() => this.viewStateWarehouses(state.selectedState.id)">
+                                                <i class="fa fa-building me-2"/>
+                                                Ver Almacenes
+                                            </button>
+                                            <button class="btn btn-outline-secondary"
+                                                    t-on-click="() => this.viewStatePartners(state.selectedState.id)">
+                                                <i class="fa fa-users me-2"/>
+                                                Ver Contactos
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Coordinates -->
+                                    <div class="coordinates mt-4">
+                                        <small class="text-muted">
+                                            <i class="fa fa-map-marker me-1"/>
+                                            <t t-esc="state.selectedState.latitude"/>, <t
+                                                t-esc="state.selectedState.longitude"/>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Top States -->
+                        <t t-else="">
+                            <div class="card top-states-card h-100">
+                                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0">
+                                        <i class="fa fa-trophy text-warning me-2"/>
+                                        Top Estados
+                                    </h6>
+                                    <div class="btn-group btn-group-sm">
+                                        <button t-attf-class="btn {{ state.topStatesMetric === 'deliveries' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                                t-on-click="() => this.setTopStatesMetric('deliveries')">
+                                            <i class="fa fa-truck"/>
+                                        </button>
+                                        <button t-attf-class="btn {{ state.topStatesMetric === 'warehouses' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                                t-on-click="() => this.setTopStatesMetric('warehouses')">
+                                            <i class="fa fa-building"/>
+                                        </button>
+                                        <button t-attf-class="btn {{ state.topStatesMetric === 'partners' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                                t-on-click="() => this.setTopStatesMetric('partners')">
+                                            <i class="fa fa-users"/>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="top-states-list">
+                                        <t t-foreach="getTopStates()" t-as="topState"
+                                           t-key="topState.code">
+                                            <div class="top-state-item"
+                                                 t-on-click="() => this.onStateClick(topState.code)">
+                                                <div class="rank" t-esc="topState_index + 1"/>
+                                                <div class="state-info">
+                                                    <div class="state-name" t-esc="topState.name"/>
+                                                    <div class="state-code" t-esc="topState.code"/>
+                                                </div>
+                                                <div class="state-count">
+                                                    <span class="count-value"
+                                                          t-esc="topState.value"/>
+                                                    <span class="count-label"
+                                                          t-esc="getTopStatesLabel()"/>
+                                                </div>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.statesData || state.statesData.length === 0">
+                                            <div class="no-data p-4 text-center text-muted">
+                                                <i class="fa fa-inbox fa-2x mb-2"/>
+                                                <p>Sin datos</p>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- Activity Chart Row -->
+                <div class="row mt-4"
+                     t-if="state.dashboardData.region_stats and state.viewMode !== 'charts'">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">
+                                    <i class="fa fa-bar-chart me-2 text-primary"/>
+                                    Actividad por Region
+                                </h5>
+                                <div class="region-summary">
+                                    <span class="badge bg-light text-dark me-2">
+                                        <i class="fa fa-globe me-1"/>
+                                        <t t-esc="state.dashboardData.region_stats.length"/> regiones activas
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="region-chart">
+                                    <t t-foreach="state.dashboardData.region_stats" t-as="region"
+                                       t-key="region.name">
+                                        <div class="region-bar-container">
+                                            <div class="region-label" t-esc="region.name"/>
+                                            <div class="region-bar-bg">
+                                                <div class="region-bar-fill"
+                                                     t-att-style="'width:' + region.percent + '%; background-color:' + getRegionColor(region.name)"/>
+                                            </div>
+                                            <div class="region-value" t-esc="region.count"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Timeline -->
+                <div class="row mt-4"
+                     t-if="state.recentActivity and state.recentActivity.length > 0">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">
+                                    <i class="fa fa-clock-o me-2 text-info"/>
+                                    Actividad Reciente
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="activity-timeline">
+                                    <t t-foreach="state.recentActivity" t-as="activity"
+                                       t-key="activity.id">
+                                        <div class="timeline-item">
+                                            <div class="timeline-marker"
+                                                 t-att-style="'background-color:' + getActivityColor(activity.state)"/>
+                                            <div class="timeline-content">
+                                                <div class="d-flex justify-content-between">
+                                                    <strong t-esc="activity.name"/>
+                                                    <small class="text-muted"
+                                                           t-esc="activity.date"/>
+                                                </div>
+                                                <div class="text-muted">
+                                                    <span t-attf-class="badge {{ activity.state === 'done' ? 'bg-success' : 'bg-warning' }}"
+                                                          t-esc="activity.state_label"/>
+                                                    <span class="ms-2"
+                                                          t-esc="activity.partner_name"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keyboard Shortcuts Help -->
+            <div class="keyboard-shortcuts-help" t-if="state.showShortcuts">
+                <div class="shortcuts-modal">
+                    <div class="shortcuts-header">
+                        <h5>Atajos de Teclado</h5>
+                        <button class="btn btn-sm btn-light"
+                                t-on-click="() => this.state.showShortcuts = false">
+                            <i class="fa fa-times"/>
+                        </button>
+                    </div>
+                    <div class="shortcuts-body">
+                        <div class="shortcut-item"><kbd>F</kbd> Pantalla completa</div>
+                        <div class="shortcut-item"><kbd>D</kbd> Modo oscuro</div>
+                        <div class="shortcut-item"><kbd>M</kbd> Vista mapa</div>
+                        <div class="shortcut-item"><kbd>L</kbd> Vista lista</div>
+                        <div class="shortcut-item"><kbd>G</kbd> Vista graficas</div>
+                        <div class="shortcut-item"><kbd>R</kbd> Refrescar datos</div>
+                        <div class="shortcut-item"><kbd>+</kbd> Zoom in</div>
+                        <div class="shortcut-item"><kbd>-</kbd> Zoom out</div>
+                        <div class="shortcut-item"><kbd>Esc</kbd> Cerrar seleccion</div>
+                        <div class="shortcut-item"><kbd>?</kbd> Mostrar atajos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

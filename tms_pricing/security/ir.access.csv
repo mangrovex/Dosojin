@@ -1,0 +1,18 @@
+id,name,model_id,group_id/id,operation,domain
+access_rate_card_pricing,Rate card pricing,tms.rate.card,tms_core.tms_group_pricing,cru,
+rule_rate_card_company,Rate card company,tms.rate.card,,crud,"[('company_id', 'in', company_ids)]"
+access_rate_card_product_pricing,Rate card product pricing,tms.rate.card.product,tms_core.tms_group_pricing,crud,
+rule_rate_card_product_company,Rate card product company,tms.rate.card.product,,crud,"[('rate_card_id.company_id', 'in', company_ids)]"
+access_rate_rule_pricing,Rate rule pricing,tms.rate.rule,tms_core.tms_group_pricing,crud,
+rule_rate_rule_company,Rate rule company,tms.rate.rule,,crud,"[('rate_card_id.company_id', 'in', company_ids)]"
+access_rate_condition_pricing,Rate condition pricing,tms.rate.condition,tms_core.tms_group_pricing,crud,
+rule_rate_condition_company,Rate condition company,tms.rate.condition,,crud,"[
+            ('rate_rule_id.rate_card_id.company_id', 'in', company_ids)]"
+access_rate_surcharge_pricing,Rate surcharge pricing,tms.rate.surcharge,tms_core.tms_group_pricing,crud,
+rule_rate_surcharge_company,Rate surcharge company,tms.rate.surcharge,,crud,"[('rate_card_id.company_id', 'in', company_ids)]"
+access_quote_commercial,Quote commercial,tms.quote,tms_core.tms_group_commercial,cru,
+access_quote_manager,Quote manager,tms.quote,tms_core.tms_group_manager,crud,
+rule_quote_company,Quote company,tms.quote,,crud,"[('company_id', 'in', company_ids)]"
+access_quote_option_commercial,Quote option commercial,tms.quote.option,tms_core.tms_group_commercial,cru,
+rule_quote_option_company,Quote option company,tms.quote.option,,crud,"[('quote_id.company_id', 'in', company_ids)]"
+access_tms_rate_card_import_wizard_pricing,Access rate card import wizard pricing,tms.rate.card.import.wizard,tms_core.tms_group_pricing,crud,

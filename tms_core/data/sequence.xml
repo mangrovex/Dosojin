@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_tms_service_request" model="ir.sequence">
+        <field name="name">TMS Service Request</field>
+        <field name="code">tms.service.request</field>
+        <field name="prefix">TSR/%(year)s/</field>
+        <field name="padding">6</field>
+    </record>
+    <record id="sequence_tms_service_order" model="ir.sequence">
+        <field name="name">TMS Service Order</field>
+        <field name="code">sale.order</field>
+        <field name="prefix">TSO/%(year)s/</field>
+        <field name="padding">6</field>
+    </record>
+</odoo>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_carrier_profile_list" model="ir.ui.view">
+        <field name="name">tms.carrier.profile.list</field>
+        <field name="model">tms.carrier.profile</field>
+        <field name="arch" type="xml"><list><field name="partner_id"/><field
+                name="tax_id_verified"/><field name="rating"/><field name="state"
+                                                                     widget="badge"/><field
+                name="company_id" groups="base.group_multi_company"/></list></field>
+    </record>
+    <record id="view_carrier_profile_form" model="ir.ui.view">
+        <field name="name">tms.carrier.profile.form</field>
+        <field name="model">tms.carrier.profile</field>
+        <field name="arch" type="xml"><form><header><button name="action_approve" type="object"
+                                                            string="Homologar" class="btn-success"
+                                                            invisible="state == 'approved'"/><field
+                name="state" widget="statusbar"/></header><sheet><group><field
+                name="partner_id"/><field name="tax_id_verified"/><field
+                name="authorized_cargo_modes"/><field name="rating"/></group><notebook><page
+                name="documents" string="Documentos"><field name="document_ids"><list
+                editable="bottom"><field name="document_type"/><field name="name"/><field
+                name="expiry_date"/><field name="state"/><field
+                name="required_for_assignment"/></list></field></page><page name="vehicles"
+                                                                            string="Vehículos"><field
+                name="vehicle_ids"><list editable="bottom"><field name="vehicle_id"/><field
+                name="weight_capacity"/><field name="volume_capacity"/><field
+                name="authorization_expiry"/><field name="enabled"/></list></field></page><page
+                name="drivers" string="Conductores"><field name="driver_ids"><list
+                editable="bottom"><field name="name"/><field name="license_number"/><field
+                name="license_expiry"/><field
+                name="enabled"/></list></field></page></notebook></sheet><chatter/></form></field>
+    </record>
+    <record id="view_tender_list" model="ir.ui.view">
+        <field name="name">tms.tender.list</field>
+        <field name="model">tms.tender</field>
+        <field name="arch" type="xml"><list><field name="name"/><field
+                name="service_order_id"/><field name="deadline"/><field
+                name="awarded_offer_id"/><field name="state" widget="badge"/></list></field>
+    </record>
+    <record id="view_tender_form" model="ir.ui.view">
+        <field name="name">tms.tender.form</field>
+        <field name="model">tms.tender</field>
+        <field name="arch" type="xml"><form><header><button name="action_send" type="object"
+                                                            string="Enviar" class="btn-primary"
+                                                            invisible="state != 'draft'"/><button
+                name="action_evaluate" type="object" string="Evaluar"
+                invisible="state not in ('sent','offer_received')"/><button name="action_award"
+                                                                            type="object"
+                                                                            string="Adjudicar"
+                                                                            class="btn-success"
+                                                                            invisible="state != 'evaluated'"/><field
+                name="state" widget="statusbar"/></header><sheet><group><field name="name"/><field
+                name="service_order_id"/><field name="deadline"/><field
+                name="awarded_offer_id"/></group><field name="offer_ids"><list
+                editable="bottom"><field name="carrier_profile_id"/><field name="amount"/><field
+                name="available"/><field name="vehicle_id"/><field name="driver_id"/><field
+                name="score"/><field name="state"/></list></field></sheet><chatter/></form></field>
+    </record>
+    <record id="action_carrier_profiles" model="ir.actions.act_window">
+        <field name="name">Transportistas</field>
+        <field name="res_model">tms.carrier.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_tenders" model="ir.actions.act_window">
+        <field name="name">Licitaciones</field>
+        <field name="res_model">tms.tender</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_carrier" name="Transportistas" parent="tms_core.menu_tms_root" sequence="30"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_operations,tms_core.tms_group_carrier_manager,tms_core.tms_group_planner,tms_core.tms_group_manager"/>
+    <menuitem id="menu_carrier_operations" name="Selección y servicios"
+              parent="menu_carrier" sequence="10"/>
+    <menuitem id="menu_carrier_documents" name="Documentación"
+              parent="menu_carrier" sequence="20"/>
+    <menuitem id="menu_carrier_configuration" name="Homologación"
+              parent="menu_carrier" sequence="90"/>
+    <menuitem id="menu_carrier_profiles" name="Transportistas homologados"
+              parent="menu_carrier_configuration" action="action_carrier_profiles" sequence="10"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_planner,tms_core.tms_group_carrier_manager,tms_core.tms_group_manager"/>
+    <menuitem id="menu_tenders" name="Licitaciones" parent="menu_carrier_operations"
+              action="action_tenders" sequence="20"
+              groups="tms_core.tms_group_planner,tms_core.tms_group_manager"/>
+</odoo>

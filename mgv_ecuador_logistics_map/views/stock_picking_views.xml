@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Extend Stock Picking Form View -->
+    <record id="view_stock_picking_form_ecuador" model="ir.ui.view">
+        <field name="name">stock.picking.form.mexico</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="ecuador_province_id" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend Stock Picking Tree View -->
+    <record id="view_stock_picking_tree_ecuador" model="ir.ui.view">
+        <field name="name">stock.picking.tree.mexico</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="ecuador_province_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend Stock Picking Search View -->
+    <record id="view_stock_picking_search_ecuador" model="ir.ui.view">
+        <field name="name">stock.picking.search.mexico</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_transfers']" position="after">
+                <separator/>
+                <field name="ecuador_province_id"/>
+                <separator/>
+                <filter string="Ecuadorian Province" name="group_ecuador_province"
+                        context="{'group_by': 'ecuador_province_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Deliveries by Province Action -->
+    <record id="action_picking_by_state" model="ir.actions.act_window">
+        <field name="name">Deliveries by Province</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="domain">[('picking_type_code', '=', 'outgoing')]</field>
+        <field name="context">{'search_default_group_ecuador_province': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No deliveries found
+            </p>
+        </field>
+    </record>
+
+</odoo>

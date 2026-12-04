@@ -1,0 +1,20 @@
+{
+    "name": "TMS Dispatch",
+    "summary": "Planificación, viajes, tramos, paradas, cargas y despacho",
+    "version": "20.0.3.0.0",
+    "category": "Manexware/Transportation",
+    "author": "Manexware",
+    "website": "https://www.manexware.com",
+    "license": "OEEL-1",
+    "depends": ["tms_core", "tms_carrier", "fleet", "planning", "web"],
+    "data": [
+        "data/sequence.xml",
+        "data/yard_sequence.xml",
+        "views/dispatch_views.xml",
+        "views/resource_registration_views.xml",
+        "report/transport_guide_report.xml",
+        'security/ir.access.csv',
+    ],
+    "installable": True,
+    "application": False,
+}

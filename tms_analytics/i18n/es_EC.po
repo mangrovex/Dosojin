@@ -1,0 +1,276 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tms_analytics
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-25 15:32+0000\n"
+"PO-Revision-Date: 2026-09-25 15:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Actualizando operación…"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Atrasado"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Atrasados"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Buscar"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Carga"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Chofer"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Desde"
+msgstr ""
+
+#. module: tms_analytics
+#: model:ir.model.fields,field_description:tms_analytics.field_tms_analytics_service__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Distancia"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Ejecución"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "En ejecución"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Estado"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Flota propia"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Hasta"
+msgstr ""
+
+#. module: tms_analytics
+#: model:ir.model.fields,field_description:tms_analytics.field_tms_analytics_service__id
+msgid "ID"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Limpiar filtros"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "No hay viajes para los filtros seleccionados."
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Operación de transporte"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Paradas"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Programación"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid ""
+"Programación, ejecución y recursos propios o externos en una sola vista."
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Programados"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Proveedor"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Proveedor externo"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Realizados"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Recursos"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Ruta"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid ""
+"Se muestran los 250 viajes más recientes. Use los filtros para acotar el "
+"resultado."
+msgstr ""
+
+#. module: tms_analytics
+#: model:ir.model,name:tms_analytics.model_tms_analytics_service
+msgid "Servicio analítico TMS"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Sin asignar"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Tipo de recurso"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Todos"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Tráiler"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Vehículo"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Viaje"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Viaje, placa, chofer, proveedor o ruta"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "Viajes monitoreados"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+#: model:ir.actions.client,name:tms_analytics.action_tms_control_tower
+#: model:ir.ui.menu,name:tms_analytics.menu_control_tower
+msgid "Workspace de viajes"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "km"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "km real"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "paradas"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "registros"
+msgstr ""
+
+#. module: tms_analytics
+#. odoo-javascript
+#: code:addons/tms_analytics/static/src/xml/control_tower.xml:0
+msgid "tramos ·"
+msgstr ""

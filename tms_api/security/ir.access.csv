@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_api_credential_admin,API credential admin,tms.api.credential,tms_core.tms_group_administrator,crud,
+rule_api_credential_company,API credential company,tms.api.credential,,crud,"[('company_id', 'in', company_ids)]"
+access_api_idempotency_admin,API idempotency admin,tms.api.idempotency,tms_core.tms_group_administrator,r,
+rule_api_idempotency_company,API idempotency company,tms.api.idempotency,,crud,"[('company_id', 'in', company_ids)]"
+access_api_log_admin,API log admin,tms.api.log,tms_core.tms_group_administrator,r,
+rule_api_log_company,API log company,tms.api.log,,crud,"[('company_id', 'in', company_ids)]"
+access_webhook_subscription_admin,Webhook subscription admin,tms.webhook.subscription,tms_core.tms_group_administrator,crud,
+rule_webhook_subscription_company,Webhook subscription company,tms.webhook.subscription,,crud,"[('company_id', 'in', company_ids)]"

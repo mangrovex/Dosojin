@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_freight_audit_company" model="ir.rule">
+        <field name="name">Freight audit company</field>
+        <field name="model_id" ref="model_tms_freight_audit"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_freight_audit_line_company" model="ir.rule">
+        <field name="name">Freight audit line company</field>
+        <field name="model_id" ref="model_tms_freight_audit_line"/>
+        <field name="domain_force">[('audit_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_freight_discrepancy_company" model="ir.rule">
+        <field name="name">Freight discrepancy company</field>
+        <field name="model_id" ref="model_tms_freight_discrepancy"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

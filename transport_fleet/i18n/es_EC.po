@@ -1,0 +1,50 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* transport_fleet
+#
+msgid ""
+msgstr "Project-Id-Version: Odoo Server 19.0+e\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-10-06 18:22+0000\nPO-Revision-Date: 2026-10-06 18:22+0000\nLast-Translator: \nLanguage-Team: Español (Ecuador)\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\nLanguage: es_EC\n"
+
+#. module: transport_fleet
+#. odoo-python
+#: code:addons/transport_fleet/models/transport_fleet.py:0
+msgid "A subcontracted trip cannot use own-fleet vehicle or driver data."
+msgstr "Un viaje subcontratado no puede utilizar datos de vehículos o conductores de la flota propia."
+
+#. module: transport_fleet
+#. odoo-python
+#: code:addons/transport_fleet/models/transport_fleet.py:0
+msgid "An own-fleet trip needs a vehicle and a driver."
+msgstr "Un viaje con flota propia requiere un vehículo y un conductor."
+
+#. module: transport_fleet
+#: model:ir.model.fields,field_description:transport_fleet.field_transport_trip__display_name
+msgid "Display Name"
+msgstr "Nombre en pantalla"
+
+#. module: transport_fleet
+#: model:ir.model.fields,field_description:transport_fleet.field_transport_trip__driver_employee_id
+msgid "Driver"
+msgstr "Conductor"
+
+#. module: transport_fleet
+#: model:ir.model.fields,field_description:transport_fleet.field_transport_trip__id
+msgid "ID"
+msgstr "ID"
+
+#. module: transport_fleet
+#: model:ir.model,name:transport_fleet.model_transport_trip
+msgid "Transport Trip"
+msgstr "Viaje de transporte"
+
+#. module: transport_fleet
+#: model:ir.model.fields,field_description:transport_fleet.field_transport_trip__fleet_vehicle_id
+msgid "Vehicle"
+msgstr "Vehículo"
+
+#. module: transport_fleet
+#. odoo-python
+#: code:addons/transport_fleet/models/transport_fleet.py:0
+msgid "Vehicle or driver is already assigned to overlapping trip %s."
+msgstr "El vehículo o el conductor ya está asignado a un viaje con horario superpuesto: %s."
+

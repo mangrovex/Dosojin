@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_tms_trip" model="ir.sequence">
+        <field name="name">TMS Trip</field>
+        <field name="code">tms.trip</field>
+        <field name="prefix">TRP/%(year)s/</field>
+        <field name="padding">6</field>
+    </record>
+    <record id="sequence_tms_transport_guide" model="ir.sequence">
+        <field name="name">TMS Transport Guide</field>
+        <field name="code">tms.transport.guide</field>
+        <field name="prefix">GTR/%(year)s/</field>
+        <field name="padding">6</field>
+    </record>
+</odoo>

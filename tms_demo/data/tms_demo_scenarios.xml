@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Segundo cliente, rutas y solicitudes para ampliar las pantallas comerciales. -->
+    <record id="partner_demo_customer_coastal" model="res.partner">
+        <field name="name">Comercial Costera Cía. Ltda. (Demo)</field>
+        <field name="vat">0999999989001</field>
+        <field name="email">operaciones.costera.demo@example.com</field>
+        <field name="phone">+593 5 600 2000</field>
+        <field name="is_company" eval="True"/>
+        <field name="customer_rank">1</field>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <record id="partner_demo_origin_manta" model="res.partner">
+        <field name="name">Planta Manta (Demo)</field>
+        <field name="street">Vía Puerto-Aeropuerto</field>
+        <field name="city">Manta</field>
+    </record>
+    <record id="partner_demo_destination_ambato" model="res.partner">
+        <field name="name">Bodega Ambato (Demo)</field>
+        <field name="street">Av. Atahualpa</field>
+        <field name="city">Ambato</field>
+    </record>
+
+    <record id="request_demo_quoted" model="tms.service.request">
+        <field name="partner_id" ref="partner_demo_customer_coastal"/>
+        <field name="contact_id" ref="partner_demo_customer_coastal"/>
+        <field name="branch_id" ref="tms_core.branch_guayaquil"/>
+        <field name="account_manager_id" ref="base.user_admin"/>
+        <field name="source">api</field>
+        <field name="operation_type">distribution</field>
+        <field name="cargo_mode">refrigerated</field>
+        <field name="service_type">express</field>
+        <field name="origin_id" ref="partner_demo_origin_manta"/>
+        <field name="destination_id" ref="partner_demo_destination_ambato"/>
+        <field name="planned_start" eval="datetime.now() + relativedelta(days=4)"/>
+        <field name="planned_end" eval="datetime.now() + relativedelta(days=5)"/>
+        <field name="weight">2800</field>
+        <field name="volume">18</field>
+        <field name="customer_reference">DEMO-SOL-002</field>
+        <field name="state">quoted</field>
+    </record>
+    <record id="request_demo_qualified" model="tms.service.request">
+        <field name="partner_id" ref="partner_demo_customer_coastal"/>
+        <field name="contact_id" ref="partner_demo_customer_coastal"/>
+        <field name="branch_id" ref="tms_core.branch_guayaquil"/>
+        <field name="account_manager_id" ref="base.user_admin"/>
+        <field name="source">email</field>
+        <field name="operation_type">pickup</field>
+        <field name="cargo_mode">oversized</field>
+        <field name="service_type">dedicated</field>
+        <field name="origin_id" ref="partner_demo_origin_manta"/>
+        <field name="destination_id" ref="tms_core.partner_demo_destination_quito"/>
+        <field name="planned_start" eval="datetime.now() + relativedelta(days=7)"/>
+        <field name="planned_end" eval="datetime.now() + relativedelta(days=8)"/>
+        <field name="weight">8500</field>
+        <field name="volume">36</field>
+        <field name="customer_reference">DEMO-SOL-003</field>
+        <field name="state">qualified</field>
+    </record>
+
+    <!-- Estados operativos que complementan las órdenes asignada, en tránsito y completada. -->
+    <record id="order_demo_quoted" model="sale.order">
+        <field name="branch_id" ref="tms_core.branch_guayaquil"/>
+        <field name="partner_id" ref="partner_demo_customer_coastal"/>
+        <field name="contact_id" ref="partner_demo_customer_coastal"/>
+        <field name="request_id" ref="request_demo_quoted"/>
+        <field name="operation_type">distribution</field>
+        <field name="cargo_mode">refrigerated</field>
+        <field name="service_type">express</field>
+        <field name="origin_id" ref="partner_demo_origin_manta"/>
+        <field name="destination_id" ref="partner_demo_destination_ambato"/>
+        <field name="planned_start" eval="datetime.now() + relativedelta(days=4)"/>
+        <field name="planned_end" eval="datetime.now() + relativedelta(days=5)"/>
+        <field name="service_level_id" ref="tms_core.service_level_standard"/>
+        <field name="sale_amount">1860</field>
+        <field name="estimated_cost">1360</field>
+        <field name="tms_state">quoted</field>
+    </record>
+    <record id="order_demo_tendering" model="sale.order">
+        <field name="branch_id" ref="tms_core.branch_guayaquil"/>
+        <field name="partner_id" ref="partner_demo_customer_coastal"/>
+        <field name="contact_id" ref="partner_demo_customer_coastal"/>
+        <field name="request_id" ref="request_demo_qualified"/>
+        <field name="operation_type">pickup</field>
+        <field name="cargo_mode">oversized</field>
+        <field name="service_type">dedicated</field>
+        <field name="origin_id" ref="partner_demo_origin_manta"/>
+        <field name="destination_id" ref="tms_core.partner_demo_destination_quito"/>
+        <field name="planned_start" eval="datetime.now() + relativedelta(days=7)"/>
+        <field name="planned_end" eval="datetime.now() + relativedelta(days=8)"/>
+        <field name="sale_amount">2250</field>
+        <field name="estimated_cost">1710</field>
+        <field name="tms_state">tendering</field>
+    </record>
+    <record id="order_demo_incident" model="sale.order">
+        <field name="branch_id" ref="tms_core.branch_guayaquil"/>
+        <field name="partner_id" ref="partner_demo_customer_coastal"/>
+        <field name="operation_type">distribution</field>
+        <field name="cargo_mode">loose</field>
+        <field name="service_type">dedicated</field>
+        <field name="origin_id" ref="partner_demo_origin_manta"/>
+        <field name="destination_id" ref="tms_core.partner_demo_destination_cuenca"/>
+        <field name="planned_start" eval="datetime.now() - relativedelta(hours=8)"/>
+        <field name="planned_end" eval="datetime.now() + relativedelta(hours=8)"/>
+        <field name="actual_start" eval="datetime.now() - relativedelta(hours=7)"/>
+        <field name="sale_amount">1120</field>
+        <field name="estimated_cost">820</field>
+        <field name="tms_state">incident</field>
+        <field name="tracking_eta" eval="datetime.now() + relativedelta(hours=12)"/>
+    </record>
+    <record id="order_demo_pod_pending" model="sale.order">
+        <field name="branch_id" ref="tms_core.branch_guayaquil"/>
+        <field name="partner_id" ref="partner_demo_customer_coastal"/>
+        <field name="operation_type">last_mile</field>
+        <field name="cargo_mode">loose</field>
+        <field name="service_type">consolidated</field>
+        <field name="origin_id" ref="tms_core.partner_demo_origin_guayaquil"/>
+        <field name="destination_id" ref="partner_demo_destination_ambato"/>
+        <field name="planned_start" eval="datetime.now() - relativedelta(days=1)"/>
+        <field name="planned_end" eval="datetime.now() - relativedelta(hours=8)"/>
+        <field name="actual_start" eval="datetime.now() - relativedelta(days=1)"/>
+        <field name="actual_end" eval="datetime.now() - relativedelta(hours=7)"/>
+        <field name="sale_amount">780</field>
+        <field name="estimated_cost">560</field>
+        <field name="actual_cost">575</field>
+        <field name="tms_state">pod_pending</field>
+    </record>
+    <record id="order_demo_invoiced" model="sale.order">
+        <field name="branch_id" ref="tms_core.branch_guayaquil"/>
+        <field name="partner_id" ref="partner_demo_customer_coastal"/>
+        <field name="operation_type">warehouse_to_warehouse</field>
+        <field name="cargo_mode">bulk</field>
+        <field name="service_type">dedicated</field>
+        <field name="origin_id" ref="partner_demo_origin_manta"/>
+        <field name="destination_id" ref="tms_core.partner_demo_destination_quito"/>
+        <field name="planned_start" eval="datetime.now() - relativedelta(days=10)"/>
+        <field name="planned_end" eval="datetime.now() - relativedelta(days=9)"/>
+        <field name="actual_start" eval="datetime.now() - relativedelta(days=10)"/>
+        <field name="actual_end" eval="datetime.now() - relativedelta(days=9)"/>
+        <field name="sale_amount">3240</field>
+        <field name="estimated_cost">2400</field>
+        <field name="actual_cost">2340</field>
+        <field name="tms_state">invoiced</field>
+    </record>
+
+    <!-- Operación de despacho e incidencia asociada para las áreas de ejecución y tracking. -->
+    <record id="trip_demo_incident" model="tms.trip">
+        <field name="service_order_ids" eval="[(6, 0, [ref('order_demo_incident')])]"/>
+        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="vehicle_id" ref="tms_carrier.fleet_vehicle_external_demo"/>
+        <field name="driver_id" ref="tms_carrier.carrier_driver_demo"/>
+        <field name="planned_departure" eval="datetime.now() - relativedelta(hours=8)"/>
+        <field name="planned_arrival" eval="datetime.now() - relativedelta(hours=5)"/>
+        <field name="actual_departure" eval="datetime.now() - relativedelta(hours=7)"/>
+        <field name="origin_id" ref="partner_demo_origin_manta"/>
+        <field name="destination_id" ref="tms_core.partner_demo_destination_cuenca"/>
+        <field name="weight_capacity">12000</field>
+        <field name="volume_capacity">48</field>
+        <field name="state">in_transit</field>
+    </record>
+    <record id="event_demo_incident_checkpoint" model="tms.event">
+        <field name="trip_id" ref="trip_demo_incident"/>
+        <field name="service_order_id" ref="order_demo_incident"/>
+        <field name="event_type_id" ref="tms_execution.event_checkpoint"/>
+        <field name="actual_datetime" eval="datetime.now() - relativedelta(minutes=30)"/>
+        <field name="source">gps</field>
+        <field name="notes">Unidad detenida para revisión operativa (demo).</field>
+    </record>
+    <record id="incident_demo_mechanical" model="tms.incident">
+        <field name="name">Revisión mecánica en ruta (Demo)</field>
+        <field name="trip_id" ref="trip_demo_incident"/>
+        <field name="service_order_id" ref="order_demo_incident"/>
+        <field name="incident_type_id" ref="tms_execution.incident_type_traffic_demo"/>
+        <field name="incident_datetime" eval="datetime.now() - relativedelta(hours=1)"/>
+        <field name="description">Parada preventiva; despacho coordina vehículo de respaldo.</field>
+        <field name="state">open</field>
+    </record>
+
+    <!-- Segunda cotización para analizar márgenes por cliente y por modalidad. -->
+    <record id="rate_card_demo_coastal" model="tms.rate.card">
+        <field name="name">Tarifario Costa refrigerada (Demo)</field>
+        <field name="code">DEMO-COSTA-REF</field>
+        <field name="partner_id" ref="partner_demo_customer_coastal"/>
+        <field name="date_start" eval="datetime.today() - relativedelta(months=1)"/>
+        <field name="date_end" eval="datetime.today() + relativedelta(years=1)"/>
+        <field name="minimum_margin_percentage">15</field>
+        <field name="state">active</field>
+    </record>
+    <record id="rate_rule_demo_coastal" model="tms.rate.rule">
+        <field name="rate_card_id" ref="rate_card_demo_coastal"/>
+        <field name="name">Carga refrigerada Manta-Ambato (Demo)</field>
+        <field name="operation_type">distribution</field>
+        <field name="cargo_mode">refrigerated</field>
+        <field name="service_type">express</field>
+        <field name="base_sale_price">1860</field>
+        <field name="base_cost">1360</field>
+    </record>
+    <record id="quote_demo_coastal" model="tms.quote">
+        <field name="service_order_id" ref="order_demo_quoted"/>
+        <field name="valid_until" eval="datetime.today() + relativedelta(days=10)"/>
+        <field name="state">calculated</field>
+    </record>
+    <record id="quote_option_demo_coastal" model="tms.quote.option">
+        <field name="quote_id" ref="quote_demo_coastal"/>
+        <field name="name">Opción refrigerada express (Demo)</field>
+        <field name="rate_card_id" ref="rate_card_demo_coastal"/>
+        <field name="rate_rule_id" ref="rate_rule_demo_coastal"/>
+        <field name="sale_price">1860</field>
+        <field name="estimated_cost">1360</field>
+        <field name="gross_margin">500</field>
+        <field name="margin_percentage">26.88</field>
+    </record>
+
+    <!-- Auditoría y liquidación cerradas para completar el ciclo financiero. -->
+    <record id="trip_demo_invoiced" model="tms.trip">
+        <field name="service_order_ids" eval="[(6, 0, [ref('order_demo_invoiced')])]"/>
+        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="vehicle_id" ref="tms_carrier.fleet_vehicle_external_demo"/>
+        <field name="driver_id" ref="tms_carrier.carrier_driver_demo"/>
+        <field name="planned_departure" eval="datetime.now() - relativedelta(days=10)"/>
+        <field name="planned_arrival" eval="datetime.now() - relativedelta(days=9)"/>
+        <field name="actual_departure" eval="datetime.now() - relativedelta(days=10)"/>
+        <field name="actual_arrival" eval="datetime.now() - relativedelta(days=9)"/>
+        <field name="origin_id" ref="partner_demo_origin_manta"/>
+        <field name="destination_id" ref="tms_core.partner_demo_destination_quito"/>
+        <field name="weight_capacity">12000</field>
+        <field name="volume_capacity">48</field>
+        <field name="state">completed</field>
+    </record>
+    <record id="freight_audit_demo_invoiced" model="tms.freight.audit">
+        <field name="service_order_id" ref="order_demo_invoiced"/>
+        <field name="trip_id" ref="trip_demo_invoiced"/>
+        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="contractual_amount">2400</field>
+        <field name="approved_amount">2340</field>
+        <field name="executed_amount">2340</field>
+        <field name="invoiced_amount">2340</field>
+        <field name="tolerance_amount">30</field>
+        <field name="state">approved</field>
+        <field name="approved_by_id" ref="base.user_admin"/>
+        <field name="approved_at" eval="datetime.now() - relativedelta(days=8)"/>
+    </record>
+    <record id="settlement_demo_invoiced" model="tms.settlement">
+        <field name="service_order_id" ref="order_demo_invoiced"/>
+        <field name="trip_id" ref="trip_demo_invoiced"/>
+        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="freight_audit_id" ref="freight_audit_demo_invoiced"/>
+        <field name="state">approved</field>
+    </record>
+    <record id="settlement_line_demo_invoiced" model="tms.settlement.line">
+        <field name="settlement_id" ref="settlement_demo_invoiced"/>
+        <field name="concept_type">contracted</field>
+        <field name="name">Flete liquidado y facturado (Demo)</field>
+        <field name="effect">addition</field>
+        <field name="amount">2340</field>
+        <field name="approved" eval="True"/>
+    </record>
+
+</odoo>

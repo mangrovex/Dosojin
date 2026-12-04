@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_tms_tender" model="ir.sequence">
+        <field name="name">TMS Tender</field>
+        <field name="code">tms.tender</field>
+        <field name="prefix">TND/%(year)s/</field>
+        <field name="padding">6</field>
+    </record>
+    <record id="sequence_tms_carrier_service_order" model="ir.sequence">
+        <field name="name">TMS Carrier Service Order</field>
+        <field name="code">tms.carrier.service.order</field>
+        <field name="prefix">OSP/%(year)s/</field>
+        <field name="padding">6</field>
+    </record>
+</odoo>

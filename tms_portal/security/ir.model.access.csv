@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_request_portal_v2,TMS request portal,tms_core.model_tms_service_request,base.group_portal,1,0,1,0
+access_order_portal_v2,TMS order portal,sale.model_sale_order,base.group_portal,1,0,0,0
+access_branch_portal_v2,TMS branch portal,tms_core.model_tms_branch,base.group_portal,1,0,0,0
+access_event_portal_v2,TMS event portal,tms_execution.model_tms_event,base.group_portal,1,0,0,0
+access_pod_portal_v2,TMS pod portal,tms_execution.model_tms_pod,base.group_portal,1,0,0,0
+access_carrier_profile_portal_v2,TMS carrier profile portal,tms_carrier.model_tms_carrier_profile,base.group_portal,1,0,0,0
+access_tender_offer_portal_v2,TMS tender offer portal,tms_carrier.model_tms_tender_offer,base.group_portal,1,1,0,0
+access_carrier_service_order_portal_v2,TMS carrier service order portal,tms_carrier.model_tms_carrier_service_order,base.group_portal,1,0,0,0
+access_carrier_vehicle_portal_v2,TMS carrier vehicle portal,tms_carrier.model_tms_carrier_vehicle,base.group_portal,1,0,0,0
+access_carrier_driver_portal_v2,TMS carrier driver portal,tms_carrier.model_tms_carrier_driver,base.group_portal,1,0,0,0
+access_carrier_resource_assignment_portal_v2,TMS carrier resource assignment portal,tms_carrier.model_tms_carrier_resource_assignment,base.group_portal,1,0,0,0
+access_carrier_service_document_portal_v2,TMS carrier service document portal,tms_carrier.model_tms_carrier_service_document,base.group_portal,1,0,0,0
+access_settlement_carrier_portal_v2,TMS carrier settlement portal,tms_settlement.model_tms_settlement,base.group_portal,1,0,0,0

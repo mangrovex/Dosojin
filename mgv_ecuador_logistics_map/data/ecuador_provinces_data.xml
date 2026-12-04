@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Las 24 provincias del Ecuador, agrupadas por región natural. -->
+    <record id="province_azu" model="ecuador.province">
+        <field name="name">Azuay</field>
+        <field name="code">AZU</field>
+        <field name="latitude">-2.9001</field>
+        <field name="longitude">-79.0059</field>
+        <field name="region">sierra</field>
+    </record>
+    <record id="province_bol" model="ecuador.province">
+        <field name="name">Bolívar</field>
+        <field name="code">BOL</field>
+        <field name="latitude">-1.5926</field>
+        <field name="longitude">-79.0000</field>
+        <field name="region">sierra</field>
+    </record>
+    <record id="province_can" model="ecuador.province">
+        <field name="name">Cañar</field>
+        <field name="code">CAN</field>
+        <field name="latitude">-2.5589</field>
+        <field name="longitude">-78.9388</field>
+        <field name="region">sierra</field>
+    </record>
+    <record id="province_car" model="ecuador.province">
+        <field name="name">Carchi</field>
+        <field name="code">CAR</field>
+        <field name="latitude">0.8119</field>
+        <field name="longitude">-77.7173</field>
+        <field name="region">sierra</field>
+    </record>
+    <record id="province_chi" model="ecuador.province">
+        <field name="name">Chimborazo</field>
+        <field name="code">CHI</field>
+        <field name="latitude">-1.6650</field>
+        <field name="longitude">-78.6547</field>
+        <field name="region">sierra</field>
+    </record>
+    <record id="province_cot" model="ecuador.province">
+        <field name="name">Cotopaxi</field>
+        <field name="code">COT</field>
+        <field name="latitude">-0.9346</field>
+        <field name="longitude">-78.6155</field>
+        <field name="region">sierra</field>
+    </record>
+    <record id="province_eloro" model="ecuador.province">
+        <field name="name">El Oro</field>
+        <field name="code">EOR</field>
+        <field name="latitude">-3.2581</field>
+        <field name="longitude">-79.9554</field>
+        <field name="region">costa</field>
+    </record>
+    <record id="province_esm" model="ecuador.province">
+        <field name="name">Esmeraldas</field>
+        <field name="code">ESM</field>
+        <field name="latitude">0.9592</field>
+        <field name="longitude">-79.6539</field>
+        <field name="region">costa</field>
+    </record>
+    <record id="province_gal" model="ecuador.province">
+        <field name="name">Galápagos</field>
+        <field name="code">GAL</field>
+        <field name="latitude">-0.9538</field>
+        <field name="longitude">-90.9656</field>
+        <field name="region">insular</field>
+    </record>
+    <record id="province_gua" model="ecuador.province">
+        <field name="name">Guayas</field>
+        <field name="code">GUA</field>
+        <field name="latitude">-2.1709</field>
+        <field name="longitude">-79.9224</field>
+        <field name="region">costa</field>
+    </record>
+    <record id="province_imb" model="ecuador.province">
+        <field name="name">Imbabura</field>
+        <field name="code">IMB</field>
+        <field name="latitude">0.3517</field>
+        <field name="longitude">-78.1223</field>
+        <field name="region">sierra</field>
+    </record>
+    <record id="province_loj" model="ecuador.province">
+        <field name="name">Loja</field>
+        <field name="code">LOJ</field>
+        <field name="latitude">-3.9931</field>
+        <field name="longitude">-79.2042</field>
+        <field name="region">sierra</field>
+    </record>
+    <record id="province_lri" model="ecuador.province">
+        <field name="name">Los Ríos</field>
+        <field name="code">LRI</field>
+        <field name="latitude">-1.8019</field>
+        <field name="longitude">-79.5346</field>
+        <field name="region">costa</field>
+    </record>
+    <record id="province_man" model="ecuador.province">
+        <field name="name">Manabí</field>
+        <field name="code">MAN</field>
+        <field name="latitude">-1.0546</field>
+        <field name="longitude">-80.4545</field>
+        <field name="region">costa</field>
+    </record>
+    <record id="province_mor" model="ecuador.province">
+        <field name="name">Morona Santiago</field>
+        <field name="code">MOR</field>
+        <field name="latitude">-2.3087</field>
+        <field name="longitude">-78.1114</field>
+        <field name="region">amazonia</field>
+    </record>
+    <record id="province_nap" model="ecuador.province">
+        <field name="name">Napo</field>
+        <field name="code">NAP</field>
+        <field name="latitude">-0.9938</field>
+        <field name="longitude">-77.8120</field>
+        <field name="region">amazonia</field>
+    </record>
+    <record id="province_ore" model="ecuador.province">
+        <field name="name">Orellana</field>
+        <field name="code">ORE</field>
+        <field name="latitude">-0.4665</field>
+        <field name="longitude">-76.9872</field>
+        <field name="region">amazonia</field>
+    </record>
+    <record id="province_pas" model="ecuador.province">
+        <field name="name">Pastaza</field>
+        <field name="code">PAS</field>
+        <field name="latitude">-1.4924</field>
+        <field name="longitude">-77.9982</field>
+        <field name="region">amazonia</field>
+    </record>
+    <record id="province_pic" model="ecuador.province">
+        <field name="name">Pichincha</field>
+        <field name="code">PIC</field>
+        <field name="latitude">-0.1807</field>
+        <field name="longitude">-78.4678</field>
+        <field name="region">sierra</field>
+    </record>
+    <record id="province_sel" model="ecuador.province">
+        <field name="name">Santa Elena</field>
+        <field name="code">SEL</field>
+        <field name="latitude">-2.2267</field>
+        <field name="longitude">-80.8587</field>
+        <field name="region">costa</field>
+    </record>
+    <record id="province_sdo" model="ecuador.province">
+        <field name="name">Santo Domingo de los Tsáchilas</field>
+        <field name="code">SDO</field>
+        <field name="latitude">-0.2531</field>
+        <field name="longitude">-79.1754</field>
+        <field name="region">costa</field>
+    </record>
+    <record id="province_suc" model="ecuador.province">
+        <field name="name">Sucumbíos</field>
+        <field name="code">SUC</field>
+        <field name="latitude">0.0889</field>
+        <field name="longitude">-76.8898</field>
+        <field name="region">amazonia</field>
+    </record>
+    <record id="province_tun" model="ecuador.province">
+        <field name="name">Tungurahua</field>
+        <field name="code">TUN</field>
+        <field name="latitude">-1.2543</field>
+        <field name="longitude">-78.6229</field>
+        <field name="region">sierra</field>
+    </record>
+    <record id="province_zch" model="ecuador.province">
+        <field name="name">Zamora Chinchipe</field>
+        <field name="code">ZCH</field>
+        <field name="latitude">-4.0669</field>
+        <field name="longitude">-78.9549</field>
+        <field name="region">amazonia</field>
+    </record>
+</odoo>

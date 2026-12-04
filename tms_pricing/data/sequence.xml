@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_tms_quote" model="ir.sequence">
+        <field name="name">TMS Quote</field>
+        <field name="code">tms.quote</field>
+        <field name="prefix">TQT/%(year)s/</field>
+        <field name="padding">6</field>
+    </record>
+</odoo>

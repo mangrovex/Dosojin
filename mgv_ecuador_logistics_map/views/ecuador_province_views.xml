@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Ecuador Province List View -->
+    <record id="view_ecuador_province_tree" model="ir.ui.view">
+        <field name="name">ecuador.province.list</field>
+        <field name="model">ecuador.province</field>
+        <field name="arch" type="xml">
+            <list string="Ecuadorian Provinces" default_order="region, name">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="full_name" optional="hide"/>
+                <field name="region"/>
+                <field name="warehouse_count" string="Warehouses"/>
+                <field name="delivery_count" string="Active Deliveries"/>
+                <field name="partner_count" string="Partners"/>
+                <field name="latitude" optional="hide"/>
+                <field name="longitude" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Ecuador Province Form View -->
+    <record id="view_ecuador_province_form" model="ir.ui.view">
+        <field name="name">ecuador.province.form</field>
+        <field name="model">ecuador.province</field>
+        <field name="arch" type="xml">
+            <form string="Ecuadorian Province">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_warehouses" type="object"
+                                class="oe_stat_button" icon="fa-warehouse">
+                            <field name="warehouse_count" widget="statinfo" string="Warehouses"/>
+                        </button>
+                        <button name="action_view_deliveries" type="object"
+                                class="oe_stat_button" icon="fa-truck">
+                            <field name="delivery_count" widget="statinfo" string="Deliveries"/>
+                        </button>
+                        <button name="action_view_partners" type="object"
+                                class="oe_stat_button" icon="fa-users">
+                            <field name="partner_count" widget="statinfo" string="Partners"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="full_name"/>
+                            <field name="region"/>
+                        </group>
+                        <group>
+                            <field name="latitude"/>
+                            <field name="longitude"/>
+                            <field name="color" widget="color"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Ecuador Province Kanban View -->
+    <record id="view_ecuador_province_kanban" model="ir.ui.view">
+        <field name="name">ecuador.province.kanban</field>
+        <field name="model">ecuador.province</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="region"/>
+                <field name="warehouse_count"/>
+                <field name="delivery_count"/>
+                <field name="partner_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_kanban_record_top mb-2">
+                            <div class="o_kanban_record_headings">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+                            <span class="badge bg-secondary">
+                                <field name="code"/>
+                            </span>
+                        </div>
+                        <div class="o_kanban_record_body">
+                            <field name="region"/>
+                        </div>
+                        <div class="o_kanban_record_bottom mt-2">
+                            <div class="d-flex flex-wrap gap-1">
+                                <span class="badge bg-primary">
+                                    <i class="fa fa-warehouse" title="Warehouses"/> <field
+                                        name="warehouse_count"/>
+                                </span>
+                                <span class="badge bg-warning text-dark">
+                                    <i class="fa fa-truck" title="Active deliveries"/> <field
+                                        name="delivery_count"/>
+                                </span>
+                                <span class="badge bg-info text-dark">
+                                    <i class="fa fa-users" title="Partners"/> <field
+                                        name="partner_count"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Ecuador Province Search View -->
+    <record id="view_ecuador_province_search" model="ir.ui.view">
+        <field name="name">ecuador.province.search</field>
+        <field name="model">ecuador.province</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="region"/>
+                <filter string="Costa" name="filter_costa" domain="[('region', '=', 'costa')]"/>
+                <filter string="Sierra" name="filter_sierra" domain="[('region', '=', 'sierra')]"/>
+                <filter string="Amazonía" name="filter_amazonia"
+                        domain="[('region', '=', 'amazonia')]"/>
+                <filter string="Insular" name="filter_insular"
+                        domain="[('region', '=', 'insular')]"/>
+                <separator/>
+                <filter string="Has Warehouses" name="filter_warehouses"
+                        domain="[('warehouse_ids', '!=', False)]"/>
+                <filter string="Has Deliveries" name="filter_deliveries"
+                        domain="[('picking_ids', '!=', False)]"/>
+                <separator/>
+                <group>
+                    <filter string="Region" name="group_region" context="{'group_by': 'region'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_ecuador_province" model="ir.actions.act_window">
+        <field name="name">Ecuadorian Provinces</field>
+        <field name="res_model">ecuador.province</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_ecuador_province_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Ecuadorian provinces found
+            </p>
+            <p>
+                Ecuadorian provinces are pre-loaded with module installation.
+            </p>
+        </field>
+    </record>
+
+</odoo>

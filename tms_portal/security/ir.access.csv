@@ -1,0 +1,30 @@
+id,name,model_id,group_id/id,operation,domain
+rule_service_request_portal_v2,Portal own TMS requests,tms.service.request,base.group_portal,cr,"[('partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]"
+rule_service_order_portal_v2,Portal own TMS orders,sale.order,base.group_portal,r,"[('partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]"
+access_branch_portal_v2,TMS branch portal,tms.branch,base.group_portal,r,
+rule_event_portal_party_v2,Portal TMS events by customer or carrier,tms.event,base.group_portal,r,"['|', ('service_order_id.partner_id.commercial_partner_id', '=',
+                                          user.partner_id.commercial_partner_id.id),
+                                    ('trip_id.carrier_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]"
+rule_pod_portal_party_v2,Portal TMS POD by customer or carrier,tms.pod,base.group_portal,r,"['|', ('service_order_id.partner_id.commercial_partner_id', '=',
+                                          user.partner_id.commercial_partner_id.id),
+                                    ('trip_id.carrier_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]"
+rule_carrier_profile_portal_v2,Portal carrier own profile,tms.carrier.profile,base.group_portal,r,"[('partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]"
+rule_carrier_offer_portal_v2,Portal carrier own offers,tms.tender.offer,base.group_portal,ru,"[('carrier_profile_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]"
+rule_carrier_service_order_portal_v2,Portal carrier own service orders,tms.carrier.service.order,base.group_portal,r,"[('provider_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]"
+rule_carrier_vehicle_portal_v2,Portal carrier own vehicles,tms.carrier.vehicle,base.group_portal,r,"[('carrier_profile_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]"
+rule_carrier_driver_portal_v2,Portal carrier own drivers,tms.carrier.driver,base.group_portal,r,"[('carrier_profile_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]"
+rule_carrier_resource_assignment_portal_v2,Portal carrier own resource assignments,tms.carrier.resource.assignment,base.group_portal,r,"[('carrier_profile_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]"
+rule_carrier_service_document_portal_v2,Portal carrier own service documents,tms.carrier.service.document,base.group_portal,r,"[('provider_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]"
+rule_settlement_carrier_portal_v2,Portal carrier own settlements,tms.settlement,base.group_portal,r,"[('carrier_id.partner_id.commercial_partner_id', '=',
+                                     user.partner_id.commercial_partner_id.id)]"

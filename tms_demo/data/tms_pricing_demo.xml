@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rate_card_demo" model="tms.rate.card">
+        <field name="name">Tarifario nacional demo</field>
+        <field name="code">DEMO-NACIONAL</field>
+        <field name="partner_id" ref="tms_core.partner_demo_customer"/>
+        <field name="date_start" eval="datetime.today() - relativedelta(months=1)"/>
+        <field name="date_end" eval="datetime.today() + relativedelta(years=1)"/>
+        <field name="minimum_margin_percentage">12</field>
+        <field name="state">active</field>
+    </record>
+    <record id="rate_rule_demo" model="tms.rate.rule">
+        <field name="rate_card_id" ref="rate_card_demo"/>
+        <field name="name">Carga suelta nacional demo</field>
+        <field name="operation_type">distribution</field>
+        <field name="cargo_mode">loose</field>
+        <field name="service_type">dedicated</field>
+        <field name="base_sale_price">1450</field>
+        <field name="base_cost">1080</field>
+    </record>
+    <record id="rate_surcharge_demo" model="tms.rate.surcharge">
+        <field name="rate_card_id" ref="rate_card_demo"/>
+        <field name="name">Recargo combustible demo</field>
+        <field name="surcharge_type">fuel</field>
+        <field name="calculation">percentage</field>
+        <field name="percentage">4</field>
+    </record>
+    <record id="quote_demo" model="tms.quote">
+        <field name="service_order_id" ref="tms_core.order_demo_scheduled"/>
+        <field name="valid_until" eval="datetime.today() + relativedelta(days=15)"/>
+        <field name="state">approved</field>
+    </record>
+    <record id="quote_option_demo" model="tms.quote.option">
+        <field name="quote_id" ref="quote_demo"/>
+        <field name="name">Opción nacional demo</field>
+        <field name="rate_card_id" ref="rate_card_demo"/>
+        <field name="rate_rule_id" ref="rate_rule_demo"/>
+        <field name="sale_price">1450</field>
+        <field name="estimated_cost">1080</field>
+        <field name="surcharge_amount">58</field>
+        <field name="gross_margin">370</field>
+        <field name="margin_percentage">25.52</field>
+    </record>
+</odoo>

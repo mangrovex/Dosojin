@@ -1,0 +1,1311 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tms_execution
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-25 15:32+0000\n"
+"PO-Revision-Date: 2026-09-25 15:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "%(order)s finalizó. Documentos posteriores pendientes: %(count)s."
+msgstr ""
+
+#. module: tms_execution
+#: model:mail.template,body_html:tms_execution.mail_template_provider_service_completed
+msgid ""
+"<div>\n"
+"                <p>El proveedor <t t-out=\"object.provider_id.display_name\"/> finalizó\n"
+"                    el servicio <strong><t t-out=\"object.service_order_id.name\"/></strong>.</p>\n"
+"                <p>Revise el POD, la documentación pendiente y continúe con la\n"
+"                    liquidación y prefacturación.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_temperature_log__source__api
+msgid "API"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_incident__state__open
+msgid "Abierto"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__message_needaction
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__message_needaction
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__active
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event_type__active
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident_type__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__activity_ids
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__activity_ids
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__activity_exception_decoration
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__activity_exception_decoration
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__activity_state
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__activity_state
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__activity_state
+msgid "Activity State"
+msgstr "Estado de actividad"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__activity_type_icon
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__activity_type_icon
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__actual_datetime
+msgid "Actual Datetime"
+msgstr "Fecha y hora reales"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_incident_type__severity__high
+msgid "Alta"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__attachment_ids
+msgid "Archivos"
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_arrived_destination
+msgid "Arribo a destino"
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_arrived_origin
+msgid "Arribo al origen"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__attachment_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__attachment_ids
+msgid "Attachment"
+msgstr "Adjunto"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__message_attachment_count
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__message_attachment_count
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_event__source__backend
+msgid "Backend"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_incident_type__severity__low
+msgid "Baja"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_pod__state__draft
+msgid "Borrador"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__temperature_controlled
+#: model:ir.ui.menu,name:tms_execution.menu_temperature_logs
+msgid "Cadena de frío"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__cargo_mode
+msgid "Cargo Mode"
+msgstr "Modalidad de carga"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_incident__state__closed
+msgid "Cerrado"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__checklist_ids
+msgid "Checklist"
+msgstr "Lista de verificación"
+
+#. module: tms_execution
+#: model:ir.model,name:tms_execution.model_tms_document_checklist
+msgid "Checklist documental TMS"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__hazard_class
+msgid "Clase de riesgo"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event_type__closes_delivery
+msgid "Closes Delivery"
+msgstr "Cierra la entrega"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event_type__code
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident_type__code
+msgid "Code"
+msgstr "Código"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__company_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__company_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__company_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__company_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__company_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_event__source__compensation
+msgid "Compensación"
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/execution.py:0
+msgid "Compensación del evento %s"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__compensates_event_id
+msgid "Compensates Event"
+msgstr "Compensa el evento"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_pod__delivery_result__complete
+msgid "Completa"
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_completed
+msgid "Completado"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__completed
+msgid "Completed"
+msgstr "Completado"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_carrier_service_order__completion_notified_at
+msgid "Completion Notified At"
+msgstr "Finalización notificada el"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_carrier_service_order__completion_pod_id
+msgid "Completion Pod"
+msgstr "POD de finalización"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_temperature_log__source__driver
+msgid "Conductor"
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_driver_confirmed
+msgid "Conductor confirmado"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__confirmed
+msgid "Confirmed"
+msgstr "Confirmado"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__corrective_action
+msgid "Corrective Action"
+msgstr "Acción correctiva"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__create_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__create_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__create_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event_type__create_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__create_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident_type__create_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__create_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__create_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__create_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__create_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event_type__create_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__create_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident_type__create_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__create_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_incident_type__severity__critical
+msgid "Crítica"
+msgstr ""
+
+#. module: tms_execution
+#: model_terms:ir.ui.view,arch_db:tms_execution.view_service_order_compliance
+msgid "Cumplimiento"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__damage_notes
+msgid "Damage Notes"
+msgstr "Notas de daño"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__delivery_datetime
+msgid "Delivery Datetime"
+msgstr "Fecha y hora de entrega"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__delivery_result
+msgid "Delivery Result"
+msgstr "Resultado de entrega"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__device_id
+msgid "Device"
+msgstr "Dispositivo"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__device_reference
+msgid "Device Reference"
+msgstr "Referencia del dispositivo"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__difference_notes
+msgid "Difference Notes"
+msgstr "Notas de diferencia"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_carrier_service_order__display_name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__display_name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__display_name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__display_name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event_type__display_name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__display_name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident_type__display_name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__display_name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__display_name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__display_name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_trip__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_carrier_service_order__execution_state__documentation_pending
+msgid "Documentación posterior pendiente"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__compliance_document_ids
+msgid "Documentos de cumplimiento"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_event__source__edi
+msgid "EDI"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.ui.menu,name:tms_execution.menu_execution
+#: model_terms:ir.ui.view,arch_db:tms_execution.view_carrier_service_order_provider_execution
+msgid "Ejecución"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.actions.act_window,name:tms_execution.action_provider_service_execution
+#: model:ir.ui.menu,name:tms_execution.menu_provider_service_execution
+msgid "Ejecución de servicios"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.constraint,message:tms_execution.constraint_tms_event_type_code_unique
+msgid "El código de evento debe ser único."
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.constraint,message:tms_execution.constraint_tms_incident_type_code_unique
+msgid "El código de incidente debe ser único."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "El proveedor inició el servicio. Registrado por %s."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "El servicio debe estar en ejecución."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "El servicio ya fue iniciado."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "El viaje no pudo quedar en estado En tránsito."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "El viaje no se encuentra en tránsito."
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_carrier_service_order__execution_state__in_progress
+msgid "En ejecución"
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_in_transit
+msgid "En tránsito"
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_delivered
+msgid "Entregado"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_pod__state__submitted
+msgid "Enviado"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__event_type_id
+msgid "Event Type"
+msgstr "Tipo de evento"
+
+#. module: tms_execution
+#: model:ir.model,name:tms_execution.model_tms_event
+msgid "Evento de ejecución TMS"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.actions.act_window,name:tms_execution.action_events
+#: model:ir.ui.menu,name:tms_execution.menu_events
+msgid "Eventos"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__attachment_id
+msgid "Evidencia"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__attachment_ids
+msgid "Evidencias"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__exception_approved
+msgid "Exception Approved"
+msgstr "Excepción aprobada"
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/compliance.py:0
+#: model:tms.incident.type,name:tms_execution.incident_type_temperature_excursion
+msgid "Excursión de temperatura"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_carrier_service_order__execution_state
+msgid "Execution State"
+msgstr "Estado de ejecución"
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/execution.py:0
+msgid "Existen elementos obligatorios del checklist sin completar."
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_loading_finished
+msgid "Fin de carga"
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_unloading_finished
+msgid "Fin de descarga"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__message_follower_ids
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__message_follower_ids
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__message_partner_ids
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__message_partner_ids
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: tms_execution
+#: model:ir.model.fields,help:tms_execution.field_tms_event__activity_type_icon
+#: model:ir.model.fields,help:tms_execution.field_tms_incident__activity_type_icon
+#: model:ir.model.fields,help:tms_execution.field_tms_pod__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome; p. ej., fa-tasks"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__photo_attachment_ids
+msgid "Fotografías"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_event__source__gps
+msgid "GPS"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_event__source__geofence
+msgid "Geocerca"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__packing_group
+msgid "Grupo de embalaje"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__has_message
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__has_message
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_service_order__packing_group__i
+msgid "I - Peligro alto"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_carrier_service_order__id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event_type__id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident_type__id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_trip__id
+msgid "ID"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_service_order__packing_group__ii
+msgid "II - Peligro medio"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_service_order__packing_group__iii
+msgid "III - Peligro bajo"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__activity_exception_icon
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__activity_exception_icon
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: tms_execution
+#: model:ir.model.fields,help:tms_execution.field_tms_event__activity_exception_icon
+#: model:ir.model.fields,help:tms_execution.field_tms_incident__activity_exception_icon
+#: model:ir.model.fields,help:tms_execution.field_tms_pod__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad con excepción."
+
+#. module: tms_execution
+#: model:ir.model.fields,help:tms_execution.field_tms_event__message_needaction
+#: model:ir.model.fields,help:tms_execution.field_tms_incident__message_needaction
+#: model:ir.model.fields,help:tms_execution.field_tms_pod__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los mensajes nuevos requieren su atención."
+
+#. module: tms_execution
+#: model:ir.model.fields,help:tms_execution.field_tms_event__message_has_error
+#: model:ir.model.fields,help:tms_execution.field_tms_event__message_has_sms_error
+#: model:ir.model.fields,help:tms_execution.field_tms_incident__message_has_error
+#: model:ir.model.fields,help:tms_execution.field_tms_incident__message_has_sms_error
+#: model:ir.model.fields,help:tms_execution.field_tms_pod__message_has_error
+#: model:ir.model.fields,help:tms_execution.field_tms_pod__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__incident_datetime
+msgid "Incident Datetime"
+msgstr "Fecha y hora del incidente"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__incident_type_id
+msgid "Incident Type"
+msgstr "Tipo de incidente"
+
+#. module: tms_execution
+#: model:ir.model,name:tms_execution.model_tms_incident
+msgid "Incidente TMS"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.actions.act_window,name:tms_execution.action_incidents
+#: model:ir.ui.menu,name:tms_execution.menu_incidents
+msgid "Incidentes"
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_loading_started
+msgid "Inicio de carga"
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_unloading_started
+msgid "Inicio de descarga"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__emergency_instructions
+msgid "Instrucciones de emergencia"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_event__source__integration
+msgid "Integración"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_incident__state__investigating
+msgid "Investigando"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__is_excursion
+msgid "Is Excursion"
+msgstr "Es excursión"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__message_is_follower
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__message_is_follower
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "La cantidad de documentos pendientes no es válida."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "La cantidad de documentos pendientes no puede ser negativa."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "La documentación previa del servicio no está validada."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/execution.py:0
+msgid "La entrega completa requiere firma."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/execution.py:0
+msgid "La entrega parcial o rechazada requiere aprobación de excepción."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "La entrega requiere receptor, identificación y firma."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/compliance.py:0
+msgid "La orden %s requiere documentos de cumplimiento antes del despacho."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/compliance.py:0
+msgid ""
+"La orden %s requiere número ONU, clase de riesgo e instrucciones de "
+"emergencia."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "La orden del proveedor no está aceptada."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/execution.py:0
+msgid "La orden no pertenece al viaje del evento."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "La orden requiere un responsable de cuenta con correo."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/compliance.py:0
+msgid "La temperatura mínima debe ser menor que la máxima."
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__write_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__write_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__write_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event_type__write_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__write_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident_type__write_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__write_uid
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__write_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__write_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__write_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event_type__write_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__write_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident_type__write_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__write_date
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__latitude
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__latitude
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__latitude
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__latitude
+msgid "Latitude"
+msgstr "Latitud"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__longitude
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__longitude
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__longitude
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__longitude
+msgid "Longitude"
+msgstr "Longitud"
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/execution.py:0
+msgid "Los eventos confirmados no pueden eliminarse."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/execution.py:0
+msgid ""
+"Los eventos confirmados son inmutables; registre un evento compensatorio."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "Los recursos todavía no fueron registrados por Operaciones."
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_temperature_log__source__manual
+msgid "Manual"
+msgstr "Manual"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_incident_type__severity__medium
+msgid "Media"
+msgstr "Contenido multimedia"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__dangerous_goods
+msgid "Mercancía peligrosa"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__message_has_error
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__message_has_error
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega de mensajes"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__message_ids
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__message_ids
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__my_activity_date_deadline
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__my_activity_date_deadline
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Mi fecha límite de actividad"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_event__source__mobile
+msgid "Móvil"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event_type__name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident_type__name
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__activity_calendar_event_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__activity_calendar_event_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Próximo evento de calendario de actividad"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__activity_date_deadline
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__activity_date_deadline
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Próxima fecha límite de actividad"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__activity_summary
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__activity_summary
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__activity_summary
+msgid "Next Activity Summary"
+msgstr "Próximo resumen de actividad"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__activity_type_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__activity_type_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__activity_type_id
+msgid "Next Activity Type"
+msgstr "Próximo tipo de actividad"
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "No está configurada la notificación de finalización."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "No está configurado el evento de ejecución %s."
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__notes
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__notes
+msgid "Notes"
+msgstr "Notas"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__message_needaction_counter
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__message_needaction_counter
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__message_has_error_counter
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__message_has_error_counter
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: tms_execution
+#: model:ir.model.fields,help:tms_execution.field_tms_event__message_needaction_counter
+#: model:ir.model.fields,help:tms_execution.field_tms_incident__message_needaction_counter
+#: model:ir.model.fields,help:tms_execution.field_tms_pod__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren acción"
+
+#. module: tms_execution
+#: model:ir.model.fields,help:tms_execution.field_tms_event__message_has_error_counter
+#: model:ir.model.fields,help:tms_execution.field_tms_incident__message_has_error_counter
+#: model:ir.model.fields,help:tms_execution.field_tms_pod__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__un_number
+msgid "Número ONU"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__seal_number
+msgid "Número de sello"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__observations
+msgid "Observations"
+msgstr "Observaciones"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__operation_type
+msgid "Operation Type"
+msgstr "Tipo de operación"
+
+#. module: tms_execution
+#: model:ir.model,name:tms_execution.model_tms_service_order
+msgid "Orden de servicio de transporte"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model,name:tms_execution.model_tms_carrier_service_order
+msgid "Orden de servicio enviada al proveedor"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.actions.act_window,name:tms_execution.action_pods
+#: model:ir.ui.menu,name:tms_execution.menu_pods
+msgid "POD"
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "POD %s"
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_pod_received
+msgid "POD recibido"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_pod__delivery_result__partial
+msgid "Parcial"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_carrier_service_order__execution_state__pending
+msgid "Pendiente"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__planned_datetime
+msgid "Planned Datetime"
+msgstr "Fecha y hora planificadas"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__pod_id
+msgid "Pod"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_event__source__portal
+msgid "Portal"
+msgstr "Portal"
+
+#. module: tms_execution
+#: model:ir.model,name:tms_execution.model_tms_pod
+msgid "Prueba de entrega TMS"
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_checkpoint
+msgid "Punto de control"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__receiver_document
+msgid "Receiver Document"
+msgstr "Documento del receptor"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__receiver_name
+msgid "Receiver Name"
+msgstr "Nombre del receptor"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_pod__delivery_result__rejected
+msgid "Rechazada"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_pod__state__rejected
+msgid "Rechazado"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__recorded_at
+msgid "Recorded At"
+msgstr "Registrado el"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__customs_reference
+msgid "Referencia aduanera"
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/execution.py:0
+msgid "Registre causa raíz y acción correctiva."
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model,name:tms_execution.model_tms_temperature_log
+msgid "Registro de temperatura TMS"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__temperature_log_ids
+msgid "Registros de temperatura"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__required
+msgid "Required"
+msgstr "Requerido"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__required_for_close
+msgid "Required For Close"
+msgstr "Requerido para cerrar"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__required_for_dispatch
+msgid "Required For Dispatch"
+msgstr "Requerido para despacho"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__requirement_id
+msgid "Requirement"
+msgstr "Requisito"
+
+#. module: tms_execution
+#: model:ir.model,name:tms_execution.model_tms_document_requirement
+msgid "Requisito documental de ejecución TMS"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__activity_user_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__activity_user_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_incident__state__resolved
+msgid "Resuelto"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__root_cause
+msgid "Root Cause"
+msgstr "Causa raíz"
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_heading_origin
+msgid "Rumbo al origen"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__message_has_sms_error
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__message_has_sms_error
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_departed_origin
+msgid "Salida de origen"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_temperature_log__source__sensor
+msgid "Sensor"
+msgstr "Sensor"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_checklist__sequence
+#: model:ir.model.fields,field_description:tms_execution.field_tms_document_requirement__sequence
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event_type__sequence
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident_type__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_carrier_service_order__service_completed_at
+msgid "Service Completed At"
+msgstr "Servicio completado el"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_carrier_service_order__service_completed_by_id
+msgid "Service Completed By"
+msgstr "Servicio completado por"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__service_order_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__service_order_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__service_order_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__service_order_id
+msgid "Service Order"
+msgstr "Orden de servicio"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_carrier_service_order__service_started_at
+msgid "Service Started At"
+msgstr "Servicio iniciado el"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_carrier_service_order__service_started_by_id
+msgid "Service Started By"
+msgstr "Servicio iniciado por"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_carrier_service_order__execution_state__completed
+msgid "Servicio finalizado"
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid ""
+"Servicio finalizado por %(provider)s. Documentos pendientes: %(count)s."
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "Servicio finalizado por el proveedor"
+msgstr ""
+
+#. module: tms_execution
+#: model:mail.template,subject:tms_execution.mail_template_provider_service_completed
+msgid "Servicio finalizado: {{ object.name }}"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident_type__severity
+msgid "Severity"
+msgstr "Severidad"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__signature_attachment_id
+msgid "Signature Attachment"
+msgstr "Adjunto de firma"
+
+#. module: tms_execution
+#: model:ir.model.constraint,message:tms_execution.constraint_tms_pod_order_unique
+msgid "Solo puede existir un POD principal por orden de servicio."
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__source
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__source
+msgid "Source"
+msgstr "Origen"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__state
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__state
+msgid "State"
+msgstr "Estado"
+
+#. module: tms_execution
+#: model:ir.model.fields,help:tms_execution.field_tms_event__activity_state
+#: model:ir.model.fields,help:tms_execution.field_tms_incident__activity_state
+#: model:ir.model.fields,help:tms_execution.field_tms_pod__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: tms_execution
+#: model:mail.template,name:tms_execution.mail_template_provider_service_completed
+msgid "TMS - Servicio finalizado por proveedor"
+msgstr ""
+
+#. module: tms_execution
+#: model_terms:ir.ui.view,arch_db:tms_execution.view_service_order_compliance
+msgid "Temperatura"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__maximum_temperature
+msgid "Temperatura máxima °C"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__minimum_temperature
+msgid "Temperatura mínima °C"
+msgstr ""
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/compliance.py:0
+msgid "Temperatura registrada: %s °C"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.actions.act_window,name:tms_execution.action_temperature_logs
+msgid "Temperaturas"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__temperature
+msgid "Temperature"
+msgstr "Temperatura"
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_service_order__temperature_excursion_count
+msgid "Temperature Excursion Count"
+msgstr "Número de excursiones de temperatura"
+
+#. module: tms_execution
+#: model:ir.model,name:tms_execution.model_tms_event_type
+msgid "Tipo de evento TMS"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model,name:tms_execution.model_tms_incident_type
+msgid "Tipo de incidente TMS"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__trip_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__trip_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__trip_id
+#: model:ir.model.fields,field_description:tms_execution.field_tms_temperature_log__trip_id
+msgid "Trip"
+msgstr "Viaje"
+
+#. module: tms_execution
+#: model:ir.model.fields,help:tms_execution.field_tms_event__activity_exception_decoration
+#: model:ir.model.fields,help:tms_execution.field_tms_incident__activity_exception_decoration
+#: model:ir.model.fields,help:tms_execution.field_tms_pod__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad con excepción en el registro."
+
+#. module: tms_execution
+#. odoo-python
+#: code:addons/tms_execution/models/provider_service.py:0
+msgid "Use las acciones del servicio para modificar su ejecución."
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_pod__state__validated
+msgid "Validado"
+msgstr ""
+
+#. module: tms_execution
+#: model_terms:ir.ui.view,arch_db:tms_execution.view_pod_form
+msgid "Validar POD"
+msgstr ""
+
+#. module: tms_execution
+#: model:tms.event.type,name:tms_execution.event_vehicle_assigned
+msgid "Vehículo asignado"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model,name:tms_execution.model_tms_trip
+msgid "Viaje TMS"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields.selection,name:tms_execution.selection__tms_event__source__webhook
+msgid "Webhook"
+msgstr ""
+
+#. module: tms_execution
+#: model:ir.model.fields,field_description:tms_execution.field_tms_event__website_message_ids
+#: model:ir.model.fields,field_description:tms_execution.field_tms_incident__website_message_ids
+#: model:ir.model.fields,field_description:tms_execution.field_tms_pod__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: tms_execution
+#: model:ir.model.fields,help:tms_execution.field_tms_event__website_message_ids
+#: model:ir.model.fields,help:tms_execution.field_tms_incident__website_message_ids
+#: model:ir.model.fields,help:tms_execution.field_tms_pod__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicaciones del sitio web"

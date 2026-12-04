@@ -1,0 +1,25 @@
+{
+    "name": "TMS Execution",
+    "summary": "Eventos, incidentes, documentos y POD del TMS",
+    "version": "20.0.3.0.0",
+    "category": "Manexware/Transportation",
+    "author": "Manexware",
+    "website": "https://www.manexware.com",
+    "license": "OEEL-1",
+    "depends": [
+        "tms_core",
+        "tms_carrier",
+        "tms_dispatch",
+        "sign",
+        "documents",
+    ],
+    "data": [
+        "data/event_types.xml",
+        "data/provider_service_mail_template.xml",
+        "views/execution_views.xml",
+        "views/provider_service_views.xml",
+        'security/ir.access.csv',
+    ],
+    "installable": True,
+    "application": False,
+}

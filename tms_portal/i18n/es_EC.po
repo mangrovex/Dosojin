@@ -1,0 +1,620 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* tms_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-25 15:32+0000\n"
+"PO-Revision-Date: 2026-09-25 15:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid ""
+".\n"
+"                            Conductor:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid ""
+".\n"
+"                            Disponibles:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid ""
+".\n"
+"                            Enviados:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid ""
+".\n"
+"                            Estado:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid ""
+".\n"
+"                            Faltantes:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid ""
+".\n"
+"                            Total:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "<option value=\"\">Seleccione...</option>"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_request_form_v2
+msgid ""
+"<select name=\"operation_type\" class=\"form-select mb-2\"><option value=\"import\">Importación</option><option value=\"export\">Exportación</option><option value=\"distribution\">Distribución</option></select>\n"
+"            <select name=\"cargo_mode\" class=\"form-select mb-2\"><option value=\"fcl\">FCL</option><option value=\"lcl\">LCL</option><option value=\"loose\">Carga suelta</option></select>"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "<strong>Destino:</strong>"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "<strong>Estado:</strong>"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "<strong>Fin:</strong>"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "<strong>Inicio:</strong>"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "<strong>Origen:</strong>"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "<strong>Servicio:</strong>"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Aceptar orden"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Aceptar y registrar"
+msgstr ""
+
+#. module: tms_portal
+#. odoo-python
+#: code:addons/tms_portal/controllers/portal.py:0
+msgid "Adjunte la firma del receptor."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Archivo"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Asignación de recursos"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Asignar recursos"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.public_tms_tracking
+msgid "Aún no existen eventos publicados."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Cantidad de documentos requeridos"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Cargar documento"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Conductor disponible"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Confirmar recepción"
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model,name:tms_portal.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_request_form_v2
+msgid "Crear solicitud"
+msgstr ""
+
+#. module: tms_portal
+#. odoo-python
+#: code:addons/tms_portal/controllers/portal.py:0
+msgid "Defina primero cuántos documentos requiere el servicio."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.public_tms_tracking
+msgid "Demora estimada:"
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,field_description:tms_portal.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nombre en pantalla"
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Documentación del servicio"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Documentación enviada y marcada como completa."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_orders_v2
+msgid "Documentación pendiente"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Documentos posteriores pendientes"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_order_detail_v2
+#: model_terms:ir.ui.view,arch_db:tms_portal.public_tms_tracking
+msgid "ETA:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Ejecución del servicio"
+msgstr ""
+
+#. module: tms_portal
+#. odoo-python
+#: code:addons/tms_portal/controllers/portal.py:0
+msgid "El archivo de firma está vacío."
+msgstr ""
+
+#. module: tms_portal
+#. odoo-python
+#: code:addons/tms_portal/controllers/portal.py:0
+msgid "El archivo de firma excede el máximo de 10 MB."
+msgstr ""
+
+#. module: tms_portal
+#. odoo-python
+#: code:addons/tms_portal/controllers/portal.py:0
+msgid "El archivo está vacío."
+msgstr ""
+
+#. module: tms_portal
+#. odoo-python
+#: code:addons/tms_portal/controllers/portal.py:0
+msgid "El archivo excede el máximo permitido de 10 MB."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid ""
+"El servicio espera el registro operativo de recursos o\n"
+"                            la validación de su documentación previa."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "El servicio fue marcado sin documentación requerida."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Enviar documentos disponibles"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_order_detail_v2
+#: model_terms:ir.ui.view,arch_db:tms_portal.public_tms_tracking
+msgid "Estado:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Este servicio no necesita documentos."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Finalizar y notificar servicio"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Firma o acta firmada"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.public_tms_tracking
+msgid "Historial"
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,field_description:tms_portal.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Identificación del receptor"
+msgstr ""
+
+#. module: tms_portal
+#. odoo-python
+#: code:addons/tms_portal/controllers/portal.py:0
+msgid "Ingrese el nombre y archivo del documento."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Iniciar servicio"
+msgstr ""
+
+#. module: tms_portal
+#. odoo-python
+#: code:addons/tms_portal/controllers/portal.py:0
+msgid "La cantidad de documentos pendientes no es válida."
+msgstr ""
+
+#. module: tms_portal
+#. odoo-python
+#: code:addons/tms_portal/controllers/portal.py:0
+msgid "La cantidad de documentos requeridos no es válida."
+msgstr ""
+
+#. module: tms_portal
+#. odoo-python
+#: code:addons/tms_portal/controllers/portal.py:0
+msgid "La orden fue marcada como servicio sin documentación requerida."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_tenders_v2
+msgid "Licitaciones"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Liquidación:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Marcar documentación requerida"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_home_v2
+msgid "Mis órdenes de transporte"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Motivo"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "No aceptar orden"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "No existen recursos habilitados disponibles."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_pending_documents_v2
+msgid "No existen órdenes con documentación pendiente."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_orders_v2
+msgid "No existen órdenes pendientes."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "No requiere documentación"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Nombre del documento"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Nombre del receptor"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Notificar rechazo"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_home_v2
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_request_form_v2
+msgid "Nueva solicitud"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Número de orden de trabajo"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Observaciones"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Observación"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Orden aceptada. Orden de trabajo:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Orden rechazada:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "POD:"
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,help:tms_portal.field_res_partner__tms_portal_show_pod
+#: model:ir.model.fields,help:tms_portal.field_res_users__tms_portal_show_pod
+msgid "Permite mostrar POD si existe en la orden."
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,help:tms_portal.field_res_partner__tms_portal_show_events
+#: model:ir.model.fields,help:tms_portal.field_res_users__tms_portal_show_events
+msgid "Permite mostrar eventos de seguimiento en portal."
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,help:tms_portal.field_res_partner__tms_portal_show_incidents
+#: model:ir.model.fields,help:tms_portal.field_res_users__tms_portal_show_incidents
+msgid "Permite mostrar incidencias en portal."
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,help:tms_portal.field_res_partner__tms_portal_show_documents
+#: model:ir.model.fields,help:tms_portal.field_res_users__tms_portal_show_documents
+msgid "Permite publicar documentos de clientes no sensibles en portal."
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,help:tms_portal.field_res_partner__tms_portal_show_internal_documents
+#: model:ir.model.fields,help:tms_portal.field_res_users__tms_portal_show_internal_documents
+msgid ""
+"Permite publicar documentos internos no asociados a una exigencia de la "
+"orden."
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,help:tms_portal.field_res_partner__tms_portal_show_invoices
+#: model:ir.model.fields,help:tms_portal.field_res_users__tms_portal_show_invoices
+msgid "Permite publicar facturas relacionadas con la orden."
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,help:tms_portal.field_res_partner__tms_portal_show_quotations
+#: model:ir.model.fields,help:tms_portal.field_res_users__tms_portal_show_quotations
+msgid "Permite que el cliente vea cotizaciones en el portal."
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,help:tms_portal.field_res_partner__tms_portal_show_milestones
+#: model:ir.model.fields,help:tms_portal.field_res_users__tms_portal_show_milestones
+msgid "Permite que el cliente vea hitos publicados de la orden."
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,help:tms_portal.field_res_partner__tms_portal_show_requests
+#: model:ir.model.fields,help:tms_portal.field_res_users__tms_portal_show_requests
+msgid "Permite que el cliente vea solicitudes asociadas a sus clientes."
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,help:tms_portal.field_res_partner__tms_portal_show_orders
+#: model:ir.model.fields,help:tms_portal.field_res_users__tms_portal_show_orders
+msgid "Permite que el cliente vea sus órdenes de transporte en el portal."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_tenders_v2
+msgid "Presentar oferta"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Requeridos:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.public_tms_tracking
+msgid "Seguimiento de envío"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid ""
+"Servicio ejecutado. Envíe los documentos posteriores\n"
+"                            pendientes desde la sección documental."
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Servicio finalizado y entregado al proceso de liquidación."
+msgstr ""
+
+#. module: tms_portal
+#: model:ir.model.fields,field_description:tms_portal.field_res_partner__tms_portal_show_documents
+#: model:ir.model.fields,field_description:tms_portal.field_res_users__tms_portal_show_documents
+msgid "Tms Portal Show Documents"
+msgstr "Portal TMS: mostrar documentos"
+
+#. module: tms_portal
+#: model:ir.model.fields,field_description:tms_portal.field_res_partner__tms_portal_show_events
+#: model:ir.model.fields,field_description:tms_portal.field_res_users__tms_portal_show_events
+msgid "Tms Portal Show Events"
+msgstr "Portal TMS: mostrar eventos"
+
+#. module: tms_portal
+#: model:ir.model.fields,field_description:tms_portal.field_res_partner__tms_portal_show_incidents
+#: model:ir.model.fields,field_description:tms_portal.field_res_users__tms_portal_show_incidents
+msgid "Tms Portal Show Incidents"
+msgstr "Portal TMS: mostrar incidencias"
+
+#. module: tms_portal
+#: model:ir.model.fields,field_description:tms_portal.field_res_partner__tms_portal_show_internal_documents
+#: model:ir.model.fields,field_description:tms_portal.field_res_users__tms_portal_show_internal_documents
+msgid "Tms Portal Show Internal Documents"
+msgstr "Portal TMS: mostrar documentos internos"
+
+#. module: tms_portal
+#: model:ir.model.fields,field_description:tms_portal.field_res_partner__tms_portal_show_invoices
+#: model:ir.model.fields,field_description:tms_portal.field_res_users__tms_portal_show_invoices
+msgid "Tms Portal Show Invoices"
+msgstr "Portal TMS: mostrar facturas"
+
+#. module: tms_portal
+#: model:ir.model.fields,field_description:tms_portal.field_res_partner__tms_portal_show_milestones
+#: model:ir.model.fields,field_description:tms_portal.field_res_users__tms_portal_show_milestones
+msgid "Tms Portal Show Milestones"
+msgstr "Portal TMS: mostrar hitos"
+
+#. module: tms_portal
+#: model:ir.model.fields,field_description:tms_portal.field_res_partner__tms_portal_show_orders
+#: model:ir.model.fields,field_description:tms_portal.field_res_users__tms_portal_show_orders
+msgid "Tms Portal Show Orders"
+msgstr "Portal TMS: mostrar órdenes"
+
+#. module: tms_portal
+#: model:ir.model.fields,field_description:tms_portal.field_res_partner__tms_portal_show_pod
+#: model:ir.model.fields,field_description:tms_portal.field_res_users__tms_portal_show_pod
+msgid "Tms Portal Show Pod"
+msgstr "Portal TMS: mostrar POD"
+
+#. module: tms_portal
+#: model:ir.model.fields,field_description:tms_portal.field_res_partner__tms_portal_show_quotations
+#: model:ir.model.fields,field_description:tms_portal.field_res_users__tms_portal_show_quotations
+msgid "Tms Portal Show Quotations"
+msgstr "Portal TMS: mostrar cotizaciones"
+
+#. module: tms_portal
+#: model:ir.model.fields,field_description:tms_portal.field_res_partner__tms_portal_show_requests
+#: model:ir.model.fields,field_description:tms_portal.field_res_users__tms_portal_show_requests
+msgid "Tms Portal Show Requests"
+msgstr "Portal TMS: mostrar solicitudes"
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_pending_documents_v2
+msgid "Todas las órdenes"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Vehículo disponible"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_order_detail_v2
+msgid "Vehículo:"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_pending_documents_v2
+msgid "faltante(s)"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.public_tms_tracking
+msgid "min"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_home_v2
+msgid "Órdenes como proveedor"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_pending_documents_v2
+msgid "Órdenes con documentación pendiente"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_tenders_v2
+msgid "Órdenes de servicio"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.portal_tms_carrier_service_orders_v2
+msgid "Órdenes de servicio recibidas"
+msgstr ""
+
+#. module: tms_portal
+#: model_terms:ir.ui.view,arch_db:tms_portal.public_tms_tracking
+msgid "Última posición:"
+msgstr ""

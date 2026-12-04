@@ -1,0 +1,25 @@
+<odoo>
+    <record id="transport_order_view_form_purchase" model="ir.ui.view">
+        <field name="name">transport.order.form.purchase</field>
+        <field name="model">transport.order</field>
+        <field name="inherit_id" ref="transport.transport_order_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_carrier_rfq" type="object" string="Create carrier RFQ"
+                        invisible="execution_mode != 'subcontracted'"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_purchase_orders" type="object" class="oe_stat_button" icon="fa-shopping-cart">
+                    <field name="purchase_order_count" widget="statinfo" string="Purchases"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='review']" position="inside">
+                <group string="Subcontratación" invisible="execution_mode != 'subcontracted'">
+                    <field name="carrier_id" readonly="state not in ('draft', 'ready', 'planned')"/>
+                    <field name="purchase_product_id" readonly="state not in ('draft', 'ready', 'planned')"/>
+                    <field name="purchase_line_ids" string="Líneas de compra" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

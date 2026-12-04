@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_transport_delivery_guide_operations,transport.delivery.guide.operations,transport.delivery.guide,transport.group_transport_operations,cru,
+access_transport_delivery_guide_finance,transport.delivery.guide.finance,transport.delivery.guide,transport.group_transport_finance,r,
+access_transport_delivery_guide_manager,transport.delivery.guide.manager,transport.delivery.guide,transport.group_transport_manager,crud,
+access_transport_delivery_guide_line_operations,transport.delivery.guide.line.operations,transport.delivery.guide.line,transport.group_transport_operations,crud,
+transport_delivery_guide_company,Delivery guide multi-company,transport.delivery.guide,,crud,"[('company_id', 'in', company_ids)]"
+transport_delivery_guide_line_company,Delivery guide line multi-company,transport.delivery.guide.line,,crud,"[('company_id', 'in', company_ids)]"

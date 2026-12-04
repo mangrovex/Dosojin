@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_tms_branch_manager,TMS branch manager,tms.branch,tms_core.tms_group_manager,cru,
+rule_tms_branch_company,TMS branch multi-company,tms.branch,,crud,"[('company_id', 'in', company_ids)]"
+access_tms_service_level_manager,TMS service level manager,tms.service.level,tms_core.tms_group_manager,cru,
+rule_tms_service_level_company,TMS service level multi-company,tms.service.level,,crud,"[('company_id', 'in', company_ids)]"
+access_tms_request_commercial,TMS request commercial,tms.service.request,tms_core.tms_group_commercial,cru,
+access_tms_request_manager,TMS request manager,tms.service.request,tms_core.tms_group_manager,crud,
+rule_tms_request_company,TMS request multi-company,tms.service.request,,crud,"[('company_id', 'in', company_ids)]"
+access_tms_request_service_commercial,TMS request service commercial,tms.service.request.service,tms_core.tms_group_commercial,cru,
+access_tms_request_service_manager,TMS request service manager,tms.service.request.service,tms_core.tms_group_manager,crud,
+rule_tms_request_service_company,TMS request service multi-company,tms.service.request.service,,crud,"[('company_id', 'in', company_ids)]"
+access_tms_outbox_admin,TMS outbox admin,tms.integration.outbox,tms_core.tms_group_administrator,crud,
+rule_tms_outbox_company,TMS outbox multi-company,tms.integration.outbox,,crud,"[('company_id', 'in', company_ids)]"

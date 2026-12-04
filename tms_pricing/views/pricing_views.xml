@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rate_card_list" model="ir.ui.view">
+        <field name="name">tms.rate.card.list</field>
+        <field name="model">tms.rate.card</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rate_card_form" model="ir.ui.view">
+        <field name="name">tms.rate.card.form</field>
+        <field name="model">tms.rate.card</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" type="object" string="Activar"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="carrier_id"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="currency_id"/>
+                            <field name="minimum_margin_percentage"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="rules" string="Reglas">
+                            <field name="rule_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="operation_type"/>
+                                    <field name="cargo_mode"/>
+                                    <field name="base_sale_price"/>
+                                    <field name="base_cost"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="catalog" string="Productos y servicios">
+                            <field name="catalog_product_ids">
+                                <list editable="bottom">
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="category"/>
+                                    <field name="product_tmpl_id"/>
+                                    <field name="product_id"/>
+                                    <field name="product_type"/>
+                                    <field name="price_1"/>
+                                    <field name="price_1_with_tax"/>
+                                    <field name="for_sale"/>
+                                    <field name="for_purchase"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="surcharges" string="Recargos">
+                            <field name="surcharge_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="surcharge_type"/>
+                                    <field name="calculation"/>
+                                    <field name="amount"/>
+                                    <field name="percentage"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_quote_list" model="ir.ui.view">
+        <field name="name">tms.quote.list</field>
+        <field name="model">tms.quote</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="service_order_id"/>
+                <field name="partner_id"/>
+                <field name="valid_until"/>
+                <field name="selected_option_id"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_quote_form" model="ir.ui.view">
+        <field name="name">tms.quote.form</field>
+        <field name="model">tms.quote</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_calculate" type="object" string="Calcular"
+                            class="btn-primary" invisible="state not in ('draft','calculated')"/>
+                    <button name="action_approve" type="object" string="Aprobar" class="btn-success"
+                            invisible="state not in ('calculated','pending_approval')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="service_order_id"/>
+                        <field name="valid_until"/>
+                        <field name="selected_option_id"/>
+                    </group>
+                    <field name="option_ids">
+                        <list>
+                            <field name="rate_card_product_id"/>
+                            <field name="name"/>
+                            <field name="sale_price"/>
+                            <field name="estimated_cost"/>
+                            <field name="surcharge_amount"/>
+                            <field name="gross_margin"/>
+                            <field name="margin_percentage"/>
+                            <field name="requires_approval"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rate_cards" model="ir.actions.act_window">
+        <field name="name">Tarifarios</field>
+        <field name="res_model">tms.rate.card</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_quotes" model="ir.actions.act_window">
+        <field name="name">Cotizaciones</field>
+        <field name="res_model">tms.quote</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_pricing" name="Tarifas y cotizaciones" parent="tms_core.menu_tms_root" sequence="20"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_pricing,tms_core.tms_group_manager"/>
+    <menuitem id="menu_quotes" name="Cotizaciones" parent="menu_pricing" action="action_quotes"
+              sequence="10" groups="tms_core.tms_group_commercial,tms_core.tms_group_manager"/>
+    <menuitem id="menu_pricing_configuration" name="Configuración de tarifas"
+              parent="menu_pricing" sequence="20"
+              groups="tms_core.tms_group_pricing,tms_core.tms_group_manager"/>
+    <menuitem id="menu_rate_cards" name="Tarifarios" parent="menu_pricing_configuration"
+              action="action_rate_cards" sequence="10"/>
+    <record id="view_tms_service_order_form_pricing" model="ir.ui.view">
+        <field name="name">sale.order.form.pricing</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="tms_core.view_tms_service_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='financial']" position="inside">
+                <group>
+                    <field name="service_product_tmpl_id"/>
+                    <field name="service_pricing_mode"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_tms_service_request_form_pricing" model="ir.ui.view">
+        <field name="name">tms.service.request.form.pricing</field>
+        <field name="model">tms.service.request</field>
+        <field name="inherit_id" ref="tms_core.view_tms_service_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[./field/@name='customer_reference']" position="after">
+                <field name="service_product_tmpl_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_tms_service_request_list_pricing" model="ir.ui.view">
+        <field name="name">tms.service.request.list.pricing</field>
+        <field name="model">tms.service.request</field>
+        <field name="inherit_id" ref="tms_core.view_tms_service_request_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="service_product_tmpl_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

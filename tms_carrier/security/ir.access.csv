@@ -1,0 +1,43 @@
+id,name,model_id,group_id/id,operation,domain
+access_carrier_profile_manager,Carrier profile manager,tms.carrier.profile,tms_core.tms_group_carrier_manager,cru,
+access_carrier_profile_commercial,Carrier profile commercial,tms.carrier.profile,tms_core.tms_group_commercial,r,
+access_carrier_profile_planner,Carrier profile planner,tms.carrier.profile,tms_core.tms_group_planner,r,
+rule_carrier_profile_company,Carrier profile company,tms.carrier.profile,,crud,"[('company_id', 'in', company_ids)]"
+access_carrier_document_manager,Carrier document manager,tms.carrier.document,tms_core.tms_group_carrier_manager,crud,
+access_carrier_document_commercial,Carrier document commercial,tms.carrier.document,tms_core.tms_group_commercial,r,
+access_carrier_document_planner,Carrier document planner,tms.carrier.document,tms_core.tms_group_planner,r,
+rule_carrier_document_company,Carrier document company,tms.carrier.document,,crud,"[('company_id', 'in', company_ids)]"
+access_carrier_vehicle_manager,Carrier vehicle manager,tms.carrier.vehicle,tms_core.tms_group_carrier_manager,crud,
+rule_carrier_vehicle_company,Carrier vehicle company,tms.carrier.vehicle,,crud,"[('company_id', 'in', company_ids)]"
+access_carrier_driver_manager,Carrier driver manager,tms.carrier.driver,tms_core.tms_group_carrier_manager,crud,
+rule_carrier_driver_company,Carrier driver company,tms.carrier.driver,,crud,"[('company_id', 'in', company_ids)]"
+access_carrier_rating_manager,Carrier rating manager,tms.carrier.rating,tms_core.tms_group_carrier_manager,cru,
+rule_carrier_rating_company,Carrier rating company,tms.carrier.rating,,crud,"[('company_id', 'in', company_ids)]"
+access_tender_planner,Tender planner,tms.tender,tms_core.tms_group_planner,cru,
+rule_tender_company,Tender company,tms.tender,,crud,"[('company_id', 'in', company_ids)]"
+access_tender_offer_planner,Tender offer planner,tms.tender.offer,tms_core.tms_group_planner,cru,
+rule_tender_offer_company,Tender offer company,tms.tender.offer,,crud,"[('company_id', 'in', company_ids)]"
+access_carrier_search_commercial,Carrier search commercial,tms.carrier.search.wizard,tms_core.tms_group_commercial,crud,
+access_carrier_search_planner,Carrier search planner,tms.carrier.search.wizard,tms_core.tms_group_planner,crud,
+rule_carrier_service_order_commercial_account,Carrier service order commercial account,tms.carrier.service.order,tms_core.tms_group_commercial,cru,"[('service_order_id.account_manager_id', '=', user.id)]"
+access_carrier_service_order_planner,Carrier service order planner,tms.carrier.service.order,tms_core.tms_group_planner,cru,
+rule_carrier_service_order_commercial_account_1,Carrier service order commercial account,tms.carrier.service.order,tms_core.tms_group_manager,crud,"[('service_order_id.account_manager_id', '=', user.id)]"
+access_carrier_service_order_operations,Carrier service order operations,tms.carrier.service.order,tms_core.tms_group_operations,r,
+rule_carrier_service_order_company,Carrier service order company,tms.carrier.service.order,,crud,"[('company_id', 'in', company_ids)]"
+rule_carrier_resource_assignment_commercial_account,Carrier resource assignment commercial account,tms.carrier.resource.assignment,tms_core.tms_group_commercial,r,"[
+            ('carrier_service_order_id.service_order_id.account_manager_id', '=', user.id)]"
+access_carrier_resource_assignment_planner,Carrier resource assignment planner,tms.carrier.resource.assignment,tms_core.tms_group_planner,cru,
+rule_carrier_resource_assignment_commercial_account_1,Carrier resource assignment commercial account,tms.carrier.resource.assignment,tms_core.tms_group_manager,crud,"[
+            ('carrier_service_order_id.service_order_id.account_manager_id', '=', user.id)]"
+access_carrier_resource_assignment_operations,Carrier resource assignment operations,tms.carrier.resource.assignment,tms_core.tms_group_operations,r,
+rule_carrier_resource_assignment_company,Carrier resource assignment company,tms.carrier.resource.assignment,,crud,"[('company_id', 'in', company_ids)]"
+rule_carrier_service_document_commercial_account,Carrier service document commercial account,tms.carrier.service.document,tms_core.tms_group_commercial,r,"[
+            ('carrier_service_order_id.service_order_id.account_manager_id', '=', user.id)]"
+access_carrier_service_document_planner,Carrier service document planner,tms.carrier.service.document,tms_core.tms_group_planner,cru,
+rule_carrier_service_document_commercial_account_1,Carrier service document commercial account,tms.carrier.service.document,tms_core.tms_group_manager,crud,"[
+            ('carrier_service_order_id.service_order_id.account_manager_id', '=', user.id)]"
+access_carrier_service_document_operations,Carrier service document operations,tms.carrier.service.document,tms_core.tms_group_operations,r,
+rule_carrier_service_document_company,Carrier service document company,tms.carrier.service.document,,crud,"[('company_id', 'in', company_ids)]"
+access_document_reception_wizard_commercial,Document reception wizard commercial,tms.document.reception.wizard,tms_core.tms_group_commercial,crud,
+access_document_reception_wizard_operations,Document reception wizard operations,tms.document.reception.wizard,tms_core.tms_group_operations,crud,
+access_document_reception_wizard_planner,Document reception wizard planner,tms.document.reception.wizard,tms_core.tms_group_planner,crud,

@@ -1,0 +1,1180 @@
+/* Ecuador Logistics Map - Professional Styles */
+
+.ecuador-logistics-dashboard {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecef 100%);
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+/* Fullscreen Mode */
+.ecuador-logistics-dashboard.fullscreen-mode {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    overflow: auto;
+}
+
+/* Dark Mode */
+.ecuador-logistics-dashboard.dark-mode {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #e8e8e8;
+}
+
+.dark-mode .dashboard-header {
+    background: #1f1f38 !important;
+    border-bottom-color: #2d2d50 !important;
+}
+
+.dark-mode .dashboard-header h2,
+.dark-mode .dashboard-header small {
+    color: #e8e8e8 !important;
+}
+
+.dark-mode .card,
+.dark-mode .kpi-card,
+.dark-mode .top-states-card,
+.dark-mode .state-details-card,
+.dark-mode .map-card {
+    background: #1f1f38;
+    color: #e8e8e8;
+}
+
+.dark-mode .card-header {
+    background: #252545 !important;
+    border-bottom-color: #2d2d50 !important;
+    color: #e8e8e8;
+}
+
+.dark-mode .table {
+    color: #e8e8e8;
+}
+
+.dark-mode .table-light {
+    background: #252545 !important;
+}
+
+.dark-mode .table thead th {
+    color: #b8b8c8 !important;
+    border-bottom-color: #2d2d50;
+}
+
+.dark-mode .state-row:hover {
+    background-color: rgba(113, 75, 103, 0.1);
+}
+
+.dark-mode .btn-outline-primary {
+    color: #875A7B;
+    border-color: #875A7B;
+}
+
+.dark-mode .btn-outline-secondary {
+    color: #b8b8c8;
+    border-color: #4a4a6a;
+}
+
+.dark-mode .mexico-map-container {
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.dark-mode .map-background {
+    fill: #1a1a2e !important;
+}
+
+.dark-mode .map-legend rect:first-child {
+    fill: #252545 !important;
+}
+
+.dark-mode .map-legend text {
+    fill: #e8e8e8 !important;
+}
+
+.dark-mode .region-bar-bg {
+    background: #2d2d50;
+}
+
+.dark-mode .stat-box {
+    background: #252545;
+}
+
+.dark-mode .stat-box:hover {
+    background: #2d2d50;
+}
+
+.dark-mode .text-muted {
+    color: #8888a8 !important;
+}
+
+.dark-mode .kpi-value,
+.dark-mode .stat-value,
+.dark-mode .count-value {
+    color: #e8e8e8;
+}
+
+.dark-mode .search-input {
+    background: #252545;
+    border-color: #4a4a6a;
+    color: #e8e8e8;
+}
+
+.dark-mode .search-results {
+    background: #1f1f38;
+    border-color: #4a4a6a;
+}
+
+.dark-mode .search-result-item:hover {
+    background: #252545;
+}
+
+/* Header */
+.dashboard-header {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    background: white !important;
+}
+
+.mexico-flag-icon {
+    width: 40px;
+    height: 30px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.flag-stripe {
+    flex: 1;
+}
+
+.flag-stripe.green {
+    background: #006847;
+}
+
+.flag-stripe.white {
+    background: #FFFFFF;
+}
+
+.flag-stripe.red {
+    background: #CE1126;
+}
+
+/* Search Box */
+.search-box {
+    position: relative;
+    width: 250px;
+}
+
+.search-input {
+    padding-left: 35px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #714B67;
+    box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-top: 4px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.search-result-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f1f1;
+    transition: background-color 0.2s ease;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.dark-mode .loading-overlay {
+    background: rgba(26, 26, 46, 0.9);
+}
+
+.spinner-container {
+    text-align: center;
+}
+
+/* KPI Cards */
+.kpi-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.kpi-card.warehouses {
+    border-left-color: #714B67;
+}
+
+.kpi-card.warehouses .kpi-icon {
+    background: linear-gradient(135deg, #714B67, #875A7B);
+}
+
+.kpi-card.pending {
+    border-left-color: #F39C12;
+}
+
+.kpi-card.pending .kpi-icon {
+    background: linear-gradient(135deg, #F39C12, #F1C40F);
+}
+
+.kpi-card.completed {
+    border-left-color: #27AE60;
+}
+
+.kpi-card.completed .kpi-icon {
+    background: linear-gradient(135deg, #27AE60, #2ECC71);
+}
+
+.kpi-card.total {
+    border-left-color: #3498DB;
+}
+
+.kpi-card.total .kpi-icon {
+    background: linear-gradient(135deg, #3498DB, #5DADE2);
+}
+
+.kpi-card.states-active {
+    border-left-color: #9B59B6;
+}
+
+.kpi-card.states-active .kpi-icon {
+    background: linear-gradient(135deg, #9B59B6, #8E44AD);
+}
+
+.kpi-card.partners {
+    border-left-color: #1ABC9C;
+}
+
+.kpi-card.partners .kpi-icon {
+    background: linear-gradient(135deg, #1ABC9C, #16A085);
+}
+
+.kpi-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+}
+
+.kpi-content {
+    flex: 1;
+}
+
+.kpi-value {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+    line-height: 1;
+}
+
+.kpi-label {
+    display: block;
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.kpi-trend {
+    font-size: 18px;
+    color: #95a5a6;
+}
+
+.kpi-trend.success {
+    color: #27AE60;
+}
+
+.kpi-trend.warning {
+    color: #F39C12;
+}
+
+.success-rate {
+    font-size: 14px;
+    font-weight: 600;
+    color: #27AE60;
+}
+
+/* Map Card */
+.map-card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.map-card .card-header {
+    border-bottom: 1px solid #eee;
+    padding: 15px 20px;
+}
+
+.map-controls .btn {
+    padding: 5px 10px;
+    margin-left: 5px;
+}
+
+/* Ecuador Map */
+.mexico-map-container {
+    position: relative;
+    background: linear-gradient(180deg, #e8f4f8 0%, #d4e8ed 100%);
+    transition: transform 0.3s ease;
+    transform-origin: center;
+    overflow: hidden;
+}
+
+.mexico-map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 450px;
+}
+
+/* State Paths */
+.ecuador-province-path {
+    cursor: pointer;
+    transition: all 0.25s ease;
+    stroke: #ffffff;
+    stroke-width: 1.5;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.ecuador-province-path:hover {
+    filter: brightness(0.9) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+    stroke-width: 2.5;
+}
+
+.ecuador-province-path.cdmx {
+    stroke-width: 2;
+    stroke: #E74C3C;
+}
+
+/* Warehouse Markers */
+.warehouse-marker {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.animated-marker {
+    animation: pulse-marker 2s infinite;
+}
+
+@keyframes pulse-marker {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.warehouse-marker:hover {
+    transform: scale(1.4);
+}
+
+.marker-bg {
+    filter: drop-shadow(0 3px 6px rgba(113, 75, 103, 0.4));
+}
+
+/* State Tooltip */
+.state-tooltip {
+    position: fixed;
+    background: rgba(44, 62, 80, 0.95);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    pointer-events: none;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    min-width: 150px;
+}
+
+.tooltip-stats {
+    display: flex;
+    gap: 15px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #bdc3c7;
+}
+
+.tooltip-stats i {
+    margin-right: 4px;
+}
+
+/* State List View */
+.state-list {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.state-row {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.state-row:hover {
+    background-color: rgba(113, 75, 103, 0.05);
+}
+
+.state-color-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-right: 10px;
+}
+
+.stat-badge {
+    display: inline-block;
+    min-width: 32px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.stat-badge.warehouses {
+    background: #EDE7F6;
+    color: #714B67;
+}
+
+.stat-badge.deliveries {
+    background: #FFF3E0;
+    color: #E65100;
+}
+
+.stat-badge.partners {
+    background: #E3F2FD;
+    color: #1565C0;
+}
+
+/* Activity Bar */
+.activity-bar {
+    width: 60px;
+    height: 8px;
+    background: #ecf0f1;
+    border-radius: 4px;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.activity-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #27AE60, #2ECC71);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+/* Region Badges */
+.region-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.region-badge.region-norte {
+    background: #E0F7FA;
+    color: #017E84;
+}
+
+.region-badge.region-centro {
+    background: #F3E5F5;
+    color: #714B67;
+}
+
+.region-badge.region-sur {
+    background: #EDE7F6;
+    color: #9B59B6;
+}
+
+.region-badge.region-sureste {
+    background: #E0F2F1;
+    color: #00A09D;
+}
+
+.region-badge.region-occidente {
+    background: #FFF8E1;
+    color: #F39C12;
+}
+
+.region-badge.region-noroeste {
+    background: #FCE4EC;
+    color: #875A7B;
+}
+
+.region-badge.region-noreste {
+    background: #E3F2FD;
+    color: #2980B9;
+}
+
+/* State Details Card */
+.state-details-card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.state-header {
+    padding: 20px;
+}
+
+/* Mini Map */
+.mini-map {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mini-map-svg {
+    width: 100%;
+    height: auto;
+}
+
+.pulse-dot {
+    animation: pulse-location 1.5s ease-out infinite;
+}
+
+@keyframes pulse-location {
+    0% {
+        r: 8;
+        opacity: 1;
+    }
+    50% {
+        r: 12;
+        opacity: 0.7;
+    }
+    100% {
+        r: 8;
+        opacity: 1;
+    }
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 15px 10px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.stat-box:hover {
+    background: #e9ecef;
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    color: white;
+    font-size: 14px;
+}
+
+.stat-icon.warehouses {
+    background: linear-gradient(135deg, #714B67, #875A7B);
+}
+
+.stat-icon.deliveries {
+    background: linear-gradient(135deg, #F39C12, #F1C40F);
+}
+
+.stat-icon.partners {
+    background: linear-gradient(135deg, #3498DB, #5DADE2);
+}
+
+.stat-value {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+}
+
+/* Delivery Status Section */
+.delivery-status-section h6 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-bars .progress {
+    border-radius: 4px;
+}
+
+/* Top States Card */
+.top-states-card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.top-states-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.top-state-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #f1f1f1;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.top-state-item:hover {
+    background-color: #f8f9fa;
+}
+
+.dark-mode .top-state-item:hover {
+    background-color: #252545;
+}
+
+.top-state-item:last-child {
+    border-bottom: none;
+}
+
+.top-state-item .rank {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #714B67, #875A7B);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 15px;
+}
+
+.top-state-item:nth-child(1) .rank {
+    background: linear-gradient(135deg, #F1C40F, #F39C12);
+}
+
+.top-state-item:nth-child(2) .rank {
+    background: linear-gradient(135deg, #BDC3C7, #95A5A6);
+}
+
+.top-state-item:nth-child(3) .rank {
+    background: linear-gradient(135deg, #E67E22, #D35400);
+}
+
+.state-info {
+    flex: 1;
+}
+
+.state-name {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.dark-mode .state-name {
+    color: #e8e8e8;
+}
+
+.state-code {
+    font-size: 11px;
+    color: #95a5a6;
+}
+
+.state-count {
+    text-align: right;
+}
+
+.count-value {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: #714B67;
+}
+
+.count-label {
+    font-size: 10px;
+    color: #95a5a6;
+    text-transform: uppercase;
+}
+
+/* Region Chart */
+.region-chart {
+    padding: 10px 0;
+}
+
+.region-bar-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.region-label {
+    width: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.dark-mode .region-label {
+    color: #e8e8e8;
+}
+
+.region-bar-bg {
+    flex: 1;
+    height: 24px;
+    background: #ecf0f1;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 0 15px;
+}
+
+.region-bar-fill {
+    height: 100%;
+    border-radius: 12px;
+    transition: width 0.5s ease;
+}
+
+.region-value {
+    width: 40px;
+    text-align: right;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.dark-mode .region-value {
+    color: #e8e8e8;
+}
+
+/* Charts View */
+.charts-container {
+    background: transparent;
+}
+
+.chart-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.dark-mode .chart-card {
+    background: #1f1f38;
+}
+
+.chart-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.dark-mode .chart-title {
+    color: #e8e8e8;
+}
+
+.chart-wrapper {
+    height: 250px;
+    position: relative;
+}
+
+.chart-wrapper-wide {
+    height: 200px;
+}
+
+/* Activity Timeline */
+.activity-timeline {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.dark-mode .timeline-item {
+    border-bottom-color: #2d2d50;
+}
+
+.timeline-item:last-child {
+    border-bottom: none;
+}
+
+.timeline-marker {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.timeline-content {
+    flex: 1;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+    background: white;
+    border-bottom: 1px solid #eee;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+/* Keyboard Shortcuts Modal */
+.keyboard-shortcuts-help {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.shortcuts-modal {
+    background: white;
+    border-radius: 16px;
+    padding: 0;
+    width: 350px;
+    max-width: 90%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.dark-mode .shortcuts-modal {
+    background: #1f1f38;
+}
+
+.shortcuts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #714B67, #875A7B);
+    color: white;
+}
+
+.shortcuts-header h5 {
+    margin: 0;
+}
+
+.shortcuts-body {
+    padding: 20px;
+}
+
+.shortcut-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.dark-mode .shortcut-item {
+    border-bottom-color: #2d2d50;
+}
+
+.shortcut-item:last-child {
+    border-bottom: none;
+}
+
+.shortcut-item kbd {
+    background: linear-gradient(135deg, #714B67, #875A7B);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 15px;
+    min-width: 30px;
+    text-align: center;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    border: none;
+}
+
+.dark-mode .dropdown-menu {
+    background: #1f1f38;
+    border: 1px solid #4a4a6a;
+}
+
+.dark-mode .dropdown-item {
+    color: #e8e8e8;
+}
+
+.dark-mode .dropdown-item:hover {
+    background: #252545;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .kpi-card {
+        padding: 15px;
+    }
+
+    .kpi-value {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 992px) {
+    .kpi-card {
+        padding: 12px;
+    }
+
+    .kpi-value {
+        font-size: 22px;
+    }
+
+    .mexico-map-svg {
+        min-height: 350px;
+    }
+
+    .search-box {
+        width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .dashboard-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .mexico-map-svg {
+        min-height: 280px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .stat-box {
+        padding: 10px 5px;
+    }
+
+    .stat-value {
+        font-size: 18px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .kpi-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
+
+/* Sortable columns */
+.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.sortable:hover {
+    background-color: #f8f9fa;
+}
+
+.dark-mode .sortable:hover {
+    background-color: #252545;
+}
+
+.sortable i {
+    margin-left: 5px;
+    opacity: 0.5;
+}
+
+/* No data message */
+.no-data {
+    color: #95a5a6;
+}
+
+.no-data i {
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Quick Actions */
+.quick-actions h6 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Coordinates */
+.coordinates {
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.dark-mode .coordinates {
+    border-top-color: #2d2d50;
+}
+
+/* Table */
+.table thead th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #7f8c8d;
+    font-weight: 600;
+    border-bottom: 2px solid #eee;
+}
+
+.dark-mode .table thead th {
+    border-bottom-color: #2d2d50;
+}
+
+/* Button group */
+.btn-group .btn {
+    border-radius: 8px;
+}
+
+.btn-group .btn:first-child {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.btn-group .btn:last-child {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+/* Print Styles */
+@media print {
+    .dashboard-header .btn,
+    .dashboard-header .btn-group,
+    .dashboard-header .dropdown,
+    .dashboard-header .search-box,
+    .map-controls,
+    .quick-actions,
+    .keyboard-shortcuts-help {
+        display: none !important;
+    }
+
+    .ecuador-logistics-dashboard {
+        background: white !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+
+    .kpi-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+}

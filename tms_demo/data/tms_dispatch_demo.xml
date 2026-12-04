@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="employee_driver_demo" model="hr.employee">
+        <field name="name">María Zambrano - Chofer propia (Demo)</field>
+    </record>
+    <record id="driver_own_demo" model="tms.carrier.driver">
+        <field name="name">María Zambrano - Chofer propia (Demo)</field>
+        <field name="employee_id" ref="employee_driver_demo"/>
+        <field name="license_number">DEMO-LIC-PROP-001</field>
+        <field name="license_category">E</field>
+        <field name="license_expiry" eval="datetime.today() + relativedelta(years=2)"/>
+    </record>
+    <record id="fleet_vehicle_own_demo" model="fleet.vehicle">
+        <field name="model_id" ref="tms_carrier.fleet_model_demo"/>
+        <field name="license_plate">DEMO-FZT-01</field>
+    </record>
+
+    <record id="trip_scheduled_external_demo" model="tms.trip">
+        <field name="service_order_ids" eval="[(6, 0, [ref('tms_core.order_demo_scheduled')])]"/>
+        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="vehicle_id" ref="tms_carrier.fleet_vehicle_external_demo"/>
+        <field name="driver_id" ref="tms_carrier.carrier_driver_demo"/>
+        <field name="planned_departure" eval="datetime.now() + relativedelta(days=2)"/>
+        <field name="planned_arrival" eval="datetime.now() + relativedelta(days=3)"/>
+        <field name="origin_id" ref="tms_core.partner_demo_origin_guayaquil"/>
+        <field name="destination_id" ref="tms_core.partner_demo_destination_quito"/>
+        <field name="weight_capacity">12000</field>
+        <field name="volume_capacity">48</field>
+        <field name="state">assigned</field>
+    </record>
+    <record id="trip_scheduled_leg_demo" model="tms.trip.leg">
+        <field name="trip_id" ref="trip_scheduled_external_demo"/>
+        <field name="service_order_ids" eval="[(6, 0, [ref('tms_core.order_demo_scheduled')])]"/>
+        <field name="origin_id" ref="tms_core.partner_demo_origin_guayaquil"/>
+        <field name="destination_id" ref="tms_core.partner_demo_destination_quito"/>
+        <field name="planned_departure" eval="datetime.now() + relativedelta(days=2)"/>
+        <field name="planned_arrival" eval="datetime.now() + relativedelta(days=3)"/>
+    </record>
+    <record id="trip_scheduled_pickup_demo" model="tms.trip.stop">
+        <field name="trip_id" ref="trip_scheduled_external_demo"/>
+        <field name="stop_type">pickup</field>
+        <field name="partner_id" ref="tms_core.partner_demo_origin_guayaquil"/>
+    </record>
+    <record id="trip_scheduled_delivery_demo" model="tms.trip.stop">
+        <field name="trip_id" ref="trip_scheduled_external_demo"/>
+        <field name="sequence">20</field>
+        <field name="stop_type">delivery</field>
+        <field name="partner_id" ref="tms_core.partner_demo_destination_quito"/>
+    </record>
+    <record id="resource_assignment_external_demo" model="tms.resource.assignment">
+        <field name="trip_id" ref="trip_scheduled_external_demo"/>
+        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="vehicle_id" ref="tms_carrier.fleet_vehicle_external_demo"/>
+        <field name="driver_id" ref="tms_carrier.carrier_driver_demo"/>
+        <field name="state">validated</field>
+    </record>
+
+    <record id="trip_running_external_demo" model="tms.trip">
+        <field name="service_order_ids" eval="[(6, 0, [ref('tms_core.order_demo_running')])]"/>
+        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="vehicle_id" ref="tms_carrier.fleet_vehicle_external_demo"/>
+        <field name="driver_id" ref="tms_carrier.carrier_driver_demo"/>
+        <field name="planned_departure" eval="datetime.now() - relativedelta(hours=4)"/>
+        <field name="planned_arrival" eval="datetime.now() + relativedelta(hours=5)"/>
+        <field name="actual_departure" eval="datetime.now() - relativedelta(hours=3)"/>
+        <field name="origin_id" ref="tms_core.partner_demo_origin_guayaquil"/>
+        <field name="destination_id" ref="tms_core.partner_demo_destination_cuenca"/>
+        <field name="state">in_transit</field>
+    </record>
+
+    <record id="trip_completed_own_demo" model="tms.trip">
+        <field name="service_order_ids" eval="[(6, 0, [ref('tms_core.order_demo_completed')])]"/>
+        <field name="vehicle_id" ref="fleet_vehicle_own_demo"/>
+        <field name="driver_id" ref="driver_own_demo"/>
+        <field name="planned_departure" eval="datetime.now() - relativedelta(days=3)"/>
+        <field name="planned_arrival" eval="datetime.now() - relativedelta(days=2)"/>
+        <field name="actual_departure" eval="datetime.now() - relativedelta(days=3, hours=-1)"/>
+        <field name="actual_arrival" eval="datetime.now() - relativedelta(days=2, hours=1)"/>
+        <field name="origin_id" ref="tms_core.partner_demo_origin_guayaquil"/>
+        <field name="destination_id" ref="tms_core.partner_demo_destination_quito"/>
+        <field name="state">completed</field>
+    </record>
+    <record id="resource_assignment_own_demo" model="tms.resource.assignment">
+        <field name="trip_id" ref="trip_completed_own_demo"/>
+        <field name="vehicle_id" ref="fleet_vehicle_own_demo"/>
+        <field name="driver_id" ref="driver_own_demo"/>
+        <field name="state">validated</field>
+    </record>
+    <record id="dispatch_plan_demo" model="tms.dispatch.plan">
+        <field name="name">Plan de despacho demo</field>
+        <field name="plan_date" eval="datetime.today() + relativedelta(days=2)"/>
+        <field name="branch_id" ref="tms_core.branch_guayaquil"/>
+        <field name="trip_ids" eval="[(6, 0, [ref('trip_scheduled_external_demo')])]"/>
+        <field name="state">validated</field>
+    </record>
+</odoo>

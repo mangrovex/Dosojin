@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="freight_audit_demo" model="tms.freight.audit">
+        <field name="service_order_id" ref="tms_core.order_demo_scheduled"/>
+        <field name="trip_id" ref="tms_dispatch.trip_scheduled_external_demo"/>
+        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="quote_option_id" ref="tms_pricing.quote_option_demo"/>
+        <field name="contractual_amount">1080</field>
+        <field name="approved_amount">1080</field>
+        <field name="executed_amount">1080</field>
+        <field name="invoiced_amount">1080</field>
+        <field name="tolerance_amount">25</field>
+        <field name="state">approved</field>
+        <field name="approved_by_id" ref="base.user_admin"/>
+        <field name="approved_at" eval="datetime.now()"/>
+    </record>
+    <record id="freight_audit_line_base_demo" model="tms.freight.audit.line">
+        <field name="audit_id" ref="freight_audit_demo"/>
+        <field name="concept">Flete contratado demo</field>
+        <field name="contractual_amount">1080</field>
+        <field name="approved_amount">1080</field>
+        <field name="invoiced_amount">1080</field>
+        <field name="authorized" eval="True"/>
+    </record>
+    <record id="freight_discrepancy_resolved_demo" model="tms.freight.discrepancy">
+        <field name="audit_id" ref="freight_audit_demo"/>
+        <field name="discrepancy_type">unsupported_waiting</field>
+        <field name="description">Espera reportada y aclarada durante la revisión demo.</field>
+        <field name="difference_amount">25</field>
+        <field name="material" eval="False"/>
+        <field name="state">resolved</field>
+        <field name="resolution">Se aceptó la evidencia operativa de demostración.</field>
+    </record>
+</odoo>

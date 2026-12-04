@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tms_document_reception_wizard_form" model="ir.ui.view">
+        <field name="name">tms.document.reception.wizard.form</field>
+        <field name="model">tms.document.reception.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Registrar documento recibido">
+                <sheet>
+                    <group>
+                        <field name="document_id"/>
+                        <field name="carrier_service_order_id"/>
+                        <field name="attachment_id"/>
+                        <field name="document_type"/>
+                        <field name="external_reference"/>
+                        <field name="reception_result" widget="radio"/>
+                        <field name="reception_notes"
+                               required="reception_result == 'rejected'"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" type="object"
+                            string="Registrar documento" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tms_carrier_service_document_reception_list" model="ir.ui.view">
+        <field name="name">tms.carrier.service.document.reception.list</field>
+        <field name="model">tms.carrier.service.document</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="carrier_service_order_id"/>
+                <field name="provider_id"/>
+                <field name="attachment_id"/>
+                <field name="sent_at"/>
+                <field name="document_type"/>
+                <field name="reception_result" widget="badge"/>
+                <field name="received_at"/>
+                <field name="received_by_id"/>
+                <field name="state" widget="badge"/>
+                <button name="action_open_reception_wizard" type="object"
+                        string="Registrar" class="btn-primary"
+                        invisible="state != 'sent'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tms_carrier_service_document_reception_form" model="ir.ui.view">
+        <field name="name">tms.carrier.service.document.reception.form</field>
+        <field name="model">tms.carrier.service.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_reception_wizard" type="object"
+                            string="Registrar documento" class="btn-primary"
+                            invisible="state != 'sent'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="sent,registered,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="carrier_service_order_id"/>
+                            <field name="provider_id"/>
+                            <field name="attachment_id"/>
+                            <field name="sent_at"/>
+                            <field name="sent_by_id"/>
+                        </group>
+                        <group>
+                            <field name="document_type"/>
+                            <field name="external_reference"/>
+                            <field name="reception_result" widget="badge"/>
+                            <field name="received_at"/>
+                            <field name="received_by_id"/>
+                        </group>
+                    </group>
+                    <field name="reception_notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tms_carrier_service_order_document_reception" model="ir.ui.view">
+        <field name="name">tms.carrier.service.order.document.reception</field>
+        <field name="model">tms.carrier.service.order</field>
+        <field name="inherit_id" ref="tms_carrier.view_tms_carrier_service_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='provider_documents']/group" position="after">
+                <group>
+                    <field name="document_reception_state" widget="badge"/>
+                    <field name="registered_document_count"/>
+                    <field name="rejected_document_count"/>
+                    <field name="document_reception_completed_at"/>
+                    <field name="document_reception_completed_by_id"/>
+                </group>
+                <div class="d-flex gap-2">
+                    <button name="action_mark_document_reception_incomplete"
+                            type="object" string="Marcar incompleta"
+                            class="btn-secondary"
+                            invisible="document_reception_state not in ('pending', 'incomplete')"/>
+                    <button name="action_mark_document_reception_complete"
+                            type="object" string="Marcar completa"
+                            class="btn-primary"
+                            invisible="document_reception_state not in ('pending', 'incomplete')"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_tms_documents_to_register" model="ir.actions.act_window">
+        <field name="name">Documentos por registrar</field>
+        <field name="res_model">tms.carrier.service.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="views" eval="[
+            (ref('view_tms_carrier_service_document_reception_list'), 'list'),
+            (ref('view_tms_carrier_service_document_reception_form'), 'form')
+        ]"/>
+        <field name="domain">[('state', '=', 'sent')]</field>
+    </record>
+
+    <record id="action_tms_services_document_reception" model="ir.actions.act_window">
+        <field name="name">Validación documental por servicio</field>
+        <field name="res_model">tms.carrier.service.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('document_reception_state', 'in', ('pending', 'incomplete'))]</field>
+    </record>
+
+    <menuitem id="menu_tms_documents_to_register"
+              name="Documentos por registrar"
+              parent="tms_carrier.menu_carrier_documents"
+              action="action_tms_documents_to_register"
+              sequence="23"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_operations,tms_core.tms_group_planner,tms_core.tms_group_manager"/>
+    <menuitem id="menu_tms_services_document_reception"
+              name="Validación documental"
+              parent="tms_carrier.menu_carrier_documents"
+              action="action_tms_services_document_reception"
+              sequence="24"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_operations,tms_core.tms_group_planner,tms_core.tms_group_manager"/>
+</odoo>

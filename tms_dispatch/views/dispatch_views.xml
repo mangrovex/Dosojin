@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_trip_list" model="ir.ui.view">
+        <field name="name">tms.trip.list</field>
+        <field name="model">tms.trip</field>
+        <field name="arch" type="xml"><list default_order="planned_departure desc, id desc"><field
+                name="name" string="Viaje"/><field name="service_order_ids" widget="many2many_tags"
+                                                   optional="show"/><field name="origin_id"
+                                                                           string="Origen"/><field
+                name="destination_id" string="Destino"/><field name="planned_departure"
+                                                               string="Salida planificada"/><field
+                name="planned_arrival" string="Llegada planificada" optional="show"/><field
+                name="resource_source" widget="badge" optional="show"/><field name="carrier_id"
+                                                                              string="Transportista"
+                                                                              optional="show"/><field
+                name="vehicle_id" string="Vehículo"/><field name="trailer_id" string="Tráiler"
+                                                            optional="hide"/><field name="driver_id"
+                                                                                    string="Conductor"/><field
+                name="weight_used" string="Peso usado" optional="hide"/><field
+                name="weight_capacity" string="Capacidad de peso" optional="hide"/><field
+                name="volume_used" string="Volumen usado" optional="hide"/><field
+                name="volume_capacity" string="Capacidad de volumen" optional="hide"/><field
+                name="state" string="Estado" widget="badge"/></list></field>
+    </record>
+    <record id="view_trip_form" model="ir.ui.view">
+        <field name="name">tms.trip.form</field>
+        <field name="model">tms.trip</field>
+        <field name="arch" type="xml"><form><header><button name="action_plan" type="object"
+                                                            string="Planificar" class="btn-primary"
+                                                            invisible="state != 'draft'"/><button
+                name="action_assign" type="object" string="Asignar"
+                invisible="state != 'planned'"/><button name="action_ready" type="object"
+                                                        string="Listo"
+                                                        invisible="state != 'assigned'"/><button
+                name="action_dispatch" type="object" string="Despachar" class="btn-primary"
+                invisible="state != 'ready'"/><button name="action_start_transit" type="object"
+                                                      string="Iniciar"
+                                                      invisible="state != 'dispatched'"/><button
+                name="action_arrive" type="object" string="Arribar"
+                invisible="state != 'in_transit'"/><button name="action_complete" type="object"
+                                                           string="Completar" class="btn-success"
+                                                           invisible="state != 'arrived'"/><field
+                name="state" widget="statusbar"/></header><sheet><div class="oe_title"><h1><field
+                name="name"/></h1></div><group><group><field name="service_order_ids"
+                                                             widget="many2many_tags"/><field
+                name="resource_source" readonly="1"/><field name="carrier_id"/><field
+                name="vehicle_id"/><field name="trailer_id"/><field
+                name="driver_id"/></group><group><field name="origin_id"/><field
+                name="destination_id"/><field name="planned_departure"/><field
+                name="planned_arrival"/><field name="distance_planned"/><field
+                name="empty_km"/></group></group><group><field name="weight_capacity"/><field
+                name="weight_used"/><field name="volume_capacity"/><field name="volume_used"/><field
+                name="overcapacity_approved"/></group><notebook><page name="legs"
+                                                                      string="Tramos"><field
+                name="leg_ids"><list editable="bottom"><field name="sequence"
+                                                              widget="handle"/><field
+                name="origin_id"/><field name="destination_id"/><field
+                name="planned_departure"/><field name="planned_arrival"/><field
+                name="distance"/><field name="state"/></list></field></page><page name="stops"
+                                                                                  string="Paradas"><field
+                name="stop_ids"><list editable="bottom"><field name="sequence"
+                                                               widget="handle"/><field
+                name="stop_type"/><field name="partner_id"/><field name="window_start"/><field
+                name="window_end"/><field name="state"/></list></field></page><page name="loads"
+                                                                                    string="Cargas"><field
+                name="load_ids"><list editable="bottom"><field
+                name="name"/></list></field></page></notebook></sheet><chatter/></form></field>
+    </record>
+    <record id="action_trips" model="ir.actions.act_window">
+        <field name="name">Viajes</field>
+        <field name="res_model">tms.trip</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_dock_list" model="ir.ui.view">
+        <field name="name">tms.dock.list</field>
+        <field name="model">tms.dock</field>
+        <field name="arch" type="xml"><list><field name="name"/><field name="facility_id"/><field
+                name="dock_type"/><field name="capacity"/><field name="active"/></list></field>
+    </record>
+    <record id="view_dock_appointment_list" model="ir.ui.view">
+        <field name="name">tms.dock.appointment.list</field>
+        <field name="model">tms.dock.appointment</field>
+        <field name="arch" type="xml"><list><field name="name"/><field name="facility_id"/><field
+                name="dock_id"/><field name="trip_id"/><field name="appointment_type"/><field
+                name="scheduled_start"/><field name="scheduled_end"/><field name="state"
+                                                                            widget="badge"/></list></field>
+    </record>
+    <record id="view_dock_appointment_form" model="ir.ui.view">
+        <field name="name">tms.dock.appointment.form</field>
+        <field name="model">tms.dock.appointment</field>
+        <field name="arch" type="xml"><form><header><button name="action_confirm" type="object"
+                                                            string="Confirmar" class="btn-primary"
+                                                            invisible="state != 'draft'"/><button
+                name="action_check_in" type="object" string="Registrar ingreso"
+                invisible="state != 'confirmed'"/><button name="action_assign_dock" type="object"
+                                                          string="Pasar a muelle"
+                                                          invisible="state != 'checked_in'"/><button
+                name="action_complete" type="object" string="Completar" class="btn-success"
+                invisible="state != 'at_dock'"/><field name="state"
+                                                       widget="statusbar"/></header><sheet><div
+                class="oe_title"><h1><field name="name"/></h1></div><group><group><field
+                name="dock_id"/><field name="facility_id" readonly="1"/><field
+                name="trip_id"/><field name="stop_id"
+                                       domain="[('trip_id', '=', trip_id)]"/></group><group><field
+                name="appointment_type"/><field name="scheduled_start"/><field
+                name="scheduled_end"/><field name="actual_start"/><field
+                name="actual_end"/></group></group><field
+                name="notes"/></sheet><chatter/></form></field>
+    </record>
+    <record id="view_dock_appointment_calendar" model="ir.ui.view">
+        <field name="name">tms.dock.appointment.calendar</field>
+        <field name="model">tms.dock.appointment</field>
+        <field name="arch" type="xml"><calendar string="Agenda de muelles"
+                                                date_start="scheduled_start"
+                                                date_stop="scheduled_end" color="dock_id"><field
+                name="name"/><field name="dock_id"/><field name="trip_id"/><field
+                name="state"/></calendar></field>
+    </record>
+    <record id="view_yard_visit_list" model="ir.ui.view">
+        <field name="name">tms.yard.visit.list</field>
+        <field name="model">tms.yard.visit</field>
+        <field name="arch" type="xml"><list><field name="appointment_id"/><field
+                name="facility_id"/><field name="vehicle_id"/><field name="yard_location"/><field
+                name="check_in"/><field name="dwell_minutes"/><field name="state"
+                                                                     widget="badge"/></list></field>
+    </record>
+    <record id="view_yard_visit_form" model="ir.ui.view">
+        <field name="name">tms.yard.visit.form</field>
+        <field name="model">tms.yard.visit</field>
+        <field name="arch" type="xml"><form><header><button name="action_dock" type="object"
+                                                            string="Enviar a muelle"
+                                                            class="btn-primary"
+                                                            invisible="state != 'in_yard'"/><button
+                name="action_depart" type="object" string="Registrar salida" class="btn-success"
+                invisible="state != 'at_dock'"/><field name="state"
+                                                       widget="statusbar"/></header><sheet><group><group><field
+                name="appointment_id"/><field name="trip_id"/><field name="facility_id"/><field
+                name="yard_location"/></group><group><field name="vehicle_id"/><field
+                name="trailer_id"/><field name="driver_id"/><field name="check_in"/><field
+                name="docked_at"/><field name="check_out"/><field
+                name="dwell_minutes"/></group></group></sheet><chatter/></form></field>
+    </record>
+    <record id="action_docks" model="ir.actions.act_window">
+        <field name="name">Muelles</field>
+        <field name="res_model">tms.dock</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_dock_appointments" model="ir.actions.act_window">
+        <field name="name">Citas de muelle</field>
+        <field name="res_model">tms.dock.appointment</field>
+        <field name="view_mode">list,form,calendar</field>
+    </record>
+    <record id="action_yard_visits" model="ir.actions.act_window">
+        <field name="name">Patio</field>
+        <field name="res_model">tms.yard.visit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_dispatch" name="Planificación y despacho" parent="tms_core.menu_tms_root"
+              sequence="40"
+              groups="tms_core.tms_group_commercial,tms_core.tms_group_operations,tms_core.tms_group_planner,tms_core.tms_group_dispatcher,tms_core.tms_group_manager"/>
+    <menuitem id="menu_dispatch_planning" name="Programación de viajes"
+              parent="menu_dispatch" sequence="10"/>
+    <menuitem id="menu_dispatch_yard" name="Patio y muelles"
+              parent="menu_dispatch" sequence="20"/>
+    <menuitem id="menu_dispatch_documents" name="Documentos operativos"
+              parent="menu_dispatch" sequence="30"/>
+    <menuitem id="menu_trips" name="Viajes" parent="menu_dispatch_planning" action="action_trips" sequence="10"/>
+    <menuitem id="menu_dock_appointments" name="Citas de muelle" parent="menu_dispatch_yard"
+              action="action_dock_appointments" sequence="10"/>
+    <menuitem id="menu_yard_visits" name="Control de patio" parent="menu_dispatch_yard"
+              action="action_yard_visits" sequence="20"/>
+    <menuitem id="menu_docks" name="Muelles" parent="menu_dispatch_yard" action="action_docks"
+              sequence="90" groups="tms_core.tms_group_manager"/>
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tms_rate_card_import_wizard_form" model="ir.ui.view">
+        <field name="name">tms.rate.card.import.wizard.form</field>
+        <field name="model">tms.rate.card.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Importar tarifas">
+                <sheet>
+                    <group>
+                        <field name="xlsx_file" filename="filename"/>
+                        <field name="filename"/>
+                        <field name="replace_existing_rules"/>
+                        <field name="import_as_master_catalog"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_import" type="object" string="Importar"
+                            class="btn-primary"/>
+                    <button special="cancel" string="Cancelar" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tms_rate_card_import_wizard" model="ir.actions.act_window">
+        <field name="name">Importar tarifario</field>
+        <field name="res_model">tms.rate.card.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_tms_rate_card_import" name="Importar tarifario"
+              parent="menu_pricing_configuration" action="action_tms_rate_card_import_wizard"
+              sequence="20" groups="tms_core.tms_group_pricing,tms_core.tms_group_manager"/>
+</odoo>

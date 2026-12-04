@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Main Menu -->
+    <menuitem id="menu_ecuador_logistics_root"
+              name="Ecuador Logistics"
+              web_icon="mgv_ecuador_logistics_map,static/description/icon.png"
+              sequence="45"/>
+
+    <!-- Dashboard Menu -->
+    <menuitem id="menu_logistics_dashboard"
+              name="Logistics Map"
+              parent="menu_ecuador_logistics_root"
+              action="action_ecuador_logistics_dashboard"
+              sequence="1"/>
+
+    <!-- Deliveries Submenu -->
+    <menuitem id="menu_logistics_deliveries"
+              name="Deliveries"
+              parent="menu_ecuador_logistics_root"
+              sequence="10"/>
+
+    <menuitem id="menu_deliveries_by_state"
+              name="Deliveries by Province"
+              parent="menu_logistics_deliveries"
+              action="action_picking_by_state"
+              sequence="1"/>
+
+    <!-- Configuration Submenu -->
+    <menuitem id="menu_logistics_config"
+              name="Configuration"
+              parent="menu_ecuador_logistics_root"
+              sequence="100"
+              groups="stock.group_stock_manager"/>
+
+    <menuitem id="menu_ecuador_provinces"
+              name="Ecuadorian Provinces"
+              parent="menu_logistics_config"
+              action="action_ecuador_province"
+              sequence="1"/>
+
+</odoo>

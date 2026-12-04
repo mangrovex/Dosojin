@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_carrier_profile_company" model="ir.rule">
+        <field name="name">Carrier profile company</field>
+        <field name="model_id" ref="model_tms_carrier_profile"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_tender_company" model="ir.rule">
+        <field name="name">Tender company</field>
+        <field name="model_id" ref="model_tms_tender"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_carrier_document_company" model="ir.rule">
+        <field name="name">Carrier document company</field>
+        <field name="model_id" ref="model_tms_carrier_document"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_carrier_vehicle_company" model="ir.rule">
+        <field name="name">Carrier vehicle company</field>
+        <field name="model_id" ref="model_tms_carrier_vehicle"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_carrier_driver_company" model="ir.rule">
+        <field name="name">Carrier driver company</field>
+        <field name="model_id" ref="model_tms_carrier_driver"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_carrier_rating_company" model="ir.rule">
+        <field name="name">Carrier rating company</field>
+        <field name="model_id" ref="model_tms_carrier_rating"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_tender_offer_company" model="ir.rule">
+        <field name="name">Tender offer company</field>
+        <field name="model_id" ref="model_tms_tender_offer"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_carrier_service_order_company" model="ir.rule">
+        <field name="name">Carrier service order company</field>
+        <field name="model_id" ref="model_tms_carrier_service_order"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_carrier_service_order_commercial_account" model="ir.rule">
+        <field name="name">Carrier service order commercial account</field>
+        <field name="model_id" ref="model_tms_carrier_service_order"/>
+        <field name="groups" eval="[(4, ref('tms_core.tms_group_commercial'))]"/>
+        <field name="domain_force">[('service_order_id.account_manager_id', '=', user.id)]</field>
+    </record>
+    <record id="rule_carrier_resource_assignment_company" model="ir.rule">
+        <field name="name">Carrier resource assignment company</field>
+        <field name="model_id" ref="model_tms_carrier_resource_assignment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_carrier_resource_assignment_commercial_account" model="ir.rule">
+        <field name="name">Carrier resource assignment commercial account</field>
+        <field name="model_id" ref="model_tms_carrier_resource_assignment"/>
+        <field name="groups" eval="[(4, ref('tms_core.tms_group_commercial'))]"/>
+        <field name="domain_force">[
+            ('carrier_service_order_id.service_order_id.account_manager_id', '=', user.id)]</field>
+    </record>
+    <record id="rule_carrier_service_document_company" model="ir.rule">
+        <field name="name">Carrier service document company</field>
+        <field name="model_id" ref="model_tms_carrier_service_document"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_carrier_service_document_commercial_account" model="ir.rule">
+        <field name="name">Carrier service document commercial account</field>
+        <field name="model_id" ref="model_tms_carrier_service_document"/>
+        <field name="groups" eval="[(4, ref('tms_core.tms_group_commercial'))]"/>
+        <field name="domain_force">[
+            ('carrier_service_order_id.service_order_id.account_manager_id', '=', user.id)]</field>
+    </record>
+</odoo>

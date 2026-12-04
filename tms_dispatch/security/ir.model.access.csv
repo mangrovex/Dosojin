@@ -1,0 +1,25 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_trip_planner,Trip planner,model_tms_trip,tms_core.tms_group_planner,1,1,1,0
+access_trip_dispatcher,Trip dispatcher,model_tms_trip,tms_core.tms_group_dispatcher,1,1,0,0
+access_trip_leg_planner,Trip leg planner,model_tms_trip_leg,tms_core.tms_group_planner,1,1,1,1
+access_trip_stop_planner,Trip stop planner,model_tms_trip_stop,tms_core.tms_group_planner,1,1,1,1
+access_load_planner,Load planner,model_tms_load,tms_core.tms_group_planner,1,1,1,1
+access_load_line_planner,Load line planner,model_tms_load_line,tms_core.tms_group_planner,1,1,1,1
+access_resource_assignment_planner,Resource assignment planner,model_tms_resource_assignment,tms_core.tms_group_planner,1,1,1,0
+access_vehicle_availability_planner,Vehicle availability planner,model_tms_vehicle_availability,tms_core.tms_group_planner,1,1,1,1
+access_driver_availability_planner,Driver availability planner,model_tms_driver_availability,tms_core.tms_group_planner,1,1,1,1
+access_dispatch_plan_dispatcher,Dispatch plan dispatcher,model_tms_dispatch_plan,tms_core.tms_group_dispatcher,1,1,1,0
+access_trip_commercial,Trip commercial read,model_tms_trip,tms_core.tms_group_commercial,1,0,0,0
+access_trip_operations,Trip operations read,model_tms_trip,tms_core.tms_group_operations,1,0,0,0
+access_operational_assignment_commercial,Operational assignment commercial read,model_tms_resource_assignment,tms_core.tms_group_commercial,1,0,0,0
+access_operational_assignment_operations,Operational assignment operations read,model_tms_resource_assignment,tms_core.tms_group_operations,1,0,0,0
+access_transport_guide_commercial,Transport guide commercial,model_tms_transport_guide,tms_core.tms_group_commercial,1,0,0,0
+access_transport_guide_operations,Transport guide operations,model_tms_transport_guide,tms_core.tms_group_operations,1,0,0,0
+access_transport_guide_planner,Transport guide planner,model_tms_transport_guide,tms_core.tms_group_planner,1,1,1,0
+access_transport_guide_manager,Transport guide manager,model_tms_transport_guide,tms_core.tms_group_manager,1,1,1,1
+access_dock_dispatcher,Dock dispatcher,model_tms_dock,tms_core.tms_group_dispatcher,1,1,1,0
+access_dock_manager,Dock manager,model_tms_dock,tms_core.tms_group_manager,1,1,1,1
+access_dock_appointment_dispatcher,Dock appointment dispatcher,model_tms_dock_appointment,tms_core.tms_group_dispatcher,1,1,1,0
+access_dock_appointment_operations,Dock appointment operations,model_tms_dock_appointment,tms_core.tms_group_operations,1,1,1,0
+access_yard_visit_operations,Yard visit operations,model_tms_yard_visit,tms_core.tms_group_operations,1,1,1,0
+access_yard_visit_manager,Yard visit manager,model_tms_yard_visit,tms_core.tms_group_manager,1,1,1,1

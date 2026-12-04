@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tms_core.order_demo_running" model="sale.order">
+        <field name="tracking_eta" eval="datetime.now() + relativedelta(hours=7)"/>
+    </record>
+</odoo>
