@@ -1,0 +1,82 @@
+name: SRI guide XSD on Odoo 20
+
+on:
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo_ci
+          POSTGRES_PASSWORD: odoo_ci
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U odoo_ci -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - name: Check Enterprise access configuration
+        env:
+          ENTERPRISE_TOKEN: ${{ secrets.ODOO_ENTERPRISE_TOKEN }}
+        run: |
+          if [[ -z "$ENTERPRISE_TOKEN" ]]; then
+            echo "::error::Set the ODOO_ENTERPRISE_TOKEN repository secret with read access to odoo/enterprise."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v6
+        with:
+          path: dosojin
+          persist-credentials: false
+
+      - uses: actions/checkout@v6
+        with:
+          repository: odoo/odoo
+          ref: ee65faf7a4cb31c2cbfbf995bdeb7896d56fa528
+          path: odoo
+          persist-credentials: false
+
+      - uses: actions/checkout@v6
+        with:
+          repository: odoo/enterprise
+          ref: 3f870fb4a6f5a66848519a3545f8e10a92302297
+          token: ${{ secrets.ODOO_ENTERPRISE_TOKEN }}
+          path: enterprise
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Odoo dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libldap2-dev libsasl2-dev libpq-dev
+          python -m pip install -r odoo/requirements.txt
+
+      - name: Validate both signed guides
+        env:
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+        run: |
+          set -o pipefail
+          python odoo/odoo-bin -c /dev/null \
+            --addons-path=odoo/addons,enterprise,dosojin \
+            --db_host=127.0.0.1 --db_port="$PGPORT" \
+            --db_user=odoo_ci --db_password=odoo_ci \
+            --data-dir="$RUNNER_TEMP/odoo-data" \
+            -d "dosojin_xsd_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}" \
+            --without-demo=all --http-interface=127.0.0.1 --max-cron-threads=0 \
+            -i l10n_ec_transport --stop-after-init \
+            --test-tags='/l10n_ec_transport:TestTransportDeliveryGuide.test_signed_guides_match_official_sri_xsd' \
+            2>&1 | tee "$RUNNER_TEMP/sri-xsd.log"
+          grep -Eq '0 failed, 0 error\(s\) of [1-9][0-9]* tests' "$RUNNER_TEMP/sri-xsd.log"

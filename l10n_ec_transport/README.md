@@ -12,3 +12,13 @@ del SRI antes de emitir. Si el SRI deja el documento pendiente, la acción
 de emisión vuelve a consultar la misma clave de acceso.
 
 Operaciones puede marcar el viaje como sujeto a guía, crearla, completar sus datos legales, firmarla y obtener su autorización antes del despacho.
+
+## Prueba XSD en GitHub Actions
+
+Cada push a `develop` ejecuta la prueba de las dos guías firmadas en Odoo 20.
+El workflow crea un servicio PostgreSQL desechable, instala este addon y
+valida los XML localmente. La prueba bloquea las llamadas al SRI.
+
+Configure `ODOO_ENTERPRISE_TOKEN` como secreto de Actions del repositorio
+con acceso de lectura a `odoo/enterprise`. Los dos repositorios de Odoo se
+cargan en las revisiones indicadas en el workflow.
