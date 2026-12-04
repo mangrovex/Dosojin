@@ -107,6 +107,34 @@ class TestTransportDeliveryGuide(TransactionCase):
         self.assertEqual(guide.order_id.delivery_guide_state, "authorized")
         self.assertEqual(etree.fromstring(bytes(guide.xml_content)).findtext("estado"), "AUTORIZADO")
 
+    def test_signed_guides_match_official_sri_xsd(self):
+        parser = etree.XMLParser(no_network=True, resolve_entities=False)
+        with file_open("l10n_ec_transport/tests/fixtures/GuiaRemision_V1.1.0.xsd", "rb") as fixture:
+            schema = etree.XMLSchema(etree.parse(fixture, parser))
+
+        self.env.company.l10n_ec_edi_certificate_id = self.certificate
+        edi_model = type(self.env["account.edi.format"])
+        with patch.object(
+            edi_model,
+            "_l10n_ec_get_client_service_response_new",
+            side_effect=AssertionError("The XSD test must never contact the SRI"),
+        ) as soap:
+            for quantity, expected in ((5, "5.000000"), (0.000001, "0.000001")):
+                with self.subTest(quantity=quantity):
+                    guide = self._make_guide()
+                    guide.line_ids.quantity = quantity
+                    guide.departure_address = "Port access\nGate 1"
+                    guide.action_sign()
+
+                    self.assertEqual(guide.state, "signed")
+                    xml = etree.fromstring(bytes(guide.xml_content), parser)
+                    schema.assertValid(xml)
+                    self.assertEqual(xml.get("version"), "1.1.0")
+                    self.assertEqual(xml.findtext(".//cantidad"), expected)
+                    signature = xml.findtext(".//{http://www.w3.org/2000/09/xmldsig#}SignatureValue")
+                    self.assertTrue(signature and signature.strip())
+            soap.assert_not_called()
+
     def test_pending_authorization_retries_without_resending(self):
         guide = self._make_guide()
         guide.company_id.l10n_ec_edi_certificate_id = self.certificate
