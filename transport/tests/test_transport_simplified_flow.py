@@ -1,4 +1,7 @@
-from odoo import Command
+from ast import literal_eval
+from datetime import timedelta
+
+from odoo import Command, fields
 from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase, new_test_user
 
@@ -14,13 +17,13 @@ class TestTransportSimplifiedFlow(TransactionCase):
         cls.service = cls.env["product.product"].create({
             "name": "Transport test service", "type": "service",
         })
-        Location = cls.env["transport.location"]
+        Location = cls.env["tms.location"]
         cls.origin = Location.create({"name": "Port of Guayaquil", "location_type": "port"})
         cls.destination = Location.create({"name": "Customer delivery yard", "location_type": "delivery"})
         cls.alternate_origin = Location.create({"name": "Alternative terminal", "location_type": "terminal"})
 
     def _new_order(self):
-        return self.env["transport.order"].create({
+        return self.env["tms.order"].create({
             "customer_id": self.customer.id,
             "operation_kind": "import",
             "transport_mode": "fcl",
@@ -34,10 +37,56 @@ class TestTransportSimplifiedFlow(TransactionCase):
 
     def test_direct_request_does_not_depend_on_sale_or_stock(self):
         order = self._new_order()
+        self.assertEqual(order._name, "tms.order")
+        self.assertEqual(order.service_line_ids._name, "tms.order.service")
+        self.assertNotIn("transport.order", self.env)
+        self.assertNotIn("transport.order.service", self.env)
         self.assertEqual(order.operation_origin, "direct")
         self.assertFalse(getattr(order, "sale_line_id", False))
         order.action_plan()
         self.assertEqual(order.state, "planned")
+
+    def test_document_requirements_use_one_catalog(self):
+        order = self._new_order()
+        document_type = self.env["tms.document.type"].create({
+            "name": "Gate pass", "code": "shared_catalog_gate_pass",
+        })
+        requirement = self.env["tms.document.requirement"].create({
+            "name": "Gate pass before dispatch",
+            "document_type_id": document_type.id,
+            "operation_kind": "import",
+            "blocking_stage": "dispatch",
+        })
+        self.assertNotIn("transport.document.requirement", self.env)
+        self.assertIn(requirement, order._missing_document_requirements("dispatch"))
+        self.assertNotIn(requirement, order._missing_document_requirements("ready"))
+        if "tms.document.checklist" in self.env:
+            field = self.env["tms.document.checklist"]._fields["requirement_id"]
+            self.assertEqual(field.comodel_name, requirement._name)
+
+    def test_execution_uses_shared_tms_catalogs(self):
+        for suffix in ("event", "incident"):
+            field = self.env[f"transport.{suffix}"]._fields[f"{suffix}_type_id"]
+            self.assertEqual(field.comodel_name, f"tms.{suffix}.type")
+            self.assertNotIn(f"transport.{suffix}.type", self.env)
+            if f"tms.{suffix}" in self.env:
+                historical = self.env[f"tms.{suffix}"]._fields[f"{suffix}_type_id"]
+                self.assertEqual(historical.comodel_name, field.comodel_name)
+
+        company = self.env.company
+        other_company = self.env["res.company"].create({"name": "Other catalog company"})
+        operator = new_test_user(
+            self.env, login="transport_catalog_operator",
+            groups="transport.group_transport_operations", company_id=company.id,
+        )
+        event_type = self.env["tms.event.type"]
+        shared, own, other = event_type.create([
+            {"name": "Shared arrival", "code": "catalog_arrival", "company_id": False},
+            {"name": "Company arrival", "code": "catalog_arrival", "company_id": company.id},
+            {"name": "Other arrival", "code": "catalog_arrival", "company_id": other_company.id},
+        ])
+        visible = event_type.with_user(operator).search([("id", "in", (shared | own | other).ids)])
+        self.assertEqual(set(visible.ids), {shared.id, own.id})
 
     def test_operational_access_is_scoped_by_role_and_company(self):
         order = self._new_order()
@@ -69,7 +118,26 @@ class TestTransportSimplifiedFlow(TransactionCase):
 
         self.assertEqual(order.state, "planned")
         self.assertEqual(len(order.trip_ids), 1)
+        self.assertEqual(order.trip_ids._name, "tms.trip")
+        self.assertNotIn("transport.trip", self.env)
         self.assertEqual(order.trip_ids.stop_ids.sorted("sequence").mapped("location_id"), self.origin | self.destination)
+
+    def test_shared_trip_registry_keeps_board_scoped_to_operational_orders(self):
+        self.assertNotIn("transport.trip", self.env)
+        order = self._new_order()
+        order.action_plan()
+        trip_model = self.env["tms.trip"]
+        board_domain = literal_eval(self.env.ref("transport.transport_trip_dispatch_board_action").domain)
+        self.assertIn(order.trip_ids, trip_model.search(board_domain))
+        if "service_order_ids" in trip_model._fields:
+            historical = trip_model.create({
+                "origin_id": self.customer.id, "destination_id": self.customer.id,
+                "planned_departure": order.trip_ids.planned_start,
+                "planned_arrival": order.trip_ids.planned_start + timedelta(hours=1),
+            })
+            self.assertTrue(historical.is_legacy_trip)
+            self.assertEqual(historical.planned_start, historical.planned_departure)
+            self.assertNotIn(historical, trip_model.search(board_domain))
 
     def test_route_change_only_updates_unexecuted_endpoints(self):
         order = self._new_order()
@@ -79,7 +147,7 @@ class TestTransportSimplifiedFlow(TransactionCase):
         self.assertEqual(order.trip_ids.stop_ids.sorted("sequence")[:1].location_id, self.alternate_origin)
 
     def test_legacy_partner_endpoints_are_materialized_as_locations(self):
-        order = self.env["transport.order"].create({
+        order = self.env["tms.order"].create({
             "customer_id": self.customer.id,
             "origin_partner_id": self.customer.id,
             "destination_partner_id": self.customer.id,
@@ -97,6 +165,47 @@ class TestTransportSimplifiedFlow(TransactionCase):
         self.assertEqual(order.trip_ids, first_trip)
         self.assertEqual(len(order.stop_ids), 2)
         self.assertEqual(action["res_id"], first_trip.id)
+
+    def test_board_distinguishes_delivery_performance_from_pod_closure(self):
+        for offset, expected in ((-1, "late"), (1, "on_time")):
+            with self.subTest(performance=expected):
+                now = fields.Datetime.now()
+                driver = self.env["res.partner"].search([("vat", "!=", False)], limit=1)
+                order = self._new_order()
+                order.write({
+                    "execution_mode": "subcontracted", "carrier_id": self.customer.id,
+                    "external_driver_id": (driver or self.customer).id,
+                    "external_vehicle_plate": "ABC-1234",
+                    "planned_start": now - timedelta(hours=2),
+                    "planned_end": now + timedelta(hours=offset),
+                })
+                if not order.external_driver_id.vat:
+                    order.external_driver_id.with_context(no_vat_validation=True).vat = "DRIVER-TEST-ID"
+                order.action_plan()
+                trip = order.trip_ids
+                trip.action_assign()
+                trip.action_start_execution()
+                trip.action_deliver()
+
+                self.assertTrue(trip.actual_delivery_at)
+                self.assertEqual(trip.delivery_performance, expected)
+                self.assertEqual(trip.pending_pod_count, 1)
+                self.assertFalse(trip.actual_end)
+                with self.assertRaises(ValidationError):
+                    trip.action_complete()
+
+                evidence = self.env["ir.attachment"].create({
+                    "name": "Delivery evidence", "raw": b"test delivery evidence",
+                })
+                self.env["transport.pod"].create({
+                    "order_id": order.id, "trip_id": trip.id, "received_by": "Test receiver",
+                    "state": "accepted", "attachment_ids": [Command.link(evidence.id)],
+                })
+                self.assertEqual(trip.pending_pod_count, 0)
+                delivered_at = trip.actual_delivery_at
+                trip.action_complete()
+                self.assertGreaterEqual(trip.actual_end, delivered_at)
+                self.assertEqual(trip.actual_delivery_at, delivered_at)
 
     def test_trip_assignment_generates_non_sri_operational_guide(self):
         driver = self.env["res.partner"].search([("vat", "!=", False)], limit=1)

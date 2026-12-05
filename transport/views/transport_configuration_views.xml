@@ -20,8 +20,8 @@
         </field>
     </record>
     <record id="transport_location_view_list" model="ir.ui.view">
-        <field name="name">transport.location.list</field>
-        <field name="model">transport.location</field>
+        <field name="name">tms.location.list</field>
+        <field name="model">tms.location</field>
         <field name="arch" type="xml">
             <list>
                 <field name="name"/>
@@ -34,8 +34,8 @@
         </field>
     </record>
     <record id="transport_location_view_form" model="ir.ui.view">
-        <field name="name">transport.location.form</field>
-        <field name="model">transport.location</field>
+        <field name="name">tms.location.form</field>
+        <field name="model">tms.location</field>
         <field name="arch" type="xml">
             <form string="Transport Location"><sheet><group><group>
                 <field name="name"/><field name="location_type"/><field name="partner_id"/><field name="code"/>
@@ -52,11 +52,11 @@
         </field>
     </record>
     <record id="transport_location_action" model="ir.actions.act_window">
-        <field name="name">Locations</field><field name="res_model">transport.location</field><field name="view_mode">list,form</field>
+        <field name="name">Locations</field><field name="res_model">tms.location</field><field name="view_mode">list,form</field>
     </record>
     <record id="transport_service_type_view_list" model="ir.ui.view">
-        <field name="name">transport.service.type.list</field>
-        <field name="model">transport.service.type</field>
+        <field name="name">tms.service.type.list</field>
+        <field name="model">tms.service.type</field>
         <field name="arch" type="xml">
             <list editable="bottom">
                 <field name="sequence" widget="handle"/>
@@ -69,8 +69,8 @@
         </field>
     </record>
     <record id="transport_stop_type_view_list" model="ir.ui.view">
-        <field name="name">transport.stop.type.list</field>
-        <field name="model">transport.stop.type</field>
+        <field name="name">tms.stop.type.list</field>
+        <field name="model">tms.stop.type</field>
         <field name="arch" type="xml">
             <list editable="bottom">
                 <field name="sequence" widget="handle"/>
@@ -82,8 +82,8 @@
         </field>
     </record>
     <record id="transport_document_type_view_list" model="ir.ui.view">
-        <field name="name">transport.document.type.list</field>
-        <field name="model">transport.document.type</field>
+        <field name="name">tms.document.type.list</field>
+        <field name="model">tms.document.type</field>
         <field name="arch" type="xml">
             <list editable="bottom">
                 <field name="sequence" widget="handle"/>
@@ -95,8 +95,8 @@
         </field>
     </record>
     <record id="transport_document_requirement_view_list" model="ir.ui.view">
-        <field name="name">transport.document.requirement.list</field>
-        <field name="model">transport.document.requirement</field>
+        <field name="name">tms.document.requirement.list</field>
+        <field name="model">tms.document.requirement</field>
         <field name="arch" type="xml">
             <list editable="bottom">
                 <field name="sequence" widget="handle"/>
@@ -111,26 +111,29 @@
         </field>
     </record>
     <record id="transport_event_type_view_list" model="ir.ui.view">
-        <field name="name">transport.event.type.list</field>
-        <field name="model">transport.event.type</field>
+        <field name="name">tms.event.type.list</field>
+        <field name="model">tms.event.type</field>
         <field name="arch" type="xml">
             <list editable="bottom">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="code"/>
                 <field name="stop_effect"/>
+                <field name="closes_delivery" optional="hide"/>
                 <field name="company_id" groups="base.group_multi_company"/>
                 <field name="active"/>
             </list>
         </field>
     </record>
     <record id="transport_incident_type_view_list" model="ir.ui.view">
-        <field name="name">transport.incident.type.list</field>
-        <field name="model">transport.incident.type</field>
+        <field name="name">tms.incident.type.list</field>
+        <field name="model">tms.incident.type</field>
         <field name="arch" type="xml">
             <list editable="bottom">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
+                <field name="code" optional="hide"/>
+                <field name="severity"/>
                 <field name="company_id" groups="base.group_multi_company"/>
                 <field name="active"/>
             </list>
@@ -138,32 +141,32 @@
     </record>
     <record id="transport_service_type_action" model="ir.actions.act_window">
         <field name="name">Service Types</field>
-        <field name="res_model">transport.service.type</field>
+        <field name="res_model">tms.service.type</field>
         <field name="view_mode">list</field>
     </record>
     <record id="transport_stop_type_action" model="ir.actions.act_window">
         <field name="name">Stop Types</field>
-        <field name="res_model">transport.stop.type</field>
+        <field name="res_model">tms.stop.type</field>
         <field name="view_mode">list</field>
     </record>
     <record id="transport_document_type_action" model="ir.actions.act_window">
         <field name="name">Document Types</field>
-        <field name="res_model">transport.document.type</field>
+        <field name="res_model">tms.document.type</field>
         <field name="view_mode">list</field>
     </record>
     <record id="transport_document_requirement_action" model="ir.actions.act_window">
         <field name="name">Document Requirements</field>
-        <field name="res_model">transport.document.requirement</field>
+        <field name="res_model">tms.document.requirement</field>
         <field name="view_mode">list</field>
     </record>
     <record id="transport_event_type_action" model="ir.actions.act_window">
         <field name="name">Event Types</field>
-        <field name="res_model">transport.event.type</field>
+        <field name="res_model">tms.event.type</field>
         <field name="view_mode">list</field>
     </record>
     <record id="transport_incident_type_action" model="ir.actions.act_window">
         <field name="name">Incident Types</field>
-        <field name="res_model">transport.incident.type</field>
+        <field name="res_model">tms.incident.type</field>
         <field name="view_mode">list</field>
     </record>
     <menuitem id="transport_menu_service_types" name="Service Types" parent="transport_menu_configuration"

@@ -10,6 +10,8 @@
         "tms_core",
         "tms_carrier",
         "tms_dispatch",
+        "tms_catalog",
+        "transport",
         "sign",
         "documents",
     ],

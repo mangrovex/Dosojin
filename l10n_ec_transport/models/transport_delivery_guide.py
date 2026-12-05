@@ -16,7 +16,8 @@ class ResCompany(models.Model):
 
 
 class TransportDeliveryGuide(models.Model):
-    _name = "transport.delivery.guide"
+    _name = "tms.delivery.guide"
+    _table = "transport_delivery_guide"
     _description = "Ecuador Transport Delivery Guide"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "id desc"
@@ -24,13 +25,13 @@ class TransportDeliveryGuide(models.Model):
 
     name = fields.Char(default="New", readonly=True, copy=False, index=True)
     company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company, index=True)
-    order_id = fields.Many2one("transport.order", required=True, ondelete="restrict", check_company=True, index=True)
-    trip_id = fields.Many2one("transport.trip", required=True, ondelete="restrict", check_company=True, index=True)
+    order_id = fields.Many2one("tms.order", required=True, ondelete="restrict", check_company=True, index=True)
+    trip_id = fields.Many2one("tms.trip", required=True, ondelete="restrict", check_company=True, index=True)
     recipient_id = fields.Many2one("res.partner", required=True, check_company=True)
-    departure_stop_id = fields.Many2one("transport.stop", check_company=True)
-    arrival_stop_id = fields.Many2one("transport.stop", check_company=True)
-    departure_location_id = fields.Many2one("transport.location", check_company=True)
-    arrival_location_id = fields.Many2one("transport.location", check_company=True)
+    departure_stop_id = fields.Many2one("tms.stop", check_company=True)
+    arrival_stop_id = fields.Many2one("tms.stop", check_company=True)
+    departure_location_id = fields.Many2one("tms.location", check_company=True)
+    arrival_location_id = fields.Many2one("tms.location", check_company=True)
     departure_address = fields.Char(required=True)
     arrival_address = fields.Char(required=True)
     transfer_reason = fields.Char(required=True, default="Transporte de bienes")
@@ -55,7 +56,7 @@ class TransportDeliveryGuide(models.Model):
         ("to_send", "Pending SRI"), ("authorized", "Authorized"),
         ("rejected", "Rejected"), ("cancelled", "Cancelled"),
     ], default="draft", required=True, readonly=True, tracking=True, index=True)
-    line_ids = fields.One2many("transport.delivery.guide.line", "guide_id", string="Goods")
+    line_ids = fields.One2many("tms.delivery.guide.line", "guide_id", string="Goods")
 
     _trip_order_unique = models.Constraint(
         "UNIQUE(trip_id, order_id)", "A trip can only have one delivery guide per transport order."
@@ -209,14 +210,15 @@ class TransportDeliveryGuide(models.Model):
 
 
 class TransportDeliveryGuideLine(models.Model):
-    _name = "transport.delivery.guide.line"
+    _name = "tms.delivery.guide.line"
+    _table = "transport_delivery_guide_line"
     _description = "Transport Delivery Guide Goods"
     _order = "guide_id, id"
     _check_company_auto = True
 
-    guide_id = fields.Many2one("transport.delivery.guide", required=True, ondelete="cascade", check_company=True)
+    guide_id = fields.Many2one("tms.delivery.guide", required=True, ondelete="cascade", check_company=True)
     company_id = fields.Many2one(related="guide_id.company_id", store=True, index=True)
-    cargo_id = fields.Many2one("transport.cargo", ondelete="set null", check_company=True)
+    cargo_id = fields.Many2one("tms.cargo", ondelete="set null", check_company=True)
     product_id = fields.Many2one("product.product", check_company=True)
     code = fields.Char()
     description = fields.Char(required=True)
@@ -228,13 +230,13 @@ class TransportDeliveryGuideLine(models.Model):
 
 
 class TransportTrip(models.Model):
-    _inherit = "transport.trip"
+    _inherit = "tms.trip"
 
     # Keep the legal requirement explicit per trip.  A company default can be
     # applied by an operational action after module installation; accessing a
     # newly-added company column from a schema default breaks upgrades.
     requires_delivery_guide = fields.Boolean(default=False)
-    delivery_guide_ids = fields.One2many("transport.delivery.guide", "trip_id", string="Delivery guides")
+    delivery_guide_ids = fields.One2many("tms.delivery.guide", "trip_id", string="Delivery guides")
     delivery_guide_count = fields.Integer(compute="_compute_delivery_guide_status")
     delivery_guide_state = fields.Selection([
         ("none", "Pending"), ("pending", "Processing"), ("authorized", "Authorized"), ("rejected", "Rejected"),
@@ -244,7 +246,7 @@ class TransportTrip(models.Model):
     def create(self, vals_list):
         trips = super().create(vals_list)
         for trip, values in zip(trips, vals_list):
-            if "requires_delivery_guide" not in values:
+            if not trip.is_legacy_trip and "requires_delivery_guide" not in values:
                 trip.requires_delivery_guide = trip.company_id.transport_delivery_guide_required
         return trips
 
@@ -291,21 +293,21 @@ class TransportTrip(models.Model):
         }
 
     def _get_or_create_delivery_guides(self):
-        guides = self.env["transport.delivery.guide"]
+        guides = self.env["tms.delivery.guide"]
         for trip in self:
             for order in trip.order_ids:
                 existing = trip.delivery_guide_ids.filtered(lambda guide: guide.order_id == order)
                 if existing:
                     guides |= existing
                     continue
-                guides |= self.env["transport.delivery.guide"].create(trip._prepare_delivery_guide_values(order))
+                guides |= self.env["tms.delivery.guide"].create(trip._prepare_delivery_guide_values(order))
         return guides
 
     def action_create_delivery_guide(self):
         guides = self._get_or_create_delivery_guides()
         if len(guides) == 1:
-            return {"type": "ir.actions.act_window", "res_model": "transport.delivery.guide", "res_id": guides.id, "view_mode": "form"}
-        return {"type": "ir.actions.act_window", "name": _("Delivery guides"), "res_model": "transport.delivery.guide", "view_mode": "list,form", "domain": [("id", "in", guides.ids)]}
+            return {"type": "ir.actions.act_window", "res_model": "tms.delivery.guide", "res_id": guides.id, "view_mode": "form"}
+        return {"type": "ir.actions.act_window", "name": _("Delivery guides"), "res_model": "tms.delivery.guide", "view_mode": "list,form", "domain": [("id", "in", guides.ids)]}
 
     def action_issue_delivery_guide(self):
         guides = self._get_or_create_delivery_guides()
@@ -314,7 +316,7 @@ class TransportTrip(models.Model):
 
     def action_view_delivery_guides(self):
         self.ensure_one()
-        return {"type": "ir.actions.act_window", "name": _("Delivery guides"), "res_model": "transport.delivery.guide", "view_mode": "list,form", "domain": [("trip_id", "=", self.id)]}
+        return {"type": "ir.actions.act_window", "name": _("Delivery guides"), "res_model": "tms.delivery.guide", "view_mode": "list,form", "domain": [("trip_id", "=", self.id)]}
 
     def action_dispatch(self):
         for trip in self:
@@ -324,9 +326,9 @@ class TransportTrip(models.Model):
 
 
 class TransportOrder(models.Model):
-    _inherit = "transport.order"
+    _inherit = "tms.order"
 
-    delivery_guide_ids = fields.One2many("transport.delivery.guide", "order_id", string="Delivery guides")
+    delivery_guide_ids = fields.One2many("tms.delivery.guide", "order_id", string="Delivery guides")
     delivery_guide_count = fields.Integer(compute="_compute_delivery_guide_count")
     delivery_guide_state = fields.Selection([
         ("none", "Pending"), ("pending", "Processing"), ("authorized", "Authorized"), ("rejected", "Rejected"),
@@ -344,7 +346,7 @@ class TransportOrder(models.Model):
 
     def action_view_delivery_guides(self):
         self.ensure_one()
-        return {"type": "ir.actions.act_window", "name": _("Delivery guides"), "res_model": "transport.delivery.guide", "view_mode": "list,form", "domain": [("order_id", "=", self.id)]}
+        return {"type": "ir.actions.act_window", "name": _("Delivery guides"), "res_model": "tms.delivery.guide", "view_mode": "list,form", "domain": [("order_id", "=", self.id)]}
 
     def action_issue_delivery_guides(self):
         trips = self.trip_ids.filtered(lambda trip: trip.requires_delivery_guide and trip.state != "cancelled")

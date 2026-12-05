@@ -1,24 +1,24 @@
 id,name,model_id,group_id/id,operation,domain
-transport_order_commercial_rule,Commercial transport orders,transport.order,transport.group_transport_user,r,"[('create_uid', '=', user.id)]"
-access_transport_order_analyst,transport.order.analyst,transport.order,transport.group_transport_analyst,ru,
-access_transport_order_finance,transport.order.finance,transport.order,transport.group_transport_finance,ru,
-access_transport_order_operations,transport.order.operations,transport.order,transport.group_transport_operations,cru,
-transport_order_company_rule,Transport multi-company,transport.order,,crud,"[('company_id', 'in', company_ids)]"
-transport_trip_commercial_rule,Commercial transport trips,transport.trip,transport.group_transport_user,r,"[('create_uid', '=', user.id)]"
-access_transport_trip_analyst,transport.trip.analyst,transport.trip,transport.group_transport_analyst,r,
-access_transport_trip_finance,transport.trip.finance,transport.trip,transport.group_transport_finance,r,
-access_transport_trip_operations,transport.trip.operations,transport.trip,transport.group_transport_operations,cru,
-transport_trip_company_rule,Trip multi-company,transport.trip,,crud,"[('company_id', 'in', company_ids)]"
-transport_stop_commercial_rule,Commercial transport stops,transport.stop,transport.group_transport_user,r,"[('create_uid', '=', user.id)]"
-access_transport_stop_analyst,transport.stop.analyst,transport.stop,transport.group_transport_analyst,r,
-access_transport_stop_finance,transport.stop.finance,transport.stop,transport.group_transport_finance,r,
-access_transport_stop_operations,transport.stop.operations,transport.stop,transport.group_transport_operations,crud,
-transport_stop_company_rule,Stop multi-company,transport.stop,,crud,"[('company_id', 'in', company_ids)]"
-transport_cargo_commercial_rule,Commercial transport cargo,transport.cargo,transport.group_transport_user,r,"[('create_uid', '=', user.id)]"
-access_transport_cargo_analyst,transport.cargo.analyst,transport.cargo,transport.group_transport_analyst,r,
-access_transport_cargo_finance,transport.cargo.finance,transport.cargo,transport.group_transport_finance,r,
-access_transport_cargo_operations,transport.cargo.operations,transport.cargo,transport.group_transport_operations,crud,
-transport_cargo_company_rule,Cargo multi-company,transport.cargo,,crud,"[('company_id', 'in', company_ids)]"
+transport_order_commercial_rule,Commercial transport orders,tms.order,transport.group_transport_user,r,"[('create_uid', '=', user.id)]"
+access_transport_order_analyst,tms.order.analyst,tms.order,transport.group_transport_analyst,ru,
+access_transport_order_finance,tms.order.finance,tms.order,transport.group_transport_finance,ru,
+access_transport_order_operations,tms.order.operations,tms.order,transport.group_transport_operations,cru,
+transport_order_company_rule,Transport multi-company,tms.order,,crud,"[('company_id', 'in', company_ids)]"
+transport_trip_commercial_rule,Commercial transport trips,tms.trip,transport.group_transport_user,r,"[('is_legacy_trip', '=', False), ('create_uid', '=', user.id)]"
+access_transport_trip_analyst,tms.trip.analyst,tms.trip,transport.group_transport_analyst,r,"[('is_legacy_trip', '=', False)]"
+access_transport_trip_finance,tms.trip.finance,tms.trip,transport.group_transport_finance,r,"[('is_legacy_trip', '=', False)]"
+access_transport_trip_operations,tms.trip.operations,tms.trip,transport.group_transport_operations,cru,"[('is_legacy_trip', '=', False)]"
+transport_trip_company_rule,Trip multi-company,tms.trip,,crud,"[('company_id', 'in', company_ids)]"
+transport_stop_commercial_rule,Commercial transport stops,tms.stop,transport.group_transport_user,r,"[('create_uid', '=', user.id)]"
+access_transport_stop_analyst,tms.stop.analyst,tms.stop,transport.group_transport_analyst,r,
+access_transport_stop_finance,tms.stop.finance,tms.stop,transport.group_transport_finance,r,
+access_transport_stop_operations,tms.stop.operations,tms.stop,transport.group_transport_operations,crud,
+transport_stop_company_rule,Stop multi-company,tms.stop,,crud,"[('company_id', 'in', company_ids)]"
+transport_cargo_commercial_rule,Commercial transport cargo,tms.cargo,transport.group_transport_user,r,"[('create_uid', '=', user.id)]"
+access_transport_cargo_analyst,tms.cargo.analyst,tms.cargo,transport.group_transport_analyst,r,
+access_transport_cargo_finance,tms.cargo.finance,tms.cargo,transport.group_transport_finance,r,
+access_transport_cargo_operations,tms.cargo.operations,tms.cargo,transport.group_transport_operations,crud,
+transport_cargo_company_rule,Cargo multi-company,tms.cargo,,crud,"[('company_id', 'in', company_ids)]"
 transport_event_commercial_rule,Commercial transport events,transport.event,transport.group_transport_user,r,"[('create_uid', '=', user.id)]"
 access_transport_event_analyst,transport.event.analyst,transport.event,transport.group_transport_analyst,r,
 access_transport_event_finance,transport.event.finance,transport.event,transport.group_transport_finance,r,
@@ -29,40 +29,44 @@ access_transport_incident_analyst,transport.incident.analyst,transport.incident,
 access_transport_incident_finance,transport.incident.finance,transport.incident,transport.group_transport_finance,r,
 access_transport_incident_operations,transport.incident.operations,transport.incident,transport.group_transport_operations,cru,
 transport_incident_company_rule,Incident multi-company,transport.incident,,crud,"[('company_id', 'in', company_ids)]"
-transport_document_commercial_rule,Commercial transport documents,transport.document,transport.group_transport_user,r,"[('create_uid', '=', user.id)]"
-access_transport_document_analyst,transport.document.analyst,transport.document,transport.group_transport_analyst,r,
-access_transport_document_finance,transport.document.finance,transport.document,transport.group_transport_finance,r,
-access_transport_document_operations,transport.document.operations,transport.document,transport.group_transport_operations,cru,
-transport_document_company_rule,Document multi-company,transport.document,,crud,"[('company_id', 'in', company_ids)]"
+transport_document_commercial_rule,Commercial transport documents,tms.document,transport.group_transport_user,r,"[('create_uid', '=', user.id)]"
+access_transport_document_analyst,tms.document.analyst,tms.document,transport.group_transport_analyst,r,
+access_transport_document_finance,tms.document.finance,tms.document,transport.group_transport_finance,r,
+access_transport_document_operations,tms.document.operations,tms.document,transport.group_transport_operations,cru,
+transport_document_company_rule,Document multi-company,tms.document,,crud,"[('company_id', 'in', company_ids)]"
 transport_pod_commercial_rule,Commercial transport POD,transport.pod,transport.group_transport_user,r,"[('create_uid', '=', user.id)]"
 access_transport_pod_analyst,transport.pod.analyst,transport.pod,transport.group_transport_analyst,r,
 access_transport_pod_finance,transport.pod.finance,transport.pod,transport.group_transport_finance,r,
 access_transport_pod_operations,transport.pod.operations,transport.pod,transport.group_transport_operations,cru,
 transport_pod_company_rule,POD multi-company,transport.pod,,crud,"[('company_id', 'in', company_ids)]"
-access_transport_location_user,transport.location.user,transport.location,transport.group_transport_user,r,
-access_transport_location_analyst,transport.location.analyst,transport.location,transport.group_transport_analyst,r,
-access_transport_location_finance,transport.location.finance,transport.location,transport.group_transport_finance,r,
-access_transport_location_operations,transport.location.operations,transport.location,transport.group_transport_operations,cru,
-access_transport_location_manager,transport.location.manager,transport.location,transport.group_transport_manager,crud,
-transport_location_company_rule,Transport locations multi-company,transport.location,,crud,"[('company_id', 'in', company_ids)]"
-access_transport_order_service_user,transport.order.service.user,transport.order.service,transport.group_transport_user,r,
-access_transport_order_service_operations,transport.order.service.operations,transport.order.service,transport.group_transport_operations,crud,
-access_transport_order_service_analyst,transport.order.service.analyst,transport.order.service,transport.group_transport_analyst,r,
-access_transport_order_service_finance,transport.order.service.finance,transport.order.service,transport.group_transport_finance,r,
-access_transport_service_type_manager,transport.service.type.manager,transport.service.type,transport.group_transport_manager,crud,
-transport_service_type_company_rule,Service type multi-company,transport.service.type,,crud,"[('company_id', 'in', company_ids)]"
-access_transport_stop_type_manager,transport.stop.type.manager,transport.stop.type,transport.group_transport_manager,crud,
-transport_stop_type_company_rule,Stop type multi-company,transport.stop.type,,crud,"[('company_id', 'in', company_ids)]"
-access_transport_document_type_manager,transport.document.type.manager,transport.document.type,transport.group_transport_manager,crud,
-transport_document_type_company_rule,Document type multi-company,transport.document.type,,crud,"[('company_id', 'in', company_ids)]"
-access_transport_document_requirement_manager,transport.document.requirement.manager,transport.document.requirement,transport.group_transport_manager,crud,
-transport_document_requirement_company_rule,Document requirement multi-company,transport.document.requirement,,crud,"[('company_id', 'in', company_ids)]"
-access_transport_event_type_manager,transport.event.type.manager,transport.event.type,transport.group_transport_manager,crud,
-transport_event_type_company_rule,Event type multi-company,transport.event.type,,crud,"[('company_id', 'in', company_ids)]"
-access_transport_incident_type_manager,transport.incident.type.manager,transport.incident.type,transport.group_transport_manager,crud,
-transport_incident_type_company_rule,Incident type multi-company,transport.incident.type,,crud,"[('company_id', 'in', company_ids)]"
-transport_operational_guide_commercial_rule,Commercial operational guides,transport.operational.guide,transport.group_transport_user,r,"[('order_id.create_uid', '=', user.id)]"
-access_transport_operational_guide_operations,transport.operational.guide.operations,transport.operational.guide,transport.group_transport_operations,cru,
-access_transport_operational_guide_analyst,transport.operational.guide.analyst,transport.operational.guide,transport.group_transport_analyst,r,
-access_transport_operational_guide_finance,transport.operational.guide.finance,transport.operational.guide,transport.group_transport_finance,r,
-transport_operational_guide_company_rule,Operational guide multi-company,transport.operational.guide,,crud,"[('company_id', 'in', company_ids)]"
+access_transport_location_user,tms.location.user,tms.location,transport.group_transport_user,r,
+access_transport_location_analyst,tms.location.analyst,tms.location,transport.group_transport_analyst,r,
+access_transport_location_finance,tms.location.finance,tms.location,transport.group_transport_finance,r,
+access_transport_location_operations,tms.location.operations,tms.location,transport.group_transport_operations,cru,
+access_transport_location_manager,tms.location.manager,tms.location,transport.group_transport_manager,crud,
+transport_location_company_rule,Transport locations multi-company,tms.location,,crud,"[('company_id', 'in', company_ids)]"
+access_transport_order_service_user,tms.order.service.user,tms.order.service,transport.group_transport_user,r,
+access_transport_order_service_operations,tms.order.service.operations,tms.order.service,transport.group_transport_operations,crud,
+access_transport_order_service_analyst,tms.order.service.analyst,tms.order.service,transport.group_transport_analyst,r,
+access_transport_order_service_finance,tms.order.service.finance,tms.order.service,transport.group_transport_finance,r,
+access_transport_service_type_manager,tms.service.type.manager,tms.service.type,transport.group_transport_manager,crud,
+transport_service_type_company_rule,Service type multi-company,tms.service.type,,crud,"[('company_id', 'in', company_ids)]"
+access_transport_stop_type_manager,tms.stop.type.manager,tms.stop.type,transport.group_transport_manager,crud,
+transport_stop_type_company_rule,Stop type multi-company,tms.stop.type,,crud,"[('company_id', 'in', company_ids)]"
+access_transport_document_type_manager,tms.document.type.manager,tms.document.type,transport.group_transport_manager,crud,
+transport_document_type_company_rule,Document type multi-company,tms.document.type,,crud,"[('company_id', 'in', company_ids)]"
+access_transport_document_requirement_manager,transport.document.requirement.manager,tms.document.requirement,transport.group_transport_manager,crud,
+access_transport_document_requirement_operations,Document requirement operations,tms.document.requirement,transport.group_transport_operations,r,
+access_transport_document_requirement_user,Document requirement commercial,tms.document.requirement,transport.group_transport_user,r,
+access_transport_document_requirement_analyst,Document requirement analyst,tms.document.requirement,transport.group_transport_analyst,r,
+access_transport_document_requirement_finance,Document requirement finance,tms.document.requirement,transport.group_transport_finance,r,
+transport_document_requirement_company_rule,Document requirement multi-company,tms.document.requirement,,crud,"[('company_id', 'in', company_ids)]"
+access_transport_event_type_manager,tms.event.type.manager,tms.event.type,transport.group_transport_manager,crud,
+access_transport_event_type_operations,Event type operations,tms.event.type,transport.group_transport_operations,r,
+access_transport_incident_type_manager,tms.incident.type.manager,tms.incident.type,transport.group_transport_manager,crud,
+access_transport_incident_type_operations,Incident type operations,tms.incident.type,transport.group_transport_operations,r,
+transport_operational_guide_commercial_rule,Commercial operational guides,tms.operational.guide,transport.group_transport_user,r,"[('order_id.create_uid', '=', user.id)]"
+access_transport_operational_guide_operations,tms.operational.guide.operations,tms.operational.guide,transport.group_transport_operations,cru,
+access_transport_operational_guide_analyst,tms.operational.guide.analyst,tms.operational.guide,transport.group_transport_analyst,r,
+access_transport_operational_guide_finance,tms.operational.guide.finance,tms.operational.guide,transport.group_transport_finance,r,
+transport_operational_guide_company_rule,Operational guide multi-company,tms.operational.guide,,crud,"[('company_id', 'in', company_ids)]"

@@ -5,9 +5,9 @@
 La separación de responsabilidades es:
 
 - Cliente, proveedor y transportista: `res.partner`.
-- Puerto, terminal, depósito, patio y dirección física: `transport.location`.
-- Solicitud operacional: `transport.order`.
-- Ejecución y paradas: `transport.trip` y `transport.stop`.
+- Puerto, terminal, depósito, patio y dirección física: `tms.location`.
+- Solicitud operacional: `tms.order`.
+- Ejecución y paradas: `tms.trip` y `tms.stop`.
 - Venta, compra, flota, finanzas, comercio exterior y normativa ecuatoriana: módulos opcionales de la suite.
 
 Las ubicaciones pueden reutilizarse, llevar dirección e instrucciones de acceso y relacionarse opcionalmente con un contacto. Los campos anteriores basados en contactos se conservan como puente de compatibilidad: al usarlos se crea o reutiliza la ubicación correspondiente.

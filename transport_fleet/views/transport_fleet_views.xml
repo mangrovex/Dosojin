@@ -1,7 +1,7 @@
 <odoo>
     <record id="transport_trip_view_form_fleet" model="ir.ui.view">
-        <field name="name">transport.trip.form.fleet</field>
-        <field name="model">transport.trip</field>
+        <field name="name">tms.trip.form.fleet</field>
+        <field name="model">tms.trip</field>
         <field name="inherit_id" ref="transport.transport_trip_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='external_driver_id']" position="before">
@@ -13,8 +13,8 @@
         </field>
     </record>
     <record id="transport_trip_dispatch_board_fleet" model="ir.ui.view">
-        <field name="name">transport.trip.dispatch.board.fleet</field>
-        <field name="model">transport.trip</field>
+        <field name="name">tms.trip.dispatch.board.fleet</field>
+        <field name="model">tms.trip</field>
         <field name="inherit_id" ref="transport.transport_trip_dispatch_board_view"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='external_vehicle_plate']" position="before">

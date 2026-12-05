@@ -29,12 +29,12 @@ class TestTransportDeliveryGuide(TransactionCase):
                 "content": BinaryBytes(fixture.read()),
                 "pkcs12_password": "example",
             })
-        cls.origin = cls.env["transport.location"].create({"name": "Port terminal", "location_type": "port", "street": "Port access"})
-        cls.destination = cls.env["transport.location"].create({"name": "Delivery yard", "location_type": "delivery", "street": "Delivery avenue"})
+        cls.origin = cls.env["tms.location"].create({"name": "Port terminal", "location_type": "port", "street": "Port access"})
+        cls.destination = cls.env["tms.location"].create({"name": "Delivery yard", "location_type": "delivery", "street": "Delivery avenue"})
         cls.service = cls.env["product.product"].search([("type", "=", "service")], limit=1) or cls.env["product.product"].create({"name": "Servicio guía de remisión", "type": "service"})
 
     def _make_guide(self):
-        order = self.env["transport.order"].create({
+        order = self.env["tms.order"].create({
             "customer_id": self.customer.id, "operation_kind": "import", "transport_mode": "fcl",
             "planned_start": fields.Datetime.now(),
             "service_line_ids": [(0, 0, {"product_id": self.service.id, "description": self.service.name, "quantity": 1.0, "product_uom_id": self.service.uom_id.id, "price_unit": 1.0})],
@@ -45,7 +45,7 @@ class TestTransportDeliveryGuide(TransactionCase):
             "cargo_ids": [(0, 0, {"description": "500 cajas producto XYZ", "package_qty": 500, "package_uom": "Caja"})],
         })
         order.action_mark_ready()
-        trip = self.env["transport.trip"].create({
+        trip = self.env["tms.trip"].create({
             "company_id": order.company_id.id, "order_ids": [(6, 0, order.ids)],
             "planned_start": order.planned_start, "external_vehicle_plate": "ABC-1234",
         })

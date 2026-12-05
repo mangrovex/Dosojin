@@ -11,13 +11,14 @@ class TransportOrderService(models.Model):
     add taxes, invoicing and source-sale links without making them mandatory.
     """
 
-    _name = "transport.order.service"
+    _name = "tms.order.service"
+    _table = "transport_order_service"
     _description = "Transport Order Service"
     _order = "order_id, sequence, id"
     _check_company_auto = True
 
     order_id = fields.Many2one(
-        "transport.order", required=True, ondelete="cascade", check_company=True, index=True,
+        "tms.order", required=True, ondelete="cascade", check_company=True, index=True,
     )
     company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
     sequence = fields.Integer(string="Secuencia", default=10)

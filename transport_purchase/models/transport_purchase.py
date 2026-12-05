@@ -9,7 +9,7 @@ class ProductTemplate(models.Model):
 
 class PurchaseOrderLine(models.Model):
     _inherit = "purchase.order.line"
-    transport_order_id = fields.Many2one("transport.order", check_company=True, ondelete="restrict", index=True)
+    transport_order_id = fields.Many2one("tms.order", check_company=True, ondelete="restrict", index=True)
 
     def _prepare_account_move_line(self, move=False):
         values = super()._prepare_account_move_line(move=move)
@@ -19,7 +19,7 @@ class PurchaseOrderLine(models.Model):
 
 
 class TransportOrder(models.Model):
-    _inherit = "transport.order"
+    _inherit = "tms.order"
     purchase_product_id = fields.Many2one("product.product", string="Carrier Service Product", check_company=True)
     purchase_line_ids = fields.One2many("purchase.order.line", "transport_order_id")
     purchase_order_count = fields.Integer(compute="_compute_purchase_order_count")

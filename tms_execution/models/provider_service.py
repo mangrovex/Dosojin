@@ -201,8 +201,8 @@ class TmsCarrierServiceOrder(models.Model):
     def _create_execution_event(self, event_code, actor, attachment_ids=None):
         self.ensure_one()
         event_type = self.env["tms.event.type"].sudo().search(
-            [("code", "=", event_code)],
-            limit=1,
+            [("code", "=", event_code), ("company_id", "in", [False, self.company_id.id])],
+            order="company_id", limit=1,
         )
         if not event_type:
             raise UserError(

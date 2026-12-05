@@ -146,7 +146,7 @@
     <!-- Operación de despacho e incidencia asociada para las áreas de ejecución y tracking. -->
     <record id="trip_demo_incident" model="tms.trip">
         <field name="service_order_ids" eval="[(6, 0, [ref('order_demo_incident')])]"/>
-        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="carrier_profile_id" ref="tms_carrier.carrier_profile_demo"/>
         <field name="vehicle_id" ref="tms_carrier.fleet_vehicle_external_demo"/>
         <field name="driver_id" ref="tms_carrier.carrier_driver_demo"/>
         <field name="planned_departure" eval="datetime.now() - relativedelta(hours=8)"/>
@@ -214,7 +214,7 @@
     <!-- Auditoría y liquidación cerradas para completar el ciclo financiero. -->
     <record id="trip_demo_invoiced" model="tms.trip">
         <field name="service_order_ids" eval="[(6, 0, [ref('order_demo_invoiced')])]"/>
-        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="carrier_profile_id" ref="tms_carrier.carrier_profile_demo"/>
         <field name="vehicle_id" ref="tms_carrier.fleet_vehicle_external_demo"/>
         <field name="driver_id" ref="tms_carrier.carrier_driver_demo"/>
         <field name="planned_departure" eval="datetime.now() - relativedelta(days=10)"/>

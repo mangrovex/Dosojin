@@ -3,7 +3,7 @@ from odoo.exceptions import ValidationError
 
 
 class TransportTrip(models.Model):
-    _inherit = "transport.trip"
+    _inherit = "tms.trip"
     fleet_vehicle_id = fields.Many2one("fleet.vehicle", string="Vehicle", check_company=True, tracking=True)
     driver_employee_id = fields.Many2one("hr.employee", string="Driver", check_company=True, tracking=True)
     own_driver_identification = fields.Char(
@@ -44,7 +44,7 @@ class TransportTrip(models.Model):
                 raise ValidationError(_("A subcontracted trip cannot use own-fleet vehicle or driver data."))
 
     def action_assign(self):
-        self._check_resource_availability()
+        self.filtered(lambda trip: not trip.is_legacy_trip)._check_resource_availability()
         return super().action_assign()
 
     def _operational_assignment_values(self):

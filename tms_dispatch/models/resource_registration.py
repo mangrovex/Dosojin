@@ -180,7 +180,7 @@ class TmsCarrierResourceAssignment(models.Model):
         return {
             "company_id": provider_order.company_id.id,
             "service_order_ids": [(6, 0, service_order.ids)],
-            "carrier_id": self.carrier_profile_id.id,
+            "carrier_profile_id": self.carrier_profile_id.id,
             "vehicle_id": self.vehicle_id.vehicle_id.id,
             "driver_id": self.driver_id.id,
             "planned_departure": provider_order.planned_start,
@@ -202,7 +202,7 @@ class TmsCarrierResourceAssignment(models.Model):
                     },
                 )
             ],
-            "stop_ids": [
+            "legacy_stop_ids": [
                 (
                     0,
                     0,

@@ -5,7 +5,8 @@ from odoo.exceptions import UserError, ValidationError
 class TransportOperationalGuide(models.Model):
     """Internal operational guide; it is deliberately unrelated to SRI EDI."""
 
-    _name = "transport.operational.guide"
+    _name = "tms.operational.guide"
+    _table = "transport_operational_guide"
     _description = "Operational Transport Guide"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "generated_at desc, id desc"
@@ -13,10 +14,10 @@ class TransportOperationalGuide(models.Model):
 
     name = fields.Char(default="New", required=True, readonly=True, copy=False, index=True)
     order_id = fields.Many2one(
-        "transport.order", required=True, ondelete="restrict", check_company=True, index=True,
+        "tms.order", required=True, ondelete="restrict", check_company=True, index=True,
     )
     trip_id = fields.Many2one(
-        "transport.trip", required=True, ondelete="restrict", check_company=True, index=True,
+        "tms.trip", required=True, ondelete="restrict", check_company=True, index=True,
     )
     company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
     customer_id = fields.Many2one(related="order_id.customer_id", store=True, readonly=True)
@@ -50,7 +51,7 @@ class TransportOperationalGuide(models.Model):
         for values in vals_list:
             if values.get("name", "New") == "New":
                 values["name"] = self.env["ir.sequence"].next_by_code(
-                    "transport.operational.guide"
+                    "tms.operational.guide"
                 ) or "New"
         return super().create(vals_list)
 
@@ -72,10 +73,10 @@ class TransportOperationalGuide(models.Model):
 
 
 class TransportTrip(models.Model):
-    _inherit = "transport.trip"
+    _inherit = "tms.trip"
 
     operational_guide_ids = fields.One2many(
-        "transport.operational.guide", "trip_id", string="Operational guides",
+        "tms.operational.guide", "trip_id", string="Operational guides",
     )
     operational_guide_count = fields.Integer(compute="_compute_operational_guide_count")
 
@@ -112,7 +113,7 @@ class TransportTrip(models.Model):
                 ) % ", ".join(missing))
 
     def _ensure_operational_guides(self):
-        Guide = self.env["transport.operational.guide"]
+        Guide = self.env["tms.operational.guide"]
         for trip in self:
             identity = trip._operational_assignment_values()
             for order in trip.order_ids:
@@ -128,9 +129,10 @@ class TransportTrip(models.Model):
         return True
 
     def action_assign(self):
-        self._validate_operational_assignment()
+        operational = self.filtered(lambda trip: not trip.is_legacy_trip)
+        operational._validate_operational_assignment()
         result = super().action_assign()
-        self._ensure_operational_guides()
+        operational._ensure_operational_guides()
         return result
 
     def action_generate_operational_guide(self):
@@ -145,17 +147,17 @@ class TransportTrip(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window", "name": _("Operational guides"),
-            "res_model": "transport.operational.guide", "view_mode": "list,form",
+            "res_model": "tms.operational.guide", "view_mode": "list,form",
             "domain": [("trip_id", "=", self.id)],
             "context": {"default_trip_id": self.id},
         }
 
 
 class TransportOrder(models.Model):
-    _inherit = "transport.order"
+    _inherit = "tms.order"
 
     operational_guide_ids = fields.One2many(
-        "transport.operational.guide", "order_id", string="Operational guides",
+        "tms.operational.guide", "order_id", string="Operational guides",
     )
     operational_guide_count = fields.Integer(compute="_compute_operational_guide_count")
 
@@ -168,7 +170,7 @@ class TransportOrder(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window", "name": _("Operational guides"),
-            "res_model": "transport.operational.guide", "view_mode": "list,form",
+            "res_model": "tms.operational.guide", "view_mode": "list,form",
             "domain": [("order_id", "=", self.id)],
             "context": {"default_order_id": self.id},
         }

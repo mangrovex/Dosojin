@@ -10,8 +10,8 @@
         </field>
     </record>
     <record id="transport_order_view_form_account" model="ir.ui.view">
-        <field name="name">transport.order.form.account</field>
-        <field name="model">transport.order</field>
+        <field name="name">tms.order.form.account</field>
+        <field name="model">tms.order</field>
         <field name="inherit_id" ref="transport.transport_order_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
@@ -88,22 +88,22 @@
         </field>
     </record>
     <record id="transport_standby_rule_view_list" model="ir.ui.view">
-        <field name="name">transport.standby.rule.list</field>
-        <field name="model">transport.standby.rule</field>
+        <field name="name">tms.standby.rule.list</field>
+        <field name="model">tms.standby.rule</field>
         <field name="arch" type="xml"><list><field name="name"/><field name="customer_id"/><field name="service_type_id"/><field name="transport_mode"/><field name="stop_kind"/><field name="free_time_hours"/><field name="product_id"/><field name="price_per_hour"/></list></field>
     </record>
     <record id="transport_standby_rule_view_form" model="ir.ui.view">
-        <field name="name">transport.standby.rule.form</field>
-        <field name="model">transport.standby.rule</field>
+        <field name="name">tms.standby.rule.form</field>
+        <field name="model">tms.standby.rule</field>
         <field name="arch" type="xml"><form string="Stand By Rule"><sheet><group><field name="name"/><field name="sequence"/><field name="company_id" groups="base.group_multi_company"/><field name="active"/></group><group><field name="customer_id"/><field name="service_type_id"/><field name="operation_kind"/><field name="transport_mode"/><field name="stop_kind"/></group><group string="Billing"><field name="free_time_hours"/><field name="product_id"/><field name="price_per_hour"/></group></sheet></form></field>
     </record>
     <record id="transport_standby_rule_action" model="ir.actions.act_window">
-        <field name="name">Stand By Rules</field><field name="res_model">transport.standby.rule</field><field name="view_mode">list,form</field>
+        <field name="name">Stand By Rules</field><field name="res_model">tms.standby.rule</field><field name="view_mode">list,form</field>
     </record>
     <menuitem id="transport_menu_standby_rules" name="Stand By Rules" parent="transport.transport_menu_configuration" action="transport_standby_rule_action" sequence="50" groups="transport.group_transport_manager"/>
     <record id="transport_order_view_list_finance" model="ir.ui.view">
-        <field name="name">transport.order.list.finance</field>
-        <field name="model">transport.order</field>
+        <field name="name">tms.order.list.finance</field>
+        <field name="model">tms.order</field>
         <field name="inherit_id" ref="transport.transport_order_view_list"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='review_state']" position="after">
@@ -117,7 +117,7 @@
     </record>
     <record id="transport_order_control_action" model="ir.actions.act_window">
         <field name="name">Analyst and Financial Control</field>
-        <field name="res_model">transport.order</field>
+        <field name="res_model">tms.order</field>
         <field name="view_mode">list,form,pivot,graph</field>
         <field name="domain">[('state', 'not in', ('draft', 'cancelled'))]</field>
         <field name="context">{'search_default_pending_analyst': 1}</field>

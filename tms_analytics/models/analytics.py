@@ -75,7 +75,7 @@ class TmsAnalyticsService(models.AbstractModel):
 
     @api.model
     def _trip_workspace_domain(self, filters, include_state_group=True):
-        domain = []
+        domain = [("is_legacy_trip", "=", True)]
         if include_state_group and filters.get("state_group") in TRIP_STATE_GROUPS:
             domain.append(("state", "in", TRIP_STATE_GROUPS[filters["state_group"]]))
         if include_state_group and filters.get("delayed"):
@@ -90,7 +90,7 @@ class TmsAnalyticsService(models.AbstractModel):
         if filters.get("date_to"):
             domain.append(("planned_departure", "<=", f"{filters['date_to']} 23:59:59"))
         if filters.get("carrier_id"):
-            domain.append(("carrier_id", "=", int(filters["carrier_id"])))
+            domain.append(("carrier_profile_id", "=", int(filters["carrier_id"])))
         search = (filters.get("search") or "").strip()
         if search:
             domain = Domain.AND([
@@ -99,7 +99,7 @@ class TmsAnalyticsService(models.AbstractModel):
                     [("name", "ilike", search)],
                     [("vehicle_id.license_plate", "ilike", search)],
                     [("driver_id.name", "ilike", search)],
-                    [("carrier_id.partner_id.name", "ilike", search)],
+                    [("carrier_profile_id.partner_id.name", "ilike", search)],
                     [("origin_id.name", "ilike", search)],
                     [("destination_id.name", "ilike", search)],
                 ]),
@@ -131,7 +131,7 @@ class TmsAnalyticsService(models.AbstractModel):
             "resource_source_label": dict(trip._fields["resource_source"].selection).get(
                 trip.resource_source, trip.resource_source
             ),
-            "carrier": trip.carrier_id.partner_id.display_name or "",
+            "carrier": trip.carrier_profile_id.partner_id.display_name or "",
             "driver": trip.driver_id.display_name or "",
             "plate": trip.vehicle_id.license_plate or "",
             "origin": trip.origin_id.display_name or "",
@@ -146,7 +146,7 @@ class TmsAnalyticsService(models.AbstractModel):
             "trailer": trip.trailer_id.license_plate or "",
             "capacity_text": capacity_text,
             "legs_count": len(trip.leg_ids),
-            "stops_count": len(trip.stop_ids),
+            "stops_count": len(trip.legacy_stop_ids),
             "service_orders": ", ".join(trip.service_order_ids.mapped("name")),
             "delayed": trip.state not in ("completed", "cancelled") and trip.planned_arrival < now,
         }
@@ -156,7 +156,7 @@ class TmsAnalyticsService(models.AbstractModel):
         option_filters = dict(filters, carrier_id=False)
         grouped = self.env["tms.trip"]._read_group(
             self._trip_workspace_domain(option_filters),
-            ["carrier_id"],
+            ["carrier_profile_id"],
             ["__count"],
         )
         carriers = self.env["tms.carrier.profile"].concat(

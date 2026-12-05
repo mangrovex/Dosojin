@@ -1,6 +1,6 @@
 # Guías de remisión ecuatorianas para Transporte
 
-`l10n_ec_transport` emite una guía de remisión por orden y viaje de transporte. Toma la ruta de `transport.location`, las paradas de ejecución y la carga descrita en la orden.
+`l10n_ec_transport` emite una guía de remisión por orden y viaje de transporte. Toma la ruta de `tms.location`, las paradas de ejecución y la carga descrita en la orden.
 
 La guía es un documento legal de transporte. En Odoo 20, el módulo usa
 `l10n_ec_edi` de Odoo Enterprise para firmar, enviar y consultar la

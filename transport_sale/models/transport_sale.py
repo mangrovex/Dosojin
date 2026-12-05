@@ -37,25 +37,25 @@ class SaleOrder(models.Model):
 
     def action_view_transport_orders(self):
         self.ensure_one()
-        return {"type": "ir.actions.act_window", "name": _("Transport Orders"), "res_model": "transport.order", "view_mode": "list,form", "domain": [("id", "in", self.order_line.mapped("transport_order_ids").ids)]}
+        return {"type": "ir.actions.act_window", "name": _("Transport Orders"), "res_model": "tms.order", "view_mode": "list,form", "domain": [("id", "in", self.order_line.mapped("transport_order_ids").ids)]}
 
 
 class SaleOrderLine(models.Model):
     _inherit = "sale.order.line"
 
-    transport_order_id = fields.Many2one("transport.order", check_company=True, ondelete="restrict", index=True, copy=False)
+    transport_order_id = fields.Many2one("tms.order", check_company=True, ondelete="restrict", index=True, copy=False)
     transport_order_ids = fields.One2many(
-        "transport.order", "sale_line_id", string="Transport Orders", copy=False,
+        "tms.order", "sale_line_id", string="Transport Orders", copy=False,
     )
     transport_service_order_line_ids = fields.One2many(
-        "transport.order.service", "sale_line_id", string="Transport service order lines", copy=False,
+        "tms.order.service", "sale_line_id", string="Transport service order lines", copy=False,
     )
-    transport_origin_location_id = fields.Many2one("transport.location", string="Transport Origin", check_company=True)
-    transport_destination_location_id = fields.Many2one("transport.location", string="Transport Destination", check_company=True)
+    transport_origin_location_id = fields.Many2one("tms.location", string="Transport Origin", check_company=True)
+    transport_destination_location_id = fields.Many2one("tms.location", string="Transport Destination", check_company=True)
     # Compatibility with quotations created by the former partner-based UI.
     transport_origin_id = fields.Many2one("res.partner", string="Legacy transport origin contact", check_company=True)
     transport_destination_id = fields.Many2one("res.partner", string="Legacy transport destination contact", check_company=True)
-    transport_operation_kind = fields.Selection(selection=lambda self: self.env["transport.order"]._fields["operation_kind"].selection, default="local")
+    transport_operation_kind = fields.Selection(selection=lambda self: self.env["tms.order"]._fields["operation_kind"].selection, default="local")
     transport_execution_mode = fields.Selection([("own", "Own Fleet"), ("subcontracted", "Subcontracted")], default="own")
     transport_carrier_id = fields.Many2one("res.partner", string="Carrier", check_company=True)
     transport_planned_start = fields.Datetime(string="Planned Start")
@@ -101,7 +101,7 @@ class SaleOrderLine(models.Model):
         customer request.  Lines sharing a route form one operational request;
         un-routed complementary lines join it when the quotation has one route.
         """
-        TransportOrder = self.env["transport.order"]
+        TransportOrder = self.env["tms.order"]
         lines = self.filtered(lambda line: not line.transport_service_order_line_ids)
         if not lines:
             return
@@ -165,8 +165,8 @@ class SaleOrderLine(models.Model):
             return location
         partner = getattr(self, "transport_%s_id" % endpoint)
         if not partner:
-            return self.env["transport.location"].browse()
-        location = self.env["transport.location"].sudo()._get_or_create_from_partner(partner, self.company_id)
+            return self.env["tms.location"].browse()
+        location = self.env["tms.location"].sudo()._get_or_create_from_partner(partner, self.company_id)
         self.write({"transport_%s_location_id" % endpoint: location.id})
         return location
 
@@ -175,7 +175,7 @@ class SaleOrderLine(models.Model):
         return {
             "type": "ir.actions.act_window",
             "name": _("Transport Orders"),
-            "res_model": "transport.order",
+            "res_model": "tms.order",
             "view_mode": "list,form",
             "domain": [("sale_line_id", "=", self.id)],
         }
@@ -199,7 +199,7 @@ class SaleOrderLine(models.Model):
 
 
 class TransportOrder(models.Model):
-    _inherit = "transport.order"
+    _inherit = "tms.order"
 
     sale_line_id = fields.Many2one(
         "sale.order.line", string="Sales Order Line", check_company=True,
@@ -219,7 +219,7 @@ class TransportOrder(models.Model):
 
 
 class TransportOrderService(models.Model):
-    _inherit = "transport.order.service"
+    _inherit = "tms.order.service"
 
     sale_line_id = fields.Many2one(
         "sale.order.line", string="Sale Order Line", check_company=True, ondelete="restrict", readonly=True,

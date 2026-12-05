@@ -17,7 +17,7 @@
 
     <record id="trip_scheduled_external_demo" model="tms.trip">
         <field name="service_order_ids" eval="[(6, 0, [ref('tms_core.order_demo_scheduled')])]"/>
-        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="carrier_profile_id" ref="tms_carrier.carrier_profile_demo"/>
         <field name="vehicle_id" ref="tms_carrier.fleet_vehicle_external_demo"/>
         <field name="driver_id" ref="tms_carrier.carrier_driver_demo"/>
         <field name="planned_departure" eval="datetime.now() + relativedelta(days=2)"/>
@@ -57,7 +57,7 @@
 
     <record id="trip_running_external_demo" model="tms.trip">
         <field name="service_order_ids" eval="[(6, 0, [ref('tms_core.order_demo_running')])]"/>
-        <field name="carrier_id" ref="tms_carrier.carrier_profile_demo"/>
+        <field name="carrier_profile_id" ref="tms_carrier.carrier_profile_demo"/>
         <field name="vehicle_id" ref="tms_carrier.fleet_vehicle_external_demo"/>
         <field name="driver_id" ref="tms_carrier.carrier_driver_demo"/>
         <field name="planned_departure" eval="datetime.now() - relativedelta(hours=4)"/>

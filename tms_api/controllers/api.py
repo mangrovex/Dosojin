@@ -115,14 +115,14 @@ class TmsApiController(http.Controller):
         })
         return self._response(data, status, correlation_id)
 
-    def _collection(self, model_name, serializer, scope="tms:read"):
+    def _collection(self, model_name, serializer, scope="tms:read", domain=()):
         started = time.monotonic()
         credential, correlation_id, error = self._authenticate(scope)
         if error:
             return error
         limit, offset = self._pagination()
         Model = request.env[model_name]
-        domain = [("company_id", "=", credential.company_id.id)]
+        domain = [("company_id", "=", credential.company_id.id), *domain]
         records = Model.search(domain, limit=limit, offset=offset, order="id desc")
         data = {
             "data": [serializer(record) for record in records],
@@ -178,7 +178,7 @@ class TmsApiController(http.Controller):
         return self._collection("tms.trip", lambda item: {
             "id": item.id, "name": item.name, "state": item.state,
             "service_order_ids": item.service_order_ids.ids,
-        })
+        }, domain=[("is_legacy_trip", "=", True)])
 
     @http.route("/api/tms/v1/events", type="http", auth="none", methods=["GET", "POST"], csrf=False)
     def events(self, **kwargs):

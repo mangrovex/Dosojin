@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="view_trip_list" model="ir.ui.view">
-        <field name="name">tms.trip.list</field>
+        <field name="name">tms.trip.list.legacy</field>
+        <field name="priority" eval="30"/>
         <field name="model">tms.trip</field>
         <field name="arch" type="xml"><list default_order="planned_departure desc, id desc"><field
                 name="name" string="Viaje"/><field name="service_order_ids" widget="many2many_tags"
@@ -10,7 +11,7 @@
                 name="destination_id" string="Destino"/><field name="planned_departure"
                                                                string="Salida planificada"/><field
                 name="planned_arrival" string="Llegada planificada" optional="show"/><field
-                name="resource_source" widget="badge" optional="show"/><field name="carrier_id"
+                name="resource_source" widget="badge" optional="show"/><field name="carrier_profile_id"
                                                                               string="Transportista"
                                                                               optional="show"/><field
                 name="vehicle_id" string="Vehículo"/><field name="trailer_id" string="Tráiler"
@@ -23,7 +24,8 @@
                 name="state" string="Estado" widget="badge"/></list></field>
     </record>
     <record id="view_trip_form" model="ir.ui.view">
-        <field name="name">tms.trip.form</field>
+        <field name="name">tms.trip.form.legacy</field>
+        <field name="priority" eval="30"/>
         <field name="model">tms.trip</field>
         <field name="arch" type="xml"><form><header><button name="action_plan" type="object"
                                                             string="Planificar" class="btn-primary"
@@ -43,7 +45,7 @@
                 name="state" widget="statusbar"/></header><sheet><div class="oe_title"><h1><field
                 name="name"/></h1></div><group><group><field name="service_order_ids"
                                                              widget="many2many_tags"/><field
-                name="resource_source" readonly="1"/><field name="carrier_id"/><field
+                name="resource_source" readonly="1"/><field name="carrier_profile_id"/><field
                 name="vehicle_id"/><field name="trailer_id"/><field
                 name="driver_id"/></group><group><field name="origin_id"/><field
                 name="destination_id"/><field name="planned_departure"/><field
@@ -58,7 +60,7 @@
                 name="planned_departure"/><field name="planned_arrival"/><field
                 name="distance"/><field name="state"/></list></field></page><page name="stops"
                                                                                   string="Paradas"><field
-                name="stop_ids"><list editable="bottom"><field name="sequence"
+                name="legacy_stop_ids"><list editable="bottom"><field name="sequence"
                                                                widget="handle"/><field
                 name="stop_type"/><field name="partner_id"/><field name="window_start"/><field
                 name="window_end"/><field name="state"/></list></field></page><page name="loads"
@@ -70,6 +72,19 @@
         <field name="name">Viajes</field>
         <field name="res_model">tms.trip</field>
         <field name="view_mode">list,form</field>
+        <field name="domain">[('is_legacy_trip', '=', True)]</field>
+    </record>
+    <record id="action_trips_legacy_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_trip_list"/>
+        <field name="act_window_id" ref="action_trips"/>
+    </record>
+    <record id="action_trips_legacy_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_trip_form"/>
+        <field name="act_window_id" ref="action_trips"/>
     </record>
     <record id="view_dock_list" model="ir.ui.view">
         <field name="name">tms.dock.list</field>

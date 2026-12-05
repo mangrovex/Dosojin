@@ -6,10 +6,10 @@ class StockPicking(models.Model):
     _inherit = "stock.picking"
 
     transport_order_id = fields.Many2one(
-        "transport.order", string="Transport Order", check_company=True, index=True, ondelete="restrict"
+        "tms.order", string="Transport Order", check_company=True, index=True, ondelete="restrict"
     )
     transport_trip_id = fields.Many2one(
-        "transport.trip", string="Transport Trip", check_company=True, index=True, ondelete="restrict"
+        "tms.trip", string="Transport Trip", check_company=True, index=True, ondelete="restrict"
     )
 
     @api.constrains("transport_order_id", "transport_trip_id")
@@ -20,7 +20,7 @@ class StockPicking(models.Model):
 
 
 class TransportOrder(models.Model):
-    _inherit = "transport.order"
+    _inherit = "tms.order"
 
     picking_ids = fields.One2many("stock.picking", "transport_order_id", string="Pickings")
     picking_count = fields.Integer(compute="_compute_picking_count")
@@ -52,7 +52,7 @@ class TransportOrder(models.Model):
 
 
 class TransportTrip(models.Model):
-    _inherit = "transport.trip"
+    _inherit = "tms.trip"
 
     picking_ids = fields.One2many("stock.picking", "transport_trip_id", string="Pickings")
     picking_count = fields.Integer(compute="_compute_picking_count")

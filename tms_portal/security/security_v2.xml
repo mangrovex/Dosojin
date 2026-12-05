@@ -68,7 +68,7 @@
         <field name="model_id" ref="tms_execution.model_tms_event"/>
         <field name="domain_force">['|', ('service_order_id.partner_id.commercial_partner_id', '=',
                                           user.partner_id.commercial_partner_id.id),
-                                    ('trip_id.carrier_id.partner_id.commercial_partner_id', '=',
+                                    ('trip_id.carrier_profile_id.partner_id.commercial_partner_id', '=',
                                      user.partner_id.commercial_partner_id.id)]</field>
         <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
     </record>
@@ -77,7 +77,7 @@
         <field name="model_id" ref="tms_execution.model_tms_pod"/>
         <field name="domain_force">['|', ('service_order_id.partner_id.commercial_partner_id', '=',
                                           user.partner_id.commercial_partner_id.id),
-                                    ('trip_id.carrier_id.partner_id.commercial_partner_id', '=',
+                                    ('trip_id.carrier_profile_id.partner_id.commercial_partner_id', '=',
                                      user.partner_id.commercial_partner_id.id)]</field>
         <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
     </record>

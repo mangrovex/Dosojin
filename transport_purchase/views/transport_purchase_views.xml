@@ -1,7 +1,7 @@
 <odoo>
     <record id="transport_order_view_form_purchase" model="ir.ui.view">
-        <field name="name">transport.order.form.purchase</field>
-        <field name="model">transport.order</field>
+        <field name="name">tms.order.form.purchase</field>
+        <field name="model">tms.order</field>
         <field name="inherit_id" ref="transport.transport_order_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">

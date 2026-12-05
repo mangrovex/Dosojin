@@ -30,101 +30,101 @@ msgid "Accept a proof of delivery before completing the trip: %s"
 msgstr "Acepte un comprobante de entrega antes de completar el viaje: %s"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document__state__accepted
+#: model:ir.model.fields.selection,name:transport.selection__tms_document__state__accepted
 #: model:ir.model.fields.selection,name:transport.selection__transport_pod__state__accepted
 msgid "Accepted"
 msgstr "Aceptado"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__message_needaction
+#: model:ir.model.fields,field_description:transport.field_tms_document__message_needaction
 #: model:ir.model.fields,field_description:transport.field_transport_event__message_needaction
 #: model:ir.model.fields,field_description:transport.field_transport_incident__message_needaction
-#: model:ir.model.fields,field_description:transport.field_transport_order__message_needaction
+#: model:ir.model.fields,field_description:transport.field_tms_order__message_needaction
 #: model:ir.model.fields,field_description:transport.field_transport_pod__message_needaction
-#: model:ir.model.fields,field_description:transport.field_transport_trip__message_needaction
+#: model:ir.model.fields,field_description:transport.field_tms_trip__message_needaction
 msgid "Action Needed"
 msgstr "Acción requerida"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__active
-#: model:ir.model.fields,field_description:transport.field_transport_document_type__active
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__active
+#: model:ir.model.fields,field_description:transport.field_tms_document_type__active
 #: model:ir.model.fields,field_description:transport.field_transport_event_type__active
 #: model:ir.model.fields,field_description:transport.field_transport_incident_type__active
-#: model:ir.model.fields,field_description:transport.field_transport_order__active
-#: model:ir.model.fields,field_description:transport.field_transport_service_type__active
-#: model:ir.model.fields,field_description:transport.field_transport_stop_type__active
+#: model:ir.model.fields,field_description:transport.field_tms_order__active
+#: model:ir.model.fields,field_description:transport.field_tms_service_type__active
+#: model:ir.model.fields,field_description:transport.field_tms_stop_type__active
 msgid "Active"
 msgstr "Activo"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__activity_ids
+#: model:ir.model.fields,field_description:transport.field_tms_document__activity_ids
 #: model:ir.model.fields,field_description:transport.field_transport_event__activity_ids
 #: model:ir.model.fields,field_description:transport.field_transport_incident__activity_ids
-#: model:ir.model.fields,field_description:transport.field_transport_order__activity_ids
+#: model:ir.model.fields,field_description:transport.field_tms_order__activity_ids
 #: model:ir.model.fields,field_description:transport.field_transport_pod__activity_ids
-#: model:ir.model.fields,field_description:transport.field_transport_trip__activity_ids
+#: model:ir.model.fields,field_description:transport.field_tms_trip__activity_ids
 msgid "Activities"
 msgstr "Actividades"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__activity_exception_decoration
+#: model:ir.model.fields,field_description:transport.field_tms_document__activity_exception_decoration
 #: model:ir.model.fields,field_description:transport.field_transport_event__activity_exception_decoration
 #: model:ir.model.fields,field_description:transport.field_transport_incident__activity_exception_decoration
-#: model:ir.model.fields,field_description:transport.field_transport_order__activity_exception_decoration
+#: model:ir.model.fields,field_description:transport.field_tms_order__activity_exception_decoration
 #: model:ir.model.fields,field_description:transport.field_transport_pod__activity_exception_decoration
-#: model:ir.model.fields,field_description:transport.field_transport_trip__activity_exception_decoration
+#: model:ir.model.fields,field_description:transport.field_tms_trip__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "Indicador de excepción de actividad"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__activity_state
+#: model:ir.model.fields,field_description:transport.field_tms_document__activity_state
 #: model:ir.model.fields,field_description:transport.field_transport_event__activity_state
 #: model:ir.model.fields,field_description:transport.field_transport_incident__activity_state
-#: model:ir.model.fields,field_description:transport.field_transport_order__activity_state
+#: model:ir.model.fields,field_description:transport.field_tms_order__activity_state
 #: model:ir.model.fields,field_description:transport.field_transport_pod__activity_state
-#: model:ir.model.fields,field_description:transport.field_transport_trip__activity_state
+#: model:ir.model.fields,field_description:transport.field_tms_trip__activity_state
 msgid "Activity State"
 msgstr "Estado de la actividad"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__activity_type_icon
+#: model:ir.model.fields,field_description:transport.field_tms_document__activity_type_icon
 #: model:ir.model.fields,field_description:transport.field_transport_event__activity_type_icon
 #: model:ir.model.fields,field_description:transport.field_transport_incident__activity_type_icon
-#: model:ir.model.fields,field_description:transport.field_transport_order__activity_type_icon
+#: model:ir.model.fields,field_description:transport.field_tms_order__activity_type_icon
 #: model:ir.model.fields,field_description:transport.field_transport_pod__activity_type_icon
-#: model:ir.model.fields,field_description:transport.field_transport_trip__activity_type_icon
+#: model:ir.model.fields,field_description:transport.field_tms_trip__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "Icono del tipo de actividad"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__actual_arrival
+#: model:ir.model.fields,field_description:transport.field_tms_stop__actual_arrival
 msgid "Actual Arrival"
 msgstr "Llegada real"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__actual_departure
+#: model:ir.model.fields,field_description:transport.field_tms_stop__actual_departure
 msgid "Actual Departure"
 msgstr "Salida real"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__actual_end
-#: model:ir.model.fields,field_description:transport.field_transport_trip__actual_end
+#: model:ir.model.fields,field_description:transport.field_tms_order__actual_end
+#: model:ir.model.fields,field_description:transport.field_tms_trip__actual_end
 msgid "Actual End"
 msgstr "Fin real"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__actual_start
-#: model:ir.model.fields,field_description:transport.field_transport_trip__actual_start
+#: model:ir.model.fields,field_description:transport.field_tms_order__actual_start
+#: model:ir.model.fields,field_description:transport.field_tms_trip__actual_start
 msgid "Actual Start"
 msgstr "Inicio real"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__actual_duration_hours
+#: model:ir.model.fields,field_description:transport.field_tms_order__actual_duration_hours
 msgid "Actual duration (h)"
 msgstr "Duración real (h)"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__actual_service_end
+#: model:ir.model.fields,field_description:transport.field_tms_stop__actual_service_end
 msgid "Actual service end"
 msgstr "Fin real del servicio"
 
@@ -135,12 +135,12 @@ msgid "Actual service end cannot be before service start."
 msgstr "El fin real del servicio no puede ser anterior al inicio del servicio."
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__actual_service_start
+#: model:ir.model.fields,field_description:transport.field_tms_stop__actual_service_start
 msgid "Actual service start"
 msgstr "Inicio real del servicio"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__standby_actual_hours
+#: model:ir.model.fields,field_description:transport.field_tms_stop__standby_actual_hours
 msgid "Actual service time (h)"
 msgstr "Tiempo real del servicio (h)"
 
@@ -162,7 +162,7 @@ msgid "Additional trip %s was created."
 msgstr "Se creó el viaje adicional %s."
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__standby_manual_hours
+#: model:ir.model.fields,field_description:transport.field_tms_stop__standby_manual_hours
 msgid "Adjusted Stand By (h)"
 msgstr "Stand By ajustado (h)"
 
@@ -177,12 +177,12 @@ msgid "Advanced planning"
 msgstr "Planificación avanzada"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__execution_mode__all
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__execution_mode__all
 msgid "All execution modes"
 msgstr "Todas las modalidades de ejecución"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__operation_kind__all
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__operation_kind__all
 msgid "All operations"
 msgstr "Todas las operaciones"
 
@@ -223,18 +223,18 @@ msgid "An order already in execution cannot be cancelled."
 msgstr "No se puede cancelar una orden que ya está en ejecución."
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__analyst_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__analyst_id
 #: model:res.groups,name:transport.group_transport_analyst
 msgid "Analyst"
 msgstr "Analista"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__analyst_note
+#: model:ir.model.fields,field_description:transport.field_tms_order__analyst_note
 msgid "Analyst Note"
 msgstr "Nota del analista"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__analyst_reviewed_at
+#: model:ir.model.fields,field_description:transport.field_tms_order__analyst_reviewed_at
 msgid "Analyst Reviewed At"
 msgstr "Fecha de revisión del analista"
 
@@ -256,17 +256,17 @@ msgid "Analyst review approved; operation is ready for Financial."
 msgstr "Revisión del analista aprobada; la operación está lista para el personal financiero."
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__appointment_datetime
+#: model:ir.model.fields,field_description:transport.field_tms_stop__appointment_datetime
 msgid "Appointment"
 msgstr "Cita"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__appointment_reference
+#: model:ir.model.fields,field_description:transport.field_tms_stop__appointment_reference
 msgid "Appointment reference"
 msgstr "Referencia de la cita"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__appointment_kind
+#: model:ir.model.fields,field_description:transport.field_tms_stop__appointment_kind
 msgid "Appointment type"
 msgstr "Tipo de cita"
 
@@ -276,7 +276,7 @@ msgid "Approve analyst review"
 msgstr "Aprobar revisión del analista"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__review_state__analyst_approved
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__review_state__analyst_approved
 msgid "Approved by analyst"
 msgstr "Aprobado por el analista"
 
@@ -296,42 +296,42 @@ msgid "Assign resources"
 msgstr "Asignar recursos"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__message_attachment_count
+#: model:ir.model.fields,field_description:transport.field_tms_document__message_attachment_count
 #: model:ir.model.fields,field_description:transport.field_transport_event__message_attachment_count
 #: model:ir.model.fields,field_description:transport.field_transport_incident__message_attachment_count
-#: model:ir.model.fields,field_description:transport.field_transport_order__message_attachment_count
+#: model:ir.model.fields,field_description:transport.field_tms_order__message_attachment_count
 #: model:ir.model.fields,field_description:transport.field_transport_pod__message_attachment_count
-#: model:ir.model.fields,field_description:transport.field_transport_trip__message_attachment_count
+#: model:ir.model.fields,field_description:transport.field_tms_trip__message_attachment_count
 msgid "Attachment Count"
 msgstr "Número de archivos adjuntos"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__blocking_stage__analysis
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__blocking_stage__analysis
 msgid "Before analyst review"
 msgstr "Antes de la revisión del analista"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__blocking_stage__dispatch
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__blocking_stage__dispatch
 msgid "Before dispatch"
 msgstr "Antes del despacho"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__blocking_stage__financial
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__blocking_stage__financial
 msgid "Before financial closure"
 msgstr "Antes del cierre financiero"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__blocking_stage__ready
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__blocking_stage__ready
 msgid "Before ready"
 msgstr "Antes de marcar como lista"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__standby_excess_hours
+#: model:ir.model.fields,field_description:transport.field_tms_stop__standby_excess_hours
 msgid "Billable Stand By (h)"
 msgstr "Stand By facturable (h)"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__blocking_stage
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__blocking_stage
 msgid "Blocking Stage"
 msgstr "Etapa de bloqueo"
 
@@ -348,24 +348,24 @@ msgid "Cancel the active trip before cancelling the order."
 msgstr "Cancele el viaje activo antes de cancelar la orden."
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__state__cancelled
-#: model:ir.model.fields.selection,name:transport.selection__transport_trip__state__cancelled
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__state__cancelled
+#: model:ir.model.fields.selection,name:transport.selection__tms_trip__state__cancelled
 msgid "Cancelled"
 msgstr "Cancelado"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__cargo_ids
+#: model:ir.model.fields,field_description:transport.field_tms_order__cargo_ids
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_form
 msgid "Cargo"
 msgstr "Carga"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__cargo_type
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__cargo_type
 msgid "Cargo Type"
 msgstr "Tipo de carga"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__movement_type__cargo_pickup
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__movement_type__cargo_pickup
 msgid "Cargo pickup"
 msgstr "Retiro de carga"
 
@@ -375,26 +375,26 @@ msgid "Cargo quantities cannot be negative."
 msgstr "Las cantidades de carga no pueden ser negativas."
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__carrier_id
-#: model:ir.model.fields,field_description:transport.field_transport_trip__carrier_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__carrier_id
+#: model:ir.model.fields,field_description:transport.field_tms_trip__carrier_id
 msgid "Carrier"
 msgstr "Transportista"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_trip__chassis_reference
+#: model:ir.model.fields,field_description:transport.field_tms_trip__chassis_reference
 msgid "Chassis"
 msgstr "Chasis"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__state__completed
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__state__completed
 msgid "Closed"
 msgstr "Cerrado"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document_type__code
+#: model:ir.model.fields,field_description:transport.field_tms_document_type__code
 #: model:ir.model.fields,field_description:transport.field_transport_event_type__code
-#: model:ir.model.fields,field_description:transport.field_transport_service_type__code
-#: model:ir.model.fields,field_description:transport.field_transport_stop_type__code
+#: model:ir.model.fields,field_description:transport.field_tms_service_type__code
+#: model:ir.model.fields,field_description:transport.field_tms_stop_type__code
 msgid "Code"
 msgstr "Código"
 
@@ -404,25 +404,25 @@ msgid "Commercial"
 msgstr "Comercial"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__company_id
-#: model:ir.model.fields,field_description:transport.field_transport_document__company_id
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__company_id
-#: model:ir.model.fields,field_description:transport.field_transport_document_type__company_id
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__company_id
+#: model:ir.model.fields,field_description:transport.field_tms_document__company_id
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__company_id
+#: model:ir.model.fields,field_description:transport.field_tms_document_type__company_id
 #: model:ir.model.fields,field_description:transport.field_transport_event__company_id
 #: model:ir.model.fields,field_description:transport.field_transport_event_type__company_id
 #: model:ir.model.fields,field_description:transport.field_transport_incident__company_id
 #: model:ir.model.fields,field_description:transport.field_transport_incident_type__company_id
-#: model:ir.model.fields,field_description:transport.field_transport_order__company_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__company_id
 #: model:ir.model.fields,field_description:transport.field_transport_pod__company_id
-#: model:ir.model.fields,field_description:transport.field_transport_service_type__company_id
-#: model:ir.model.fields,field_description:transport.field_transport_stop__company_id
-#: model:ir.model.fields,field_description:transport.field_transport_stop_type__company_id
-#: model:ir.model.fields,field_description:transport.field_transport_trip__company_id
+#: model:ir.model.fields,field_description:transport.field_tms_service_type__company_id
+#: model:ir.model.fields,field_description:transport.field_tms_stop__company_id
+#: model:ir.model.fields,field_description:transport.field_tms_stop_type__company_id
+#: model:ir.model.fields,field_description:transport.field_tms_trip__company_id
 msgid "Company"
 msgstr "Empresa"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__document_status__complete
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__document_status__complete
 #: model_terms:ir.ui.view,arch_db:transport.transport_trip_view_form
 msgid "Complete"
 msgstr "Completar"
@@ -434,7 +434,7 @@ msgid "Complete the following before planning: %s"
 msgstr "Complete lo siguiente antes de planificar: %s"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_trip__state__completed
+#: model:ir.model.fields.selection,name:transport.selection__tms_trip__state__completed
 msgid "Completed"
 msgstr "Completado"
 
@@ -444,17 +444,17 @@ msgid "Configuration"
 msgstr "Configuración"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__contact_id
+#: model:ir.model.fields,field_description:transport.field_tms_stop__contact_id
 msgid "Contact"
 msgstr "Contacto"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_cargo__cargo_type__container
+#: model:ir.model.fields.selection,name:transport.selection__tms_cargo__cargo_type__container
 msgid "Container"
 msgstr "Contenedor"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__operation_origin__contract
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__operation_origin__contract
 msgid "Contract / rate"
 msgstr "Contrato / tarifa"
 
@@ -464,44 +464,44 @@ msgid "Control"
 msgstr "Control"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__coordinator_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__coordinator_id
 #: model:res.groups,name:transport.group_transport_operations
 msgid "Coordinator"
 msgstr "Coordinador"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__create_uid
-#: model:ir.model.fields,field_description:transport.field_transport_document__create_uid
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__create_uid
-#: model:ir.model.fields,field_description:transport.field_transport_document_type__create_uid
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__create_uid
+#: model:ir.model.fields,field_description:transport.field_tms_document__create_uid
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__create_uid
+#: model:ir.model.fields,field_description:transport.field_tms_document_type__create_uid
 #: model:ir.model.fields,field_description:transport.field_transport_event__create_uid
 #: model:ir.model.fields,field_description:transport.field_transport_event_type__create_uid
 #: model:ir.model.fields,field_description:transport.field_transport_incident__create_uid
 #: model:ir.model.fields,field_description:transport.field_transport_incident_type__create_uid
-#: model:ir.model.fields,field_description:transport.field_transport_order__create_uid
+#: model:ir.model.fields,field_description:transport.field_tms_order__create_uid
 #: model:ir.model.fields,field_description:transport.field_transport_pod__create_uid
-#: model:ir.model.fields,field_description:transport.field_transport_service_type__create_uid
-#: model:ir.model.fields,field_description:transport.field_transport_stop__create_uid
-#: model:ir.model.fields,field_description:transport.field_transport_stop_type__create_uid
-#: model:ir.model.fields,field_description:transport.field_transport_trip__create_uid
+#: model:ir.model.fields,field_description:transport.field_tms_service_type__create_uid
+#: model:ir.model.fields,field_description:transport.field_tms_stop__create_uid
+#: model:ir.model.fields,field_description:transport.field_tms_stop_type__create_uid
+#: model:ir.model.fields,field_description:transport.field_tms_trip__create_uid
 msgid "Created by"
 msgstr "Creado por"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__create_date
-#: model:ir.model.fields,field_description:transport.field_transport_document__create_date
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__create_date
-#: model:ir.model.fields,field_description:transport.field_transport_document_type__create_date
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__create_date
+#: model:ir.model.fields,field_description:transport.field_tms_document__create_date
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__create_date
+#: model:ir.model.fields,field_description:transport.field_tms_document_type__create_date
 #: model:ir.model.fields,field_description:transport.field_transport_event__create_date
 #: model:ir.model.fields,field_description:transport.field_transport_event_type__create_date
 #: model:ir.model.fields,field_description:transport.field_transport_incident__create_date
 #: model:ir.model.fields,field_description:transport.field_transport_incident_type__create_date
-#: model:ir.model.fields,field_description:transport.field_transport_order__create_date
+#: model:ir.model.fields,field_description:transport.field_tms_order__create_date
 #: model:ir.model.fields,field_description:transport.field_transport_pod__create_date
-#: model:ir.model.fields,field_description:transport.field_transport_service_type__create_date
-#: model:ir.model.fields,field_description:transport.field_transport_stop__create_date
-#: model:ir.model.fields,field_description:transport.field_transport_stop_type__create_date
-#: model:ir.model.fields,field_description:transport.field_transport_trip__create_date
+#: model:ir.model.fields,field_description:transport.field_tms_service_type__create_date
+#: model:ir.model.fields,field_description:transport.field_tms_stop__create_date
+#: model:ir.model.fields,field_description:transport.field_tms_stop_type__create_date
+#: model:ir.model.fields,field_description:transport.field_tms_trip__create_date
 msgid "Created on"
 msgstr "Creado el"
 
@@ -511,23 +511,23 @@ msgid "Currency"
 msgstr "Moneda"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__customer_id
-#: model:ir.model.fields,field_description:transport.field_transport_trip__dispatch_customer_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__customer_id
+#: model:ir.model.fields,field_description:transport.field_tms_trip__dispatch_customer_id
 msgid "Customer"
 msgstr "Cliente"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__customer_reference
+#: model:ir.model.fields,field_description:transport.field_tms_order__customer_reference
 msgid "Customer Reference"
 msgstr "Referencia del cliente"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_cargo__cargo_type__dangerous
+#: model:ir.model.fields.selection,name:transport.selection__tms_cargo__cargo_type__dangerous
 msgid "Dangerous"
 msgstr "Peligrosa"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_trip__is_delayed
+#: model:ir.model.fields,field_description:transport.field_tms_trip__is_delayed
 msgid "Delayed"
 msgstr "Retrasado"
 
@@ -537,8 +537,8 @@ msgid "Deliver"
 msgstr "Entregar"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__state__delivered
-#: model:ir.model.fields.selection,name:transport.selection__transport_trip__state__delivered
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__state__delivered
+#: model:ir.model.fields.selection,name:transport.selection__tms_trip__state__delivered
 msgid "Delivered"
 msgstr "Entregado"
 
@@ -548,7 +548,7 @@ msgid "Delivered At"
 msgstr "Fecha de entrega"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__movement_type__delivery
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__movement_type__delivery
 msgid "Delivery"
 msgstr "Entrega"
 
@@ -563,25 +563,25 @@ msgid "Departure"
 msgstr "Salida"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_stop__appointment_kind__depot
-#: model:ir.model.fields.selection,name:transport.selection__transport_stop__stop_kind__depot
+#: model:ir.model.fields.selection,name:transport.selection__tms_stop__appointment_kind__depot
+#: model:ir.model.fields.selection,name:transport.selection__tms_stop__stop_kind__depot
 msgid "Depot"
 msgstr "Depósito"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__description
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__description
 #: model:ir.model.fields,field_description:transport.field_transport_incident__description
 msgid "Description"
 msgstr "Descripción"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__destination_partner_id
-#: model:ir.model.fields,field_description:transport.field_transport_trip__dispatch_destination_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__destination_partner_id
+#: model:ir.model.fields,field_description:transport.field_tms_trip__dispatch_destination_id
 msgid "Destination"
 msgstr "Destino"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__operation_origin__direct
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__operation_origin__direct
 msgid "Direct request"
 msgstr "Solicitud directa"
 
@@ -596,40 +596,40 @@ msgid "Dispatch notes"
 msgstr "Notas de despacho"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_trip__primary_order_id
+#: model:ir.model.fields,field_description:transport.field_tms_trip__primary_order_id
 msgid "Dispatch order"
 msgstr "Orden de despacho"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_trip__state__dispatched
+#: model:ir.model.fields.selection,name:transport.selection__tms_trip__state__dispatched
 msgid "Dispatched"
 msgstr "Despachado"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__display_name
-#: model:ir.model.fields,field_description:transport.field_transport_document__display_name
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__display_name
-#: model:ir.model.fields,field_description:transport.field_transport_document_type__display_name
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__display_name
+#: model:ir.model.fields,field_description:transport.field_tms_document__display_name
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__display_name
+#: model:ir.model.fields,field_description:transport.field_tms_document_type__display_name
 #: model:ir.model.fields,field_description:transport.field_transport_event__display_name
 #: model:ir.model.fields,field_description:transport.field_transport_event_type__display_name
 #: model:ir.model.fields,field_description:transport.field_transport_incident__display_name
 #: model:ir.model.fields,field_description:transport.field_transport_incident_type__display_name
-#: model:ir.model.fields,field_description:transport.field_transport_order__display_name
+#: model:ir.model.fields,field_description:transport.field_tms_order__display_name
 #: model:ir.model.fields,field_description:transport.field_transport_pod__display_name
-#: model:ir.model.fields,field_description:transport.field_transport_service_type__display_name
-#: model:ir.model.fields,field_description:transport.field_transport_stop__display_name
-#: model:ir.model.fields,field_description:transport.field_transport_stop_type__display_name
-#: model:ir.model.fields,field_description:transport.field_transport_trip__display_name
+#: model:ir.model.fields,field_description:transport.field_tms_service_type__display_name
+#: model:ir.model.fields,field_description:transport.field_tms_stop__display_name
+#: model:ir.model.fields,field_description:transport.field_tms_stop_type__display_name
+#: model:ir.model.fields,field_description:transport.field_tms_trip__display_name
 msgid "Display Name"
 msgstr "Nombre en pantalla"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__document_date
+#: model:ir.model.fields,field_description:transport.field_tms_document__document_date
 msgid "Document Date"
 msgstr "Fecha del documento"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__document_missing_count
+#: model:ir.model.fields,field_description:transport.field_tms_order__document_missing_count
 msgid "Document Missing Count"
 msgstr "Número de documentos faltantes"
 
@@ -640,13 +640,13 @@ msgid "Document Requirements"
 msgstr "Requisitos documentales"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__document_status
+#: model:ir.model.fields,field_description:transport.field_tms_order__document_status
 msgid "Document Status"
 msgstr "Estado del documento"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__document_type_id
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__document_type_id
+#: model:ir.model.fields,field_description:transport.field_tms_document__document_type_id
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__document_type_id
 msgid "Document Type"
 msgstr "Tipo de documento"
 
@@ -657,7 +657,7 @@ msgid "Document Types"
 msgstr "Tipos de documento"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__document_ids
+#: model:ir.model.fields,field_description:transport.field_tms_order__document_ids
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_form
 msgid "Documents"
 msgstr "Documentos"
@@ -668,25 +668,25 @@ msgid "Documents missing"
 msgstr "Documentos faltantes"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document__state__draft
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__state__draft
+#: model:ir.model.fields.selection,name:transport.selection__tms_document__state__draft
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__state__draft
 #: model:ir.model.fields.selection,name:transport.selection__transport_pod__state__draft
-#: model:ir.model.fields.selection,name:transport.selection__transport_trip__state__draft
+#: model:ir.model.fields.selection,name:transport.selection__tms_trip__state__draft
 msgid "Draft"
 msgstr "Borrador"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__duration_deviation_hours
+#: model:ir.model.fields,field_description:transport.field_tms_order__duration_deviation_hours
 msgid "Duration deviation (h)"
 msgstr "Desviación de la duración (h)"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__movement_type__empty_pickup
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__movement_type__empty_pickup
 msgid "Empty pickup"
 msgstr "Retiro de contenedor vacío"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__movement_type__empty_return
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__movement_type__empty_return
 msgid "Empty return"
 msgstr "Devolución de contenedor vacío"
 
@@ -718,7 +718,7 @@ msgid "Event Types"
 msgstr "Tipos de evento"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__event_ids
+#: model:ir.model.fields,field_description:transport.field_tms_order__event_ids
 msgid "Events"
 msgstr "Eventos"
 
@@ -740,25 +740,25 @@ msgid "Execution"
 msgstr "Ejecución"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__execution_mode
-#: model:ir.model.fields,field_description:transport.field_transport_order__execution_mode
-#: model:ir.model.fields,field_description:transport.field_transport_trip__execution_mode
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__execution_mode
+#: model:ir.model.fields,field_description:transport.field_tms_order__execution_mode
+#: model:ir.model.fields,field_description:transport.field_tms_trip__execution_mode
 msgid "Execution Mode"
 msgstr "Modalidad de ejecución"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_trip__stop_ids
+#: model:ir.model.fields,field_description:transport.field_tms_trip__stop_ids
 #: model_terms:ir.ui.view,arch_db:transport.transport_trip_view_form
 msgid "Execution stops"
 msgstr "Paradas de ejecución"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__trip_id
+#: model:ir.model.fields,field_description:transport.field_tms_stop__trip_id
 msgid "Execution trip"
 msgstr "Viaje de ejecución"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__expiry_date
+#: model:ir.model.fields,field_description:transport.field_tms_document__expiry_date
 msgid "Expiry Date"
 msgstr "Fecha de vencimiento"
 
@@ -769,32 +769,32 @@ msgid "Explain every manual Stand By adjustment."
 msgstr "Explique cada ajuste manual de Stand By."
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__operation_kind__export
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__operation_kind__export
-#: model:ir.model.fields.selection,name:transport.selection__transport_service_type__operation_kind__export
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__operation_kind__export
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__operation_kind__export
+#: model:ir.model.fields.selection,name:transport.selection__tms_service_type__operation_kind__export
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_search
 msgid "Export"
 msgstr "Exportación"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__external_driver_id
-#: model:ir.model.fields,field_description:transport.field_transport_trip__external_driver_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__external_driver_id
+#: model:ir.model.fields,field_description:transport.field_tms_trip__external_driver_id
 msgid "External Driver"
 msgstr "Conductor externo"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__external_reference
+#: model:ir.model.fields,field_description:transport.field_tms_order__external_reference
 msgid "External Reference"
 msgstr "Referencia externa"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__external_vehicle_plate
-#: model:ir.model.fields,field_description:transport.field_transport_trip__external_vehicle_plate
+#: model:ir.model.fields,field_description:transport.field_tms_order__external_vehicle_plate
+#: model:ir.model.fields,field_description:transport.field_tms_trip__external_vehicle_plate
 msgid "External Vehicle Plate"
 msgstr "Placa del vehículo externo"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__transport_mode__fcl
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__transport_mode__fcl
 msgid "FCL"
 msgstr "FCL"
 
@@ -805,7 +805,7 @@ msgid "FCL/LCL mode"
 msgstr "Modalidad FCL/LCL"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__attachment_ids
+#: model:ir.model.fields,field_description:transport.field_tms_document__attachment_ids
 msgid "Files"
 msgstr "Archivos"
 
@@ -815,12 +815,12 @@ msgid "Financial"
 msgstr "Financiero"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__financial_note
+#: model:ir.model.fields,field_description:transport.field_tms_order__financial_note
 msgid "Financial Note"
 msgstr "Nota financiera"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__financial_reviewed_at
+#: model:ir.model.fields,field_description:transport.field_tms_order__financial_reviewed_at
 msgid "Financial Reviewed At"
 msgstr "Fecha de revisión financiera"
 
@@ -836,141 +836,141 @@ msgid "Financial notes"
 msgstr "Notas financieras"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__financial_reviewer_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__financial_reviewer_id
 msgid "Financial reviewer"
 msgstr "Responsable de la revisión financiera"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__review_state__financial_closed
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__review_state__financial_closed
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_search
 msgid "Financially closed"
 msgstr "Cerrado financieramente"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__message_follower_ids
+#: model:ir.model.fields,field_description:transport.field_tms_document__message_follower_ids
 #: model:ir.model.fields,field_description:transport.field_transport_event__message_follower_ids
 #: model:ir.model.fields,field_description:transport.field_transport_incident__message_follower_ids
-#: model:ir.model.fields,field_description:transport.field_transport_order__message_follower_ids
+#: model:ir.model.fields,field_description:transport.field_tms_order__message_follower_ids
 #: model:ir.model.fields,field_description:transport.field_transport_pod__message_follower_ids
-#: model:ir.model.fields,field_description:transport.field_transport_trip__message_follower_ids
+#: model:ir.model.fields,field_description:transport.field_tms_trip__message_follower_ids
 msgid "Followers"
 msgstr "Seguidores"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__message_partner_ids
+#: model:ir.model.fields,field_description:transport.field_tms_document__message_partner_ids
 #: model:ir.model.fields,field_description:transport.field_transport_event__message_partner_ids
 #: model:ir.model.fields,field_description:transport.field_transport_incident__message_partner_ids
-#: model:ir.model.fields,field_description:transport.field_transport_order__message_partner_ids
+#: model:ir.model.fields,field_description:transport.field_tms_order__message_partner_ids
 #: model:ir.model.fields,field_description:transport.field_transport_pod__message_partner_ids
-#: model:ir.model.fields,field_description:transport.field_transport_trip__message_partner_ids
+#: model:ir.model.fields,field_description:transport.field_tms_trip__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Seguidores (contactos)"
 
 #. module: transport
-#: model:ir.model.fields,help:transport.field_transport_document__activity_type_icon
+#: model:ir.model.fields,help:transport.field_tms_document__activity_type_icon
 #: model:ir.model.fields,help:transport.field_transport_event__activity_type_icon
 #: model:ir.model.fields,help:transport.field_transport_incident__activity_type_icon
-#: model:ir.model.fields,help:transport.field_transport_order__activity_type_icon
+#: model:ir.model.fields,help:transport.field_tms_order__activity_type_icon
 #: model:ir.model.fields,help:transport.field_transport_pod__activity_type_icon
-#: model:ir.model.fields,help:transport.field_transport_trip__activity_type_icon
+#: model:ir.model.fields,help:transport.field_tms_trip__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Icono de Font Awesome, por ejemplo, fa-tasks"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__has_message
+#: model:ir.model.fields,field_description:transport.field_tms_document__has_message
 #: model:ir.model.fields,field_description:transport.field_transport_event__has_message
 #: model:ir.model.fields,field_description:transport.field_transport_incident__has_message
-#: model:ir.model.fields,field_description:transport.field_transport_order__has_message
+#: model:ir.model.fields,field_description:transport.field_tms_order__has_message
 #: model:ir.model.fields,field_description:transport.field_transport_pod__has_message
-#: model:ir.model.fields,field_description:transport.field_transport_trip__has_message
+#: model:ir.model.fields,field_description:transport.field_tms_trip__has_message
 msgid "Has Message"
 msgstr "Tiene mensajes"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__id
-#: model:ir.model.fields,field_description:transport.field_transport_document__id
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__id
-#: model:ir.model.fields,field_description:transport.field_transport_document_type__id
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__id
+#: model:ir.model.fields,field_description:transport.field_tms_document__id
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__id
+#: model:ir.model.fields,field_description:transport.field_tms_document_type__id
 #: model:ir.model.fields,field_description:transport.field_transport_event__id
 #: model:ir.model.fields,field_description:transport.field_transport_event_type__id
 #: model:ir.model.fields,field_description:transport.field_transport_incident__id
 #: model:ir.model.fields,field_description:transport.field_transport_incident_type__id
-#: model:ir.model.fields,field_description:transport.field_transport_order__id
+#: model:ir.model.fields,field_description:transport.field_tms_order__id
 #: model:ir.model.fields,field_description:transport.field_transport_pod__id
-#: model:ir.model.fields,field_description:transport.field_transport_service_type__id
-#: model:ir.model.fields,field_description:transport.field_transport_stop__id
-#: model:ir.model.fields,field_description:transport.field_transport_stop_type__id
-#: model:ir.model.fields,field_description:transport.field_transport_trip__id
+#: model:ir.model.fields,field_description:transport.field_tms_service_type__id
+#: model:ir.model.fields,field_description:transport.field_tms_stop__id
+#: model:ir.model.fields,field_description:transport.field_tms_stop_type__id
+#: model:ir.model.fields,field_description:transport.field_tms_trip__id
 msgid "ID"
 msgstr "ID"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__activity_exception_icon
+#: model:ir.model.fields,field_description:transport.field_tms_document__activity_exception_icon
 #: model:ir.model.fields,field_description:transport.field_transport_event__activity_exception_icon
 #: model:ir.model.fields,field_description:transport.field_transport_incident__activity_exception_icon
-#: model:ir.model.fields,field_description:transport.field_transport_order__activity_exception_icon
+#: model:ir.model.fields,field_description:transport.field_tms_order__activity_exception_icon
 #: model:ir.model.fields,field_description:transport.field_transport_pod__activity_exception_icon
-#: model:ir.model.fields,field_description:transport.field_transport_trip__activity_exception_icon
+#: model:ir.model.fields,field_description:transport.field_tms_trip__activity_exception_icon
 msgid "Icon"
 msgstr "Icono"
 
 #. module: transport
-#: model:ir.model.fields,help:transport.field_transport_document__activity_exception_icon
+#: model:ir.model.fields,help:transport.field_tms_document__activity_exception_icon
 #: model:ir.model.fields,help:transport.field_transport_event__activity_exception_icon
 #: model:ir.model.fields,help:transport.field_transport_incident__activity_exception_icon
-#: model:ir.model.fields,help:transport.field_transport_order__activity_exception_icon
+#: model:ir.model.fields,help:transport.field_tms_order__activity_exception_icon
 #: model:ir.model.fields,help:transport.field_transport_pod__activity_exception_icon
-#: model:ir.model.fields,help:transport.field_transport_trip__activity_exception_icon
+#: model:ir.model.fields,help:transport.field_tms_trip__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "Icono que indica una actividad con excepción."
 
 #. module: transport
-#: model:ir.model.fields,help:transport.field_transport_document__message_needaction
+#: model:ir.model.fields,help:transport.field_tms_document__message_needaction
 #: model:ir.model.fields,help:transport.field_transport_event__message_needaction
 #: model:ir.model.fields,help:transport.field_transport_incident__message_needaction
-#: model:ir.model.fields,help:transport.field_transport_order__message_needaction
+#: model:ir.model.fields,help:transport.field_tms_order__message_needaction
 #: model:ir.model.fields,help:transport.field_transport_pod__message_needaction
-#: model:ir.model.fields,help:transport.field_transport_trip__message_needaction
+#: model:ir.model.fields,help:transport.field_tms_trip__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "Si está marcado, los nuevos mensajes requieren su atención."
 
 #. module: transport
-#: model:ir.model.fields,help:transport.field_transport_document__message_has_error
-#: model:ir.model.fields,help:transport.field_transport_document__message_has_sms_error
+#: model:ir.model.fields,help:transport.field_tms_document__message_has_error
+#: model:ir.model.fields,help:transport.field_tms_document__message_has_sms_error
 #: model:ir.model.fields,help:transport.field_transport_event__message_has_error
 #: model:ir.model.fields,help:transport.field_transport_event__message_has_sms_error
 #: model:ir.model.fields,help:transport.field_transport_incident__message_has_error
 #: model:ir.model.fields,help:transport.field_transport_incident__message_has_sms_error
-#: model:ir.model.fields,help:transport.field_transport_order__message_has_error
-#: model:ir.model.fields,help:transport.field_transport_order__message_has_sms_error
+#: model:ir.model.fields,help:transport.field_tms_order__message_has_error
+#: model:ir.model.fields,help:transport.field_tms_order__message_has_sms_error
 #: model:ir.model.fields,help:transport.field_transport_pod__message_has_error
 #: model:ir.model.fields,help:transport.field_transport_pod__message_has_sms_error
-#: model:ir.model.fields,help:transport.field_transport_trip__message_has_error
-#: model:ir.model.fields,help:transport.field_transport_trip__message_has_sms_error
+#: model:ir.model.fields,help:transport.field_tms_trip__message_has_error
+#: model:ir.model.fields,help:transport.field_tms_trip__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__operation_kind__import
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__operation_kind__import
-#: model:ir.model.fields.selection,name:transport.selection__transport_service_type__operation_kind__import
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__operation_kind__import
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__operation_kind__import
+#: model:ir.model.fields.selection,name:transport.selection__tms_service_type__operation_kind__import
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_search
 msgid "Import"
 msgstr "Importación"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__state__in_progress
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__state__in_progress
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_search
 msgid "In progress"
 msgstr "En progreso"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_trip__state__in_transit
+#: model:ir.model.fields.selection,name:transport.selection__tms_trip__state__in_transit
 msgid "In transit"
 msgstr "En tránsito"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__incident_count
+#: model:ir.model.fields,field_description:transport.field_tms_order__incident_count
 msgid "Incident Count"
 msgstr "Número de incidencias"
 
@@ -993,84 +993,84 @@ msgstr "Tipos de incidencia"
 #. module: transport
 #. odoo-python
 #: code:addons/transport/models/transport_order.py:0
-#: model:ir.model.fields,field_description:transport.field_transport_order__incident_ids
+#: model:ir.model.fields,field_description:transport.field_tms_order__incident_ids
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_form
 msgid "Incidents"
 msgstr "Incidencias"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__free_time_hours
+#: model:ir.model.fields,field_description:transport.field_tms_stop__free_time_hours
 msgid "Included free time (h)"
 msgstr "Tiempo libre incluido (h)"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__instructions
+#: model:ir.model.fields,field_description:transport.field_tms_stop__instructions
 msgid "Instructions"
 msgstr "Instrucciones"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__message_is_follower
+#: model:ir.model.fields,field_description:transport.field_tms_document__message_is_follower
 #: model:ir.model.fields,field_description:transport.field_transport_event__message_is_follower
 #: model:ir.model.fields,field_description:transport.field_transport_incident__message_is_follower
-#: model:ir.model.fields,field_description:transport.field_transport_order__message_is_follower
+#: model:ir.model.fields,field_description:transport.field_tms_order__message_is_follower
 #: model:ir.model.fields,field_description:transport.field_transport_pod__message_is_follower
-#: model:ir.model.fields,field_description:transport.field_transport_trip__message_is_follower
+#: model:ir.model.fields,field_description:transport.field_tms_trip__message_is_follower
 msgid "Is Follower"
 msgstr "Es seguidor"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__transport_mode__lcl
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__transport_mode__lcl
 msgid "LCL"
 msgstr "LCL"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__write_uid
-#: model:ir.model.fields,field_description:transport.field_transport_document__write_uid
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__write_uid
-#: model:ir.model.fields,field_description:transport.field_transport_document_type__write_uid
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__write_uid
+#: model:ir.model.fields,field_description:transport.field_tms_document__write_uid
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__write_uid
+#: model:ir.model.fields,field_description:transport.field_tms_document_type__write_uid
 #: model:ir.model.fields,field_description:transport.field_transport_event__write_uid
 #: model:ir.model.fields,field_description:transport.field_transport_event_type__write_uid
 #: model:ir.model.fields,field_description:transport.field_transport_incident__write_uid
 #: model:ir.model.fields,field_description:transport.field_transport_incident_type__write_uid
-#: model:ir.model.fields,field_description:transport.field_transport_order__write_uid
+#: model:ir.model.fields,field_description:transport.field_tms_order__write_uid
 #: model:ir.model.fields,field_description:transport.field_transport_pod__write_uid
-#: model:ir.model.fields,field_description:transport.field_transport_service_type__write_uid
-#: model:ir.model.fields,field_description:transport.field_transport_stop__write_uid
-#: model:ir.model.fields,field_description:transport.field_transport_stop_type__write_uid
-#: model:ir.model.fields,field_description:transport.field_transport_trip__write_uid
+#: model:ir.model.fields,field_description:transport.field_tms_service_type__write_uid
+#: model:ir.model.fields,field_description:transport.field_tms_stop__write_uid
+#: model:ir.model.fields,field_description:transport.field_tms_stop_type__write_uid
+#: model:ir.model.fields,field_description:transport.field_tms_trip__write_uid
 msgid "Last Updated by"
 msgstr "Última actualización por"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__write_date
-#: model:ir.model.fields,field_description:transport.field_transport_document__write_date
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__write_date
-#: model:ir.model.fields,field_description:transport.field_transport_document_type__write_date
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__write_date
+#: model:ir.model.fields,field_description:transport.field_tms_document__write_date
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__write_date
+#: model:ir.model.fields,field_description:transport.field_tms_document_type__write_date
 #: model:ir.model.fields,field_description:transport.field_transport_event__write_date
 #: model:ir.model.fields,field_description:transport.field_transport_event_type__write_date
 #: model:ir.model.fields,field_description:transport.field_transport_incident__write_date
 #: model:ir.model.fields,field_description:transport.field_transport_incident_type__write_date
-#: model:ir.model.fields,field_description:transport.field_transport_order__write_date
+#: model:ir.model.fields,field_description:transport.field_tms_order__write_date
 #: model:ir.model.fields,field_description:transport.field_transport_pod__write_date
-#: model:ir.model.fields,field_description:transport.field_transport_service_type__write_date
-#: model:ir.model.fields,field_description:transport.field_transport_stop__write_date
-#: model:ir.model.fields,field_description:transport.field_transport_stop_type__write_date
-#: model:ir.model.fields,field_description:transport.field_transport_trip__write_date
+#: model:ir.model.fields,field_description:transport.field_tms_service_type__write_date
+#: model:ir.model.fields,field_description:transport.field_tms_stop__write_date
+#: model:ir.model.fields,field_description:transport.field_tms_stop_type__write_date
+#: model:ir.model.fields,field_description:transport.field_tms_trip__write_date
 msgid "Last Updated on"
 msgstr "Última actualización el"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__state__ready
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__state__ready
 msgid "Legacy: ready to plan"
 msgstr "Heredado: listo para planificar"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__movement_type__loaded_transport
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__movement_type__loaded_transport
 msgid "Loaded transport"
 msgstr "Transporte de carga"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_stop__stop_kind__loading
+#: model:ir.model.fields.selection,name:transport.selection__tms_stop__stop_kind__loading
 msgid "Loading"
 msgstr "Carga"
 
@@ -1080,50 +1080,50 @@ msgid "Local"
 msgstr "Local"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__operation_kind__local
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__operation_kind__local
-#: model:ir.model.fields.selection,name:transport.selection__transport_service_type__operation_kind__local
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__operation_kind__local
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__operation_kind__local
+#: model:ir.model.fields.selection,name:transport.selection__tms_service_type__operation_kind__local
 msgid "Local / National"
 msgstr "Local / nacional"
 
 #. module: transport
 #: model:ir.model.fields,field_description:transport.field_transport_event__location
-#: model:ir.model.fields,field_description:transport.field_transport_stop__partner_id
+#: model:ir.model.fields,field_description:transport.field_tms_stop__partner_id
 msgid "Location"
 msgstr "Ubicación"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_cargo__cargo_type__loose
+#: model:ir.model.fields.selection,name:transport.selection__tms_cargo__cargo_type__loose
 msgid "Loose cargo"
 msgstr "Carga suelta"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__standby_manual_override
+#: model:ir.model.fields,field_description:transport.field_tms_stop__standby_manual_override
 msgid "Manual Stand By adjustment"
 msgstr "Ajuste manual de Stand By"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__message_has_error
+#: model:ir.model.fields,field_description:transport.field_tms_document__message_has_error
 #: model:ir.model.fields,field_description:transport.field_transport_event__message_has_error
 #: model:ir.model.fields,field_description:transport.field_transport_incident__message_has_error
-#: model:ir.model.fields,field_description:transport.field_transport_order__message_has_error
+#: model:ir.model.fields,field_description:transport.field_tms_order__message_has_error
 #: model:ir.model.fields,field_description:transport.field_transport_pod__message_has_error
-#: model:ir.model.fields,field_description:transport.field_transport_trip__message_has_error
+#: model:ir.model.fields,field_description:transport.field_tms_trip__message_has_error
 msgid "Message Delivery error"
 msgstr "Error de entrega de mensajes"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__message_ids
+#: model:ir.model.fields,field_description:transport.field_tms_document__message_ids
 #: model:ir.model.fields,field_description:transport.field_transport_event__message_ids
 #: model:ir.model.fields,field_description:transport.field_transport_incident__message_ids
-#: model:ir.model.fields,field_description:transport.field_transport_order__message_ids
+#: model:ir.model.fields,field_description:transport.field_tms_order__message_ids
 #: model:ir.model.fields,field_description:transport.field_transport_pod__message_ids
-#: model:ir.model.fields,field_description:transport.field_transport_trip__message_ids
+#: model:ir.model.fields,field_description:transport.field_tms_trip__message_ids
 msgid "Messages"
 msgstr "Mensajes"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__document_status__missing
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__document_status__missing
 msgid "Missing"
 msgstr "Faltante"
 
@@ -1134,28 +1134,28 @@ msgid "Missing required documents: %s"
 msgstr "Faltan documentos obligatorios: %s"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__transport_mode
-#: model:ir.model.fields,field_description:transport.field_transport_trip__dispatch_transport_mode
+#: model:ir.model.fields,field_description:transport.field_tms_order__transport_mode
+#: model:ir.model.fields,field_description:transport.field_tms_trip__dispatch_transport_mode
 msgid "Mode"
 msgstr "Modalidad"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_trip__dispatch_movement_type
+#: model:ir.model.fields,field_description:transport.field_tms_trip__dispatch_movement_type
 msgid "Movement"
 msgstr "Movimiento"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__movement_type
+#: model:ir.model.fields,field_description:transport.field_tms_order__movement_type
 msgid "Movement type"
 msgstr "Tipo de movimiento"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__my_activity_date_deadline
+#: model:ir.model.fields,field_description:transport.field_tms_document__my_activity_date_deadline
 #: model:ir.model.fields,field_description:transport.field_transport_event__my_activity_date_deadline
 #: model:ir.model.fields,field_description:transport.field_transport_incident__my_activity_date_deadline
-#: model:ir.model.fields,field_description:transport.field_transport_order__my_activity_date_deadline
+#: model:ir.model.fields,field_description:transport.field_tms_order__my_activity_date_deadline
 #: model:ir.model.fields,field_description:transport.field_transport_pod__my_activity_date_deadline
-#: model:ir.model.fields,field_description:transport.field_transport_trip__my_activity_date_deadline
+#: model:ir.model.fields,field_description:transport.field_tms_trip__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "Fecha límite de mi actividad"
 
@@ -1165,45 +1165,45 @@ msgid "My orders"
 msgstr "Mis órdenes"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__name
-#: model:ir.model.fields,field_description:transport.field_transport_document_type__name
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__name
+#: model:ir.model.fields,field_description:transport.field_tms_document_type__name
 #: model:ir.model.fields,field_description:transport.field_transport_event_type__name
 #: model:ir.model.fields,field_description:transport.field_transport_incident_type__name
-#: model:ir.model.fields,field_description:transport.field_transport_order__name
-#: model:ir.model.fields,field_description:transport.field_transport_service_type__name
-#: model:ir.model.fields,field_description:transport.field_transport_stop__name
-#: model:ir.model.fields,field_description:transport.field_transport_stop_type__name
-#: model:ir.model.fields,field_description:transport.field_transport_trip__name
+#: model:ir.model.fields,field_description:transport.field_tms_order__name
+#: model:ir.model.fields,field_description:transport.field_tms_service_type__name
+#: model:ir.model.fields,field_description:transport.field_tms_stop__name
+#: model:ir.model.fields,field_description:transport.field_tms_stop_type__name
+#: model:ir.model.fields,field_description:transport.field_tms_trip__name
 msgid "Name"
 msgstr "Nombre"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__activity_date_deadline
+#: model:ir.model.fields,field_description:transport.field_tms_document__activity_date_deadline
 #: model:ir.model.fields,field_description:transport.field_transport_event__activity_date_deadline
 #: model:ir.model.fields,field_description:transport.field_transport_incident__activity_date_deadline
-#: model:ir.model.fields,field_description:transport.field_transport_order__activity_date_deadline
+#: model:ir.model.fields,field_description:transport.field_tms_order__activity_date_deadline
 #: model:ir.model.fields,field_description:transport.field_transport_pod__activity_date_deadline
-#: model:ir.model.fields,field_description:transport.field_transport_trip__activity_date_deadline
+#: model:ir.model.fields,field_description:transport.field_tms_trip__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "Fecha límite de la próxima actividad"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__activity_summary
+#: model:ir.model.fields,field_description:transport.field_tms_document__activity_summary
 #: model:ir.model.fields,field_description:transport.field_transport_event__activity_summary
 #: model:ir.model.fields,field_description:transport.field_transport_incident__activity_summary
-#: model:ir.model.fields,field_description:transport.field_transport_order__activity_summary
+#: model:ir.model.fields,field_description:transport.field_tms_order__activity_summary
 #: model:ir.model.fields,field_description:transport.field_transport_pod__activity_summary
-#: model:ir.model.fields,field_description:transport.field_transport_trip__activity_summary
+#: model:ir.model.fields,field_description:transport.field_tms_trip__activity_summary
 msgid "Next Activity Summary"
 msgstr "Resumen de la próxima actividad"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__activity_type_id
+#: model:ir.model.fields,field_description:transport.field_tms_document__activity_type_id
 #: model:ir.model.fields,field_description:transport.field_transport_event__activity_type_id
 #: model:ir.model.fields,field_description:transport.field_transport_incident__activity_type_id
-#: model:ir.model.fields,field_description:transport.field_transport_order__activity_type_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__activity_type_id
 #: model:ir.model.fields,field_description:transport.field_transport_pod__activity_type_id
-#: model:ir.model.fields,field_description:transport.field_transport_trip__activity_type_id
+#: model:ir.model.fields,field_description:transport.field_tms_trip__activity_type_id
 msgid "Next Activity Type"
 msgstr "Tipo de la próxima actividad"
 
@@ -1213,62 +1213,62 @@ msgid "None"
 msgstr "Ninguno"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__review_state__none
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__review_state__none
 msgid "Not ready for review"
 msgstr "No está listo para revisión"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__document_status__not_required
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__document_status__not_required
 msgid "Not required"
 msgstr "No requerido"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__notes
-#: model:ir.model.fields,field_description:transport.field_transport_document__notes
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__notes
+#: model:ir.model.fields,field_description:transport.field_tms_document__notes
 #: model:ir.model.fields,field_description:transport.field_transport_event__notes
-#: model:ir.model.fields,field_description:transport.field_transport_order__notes
-#: model:ir.model.fields,field_description:transport.field_transport_trip__notes
+#: model:ir.model.fields,field_description:transport.field_tms_order__notes
+#: model:ir.model.fields,field_description:transport.field_tms_trip__notes
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_form
 msgid "Notes"
 msgstr "Notas"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__message_needaction_counter
+#: model:ir.model.fields,field_description:transport.field_tms_document__message_needaction_counter
 #: model:ir.model.fields,field_description:transport.field_transport_event__message_needaction_counter
 #: model:ir.model.fields,field_description:transport.field_transport_incident__message_needaction_counter
-#: model:ir.model.fields,field_description:transport.field_transport_order__message_needaction_counter
+#: model:ir.model.fields,field_description:transport.field_tms_order__message_needaction_counter
 #: model:ir.model.fields,field_description:transport.field_transport_pod__message_needaction_counter
-#: model:ir.model.fields,field_description:transport.field_transport_trip__message_needaction_counter
+#: model:ir.model.fields,field_description:transport.field_tms_trip__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Número de acciones"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__message_has_error_counter
+#: model:ir.model.fields,field_description:transport.field_tms_document__message_has_error_counter
 #: model:ir.model.fields,field_description:transport.field_transport_event__message_has_error_counter
 #: model:ir.model.fields,field_description:transport.field_transport_incident__message_has_error_counter
-#: model:ir.model.fields,field_description:transport.field_transport_order__message_has_error_counter
+#: model:ir.model.fields,field_description:transport.field_tms_order__message_has_error_counter
 #: model:ir.model.fields,field_description:transport.field_transport_pod__message_has_error_counter
-#: model:ir.model.fields,field_description:transport.field_transport_trip__message_has_error_counter
+#: model:ir.model.fields,field_description:transport.field_tms_trip__message_has_error_counter
 msgid "Number of errors"
 msgstr "Número de errores"
 
 #. module: transport
-#: model:ir.model.fields,help:transport.field_transport_document__message_needaction_counter
+#: model:ir.model.fields,help:transport.field_tms_document__message_needaction_counter
 #: model:ir.model.fields,help:transport.field_transport_event__message_needaction_counter
 #: model:ir.model.fields,help:transport.field_transport_incident__message_needaction_counter
-#: model:ir.model.fields,help:transport.field_transport_order__message_needaction_counter
+#: model:ir.model.fields,help:transport.field_tms_order__message_needaction_counter
 #: model:ir.model.fields,help:transport.field_transport_pod__message_needaction_counter
-#: model:ir.model.fields,help:transport.field_transport_trip__message_needaction_counter
+#: model:ir.model.fields,help:transport.field_tms_trip__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "Número de mensajes que requieren una acción"
 
 #. module: transport
-#: model:ir.model.fields,help:transport.field_transport_document__message_has_error_counter
+#: model:ir.model.fields,help:transport.field_tms_document__message_has_error_counter
 #: model:ir.model.fields,help:transport.field_transport_event__message_has_error_counter
 #: model:ir.model.fields,help:transport.field_transport_incident__message_has_error_counter
-#: model:ir.model.fields,help:transport.field_transport_order__message_has_error_counter
+#: model:ir.model.fields,help:transport.field_tms_order__message_has_error_counter
 #: model:ir.model.fields,help:transport.field_transport_pod__message_has_error_counter
-#: model:ir.model.fields,help:transport.field_transport_trip__message_has_error_counter
+#: model:ir.model.fields,help:transport.field_tms_trip__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Número de mensajes con error de entrega"
 
@@ -1356,24 +1356,24 @@ msgid "Open"
 msgstr "Abierto"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_trip__has_open_incident
+#: model:ir.model.fields,field_description:transport.field_tms_trip__has_open_incident
 msgid "Open incident"
 msgstr "Incidencia abierta"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_trip__dispatch_operation_kind
+#: model:ir.model.fields,field_description:transport.field_tms_trip__dispatch_operation_kind
 msgid "Operation"
 msgstr "Operación"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__operation_kind
-#: model:ir.model.fields,field_description:transport.field_transport_order__operation_kind
-#: model:ir.model.fields,field_description:transport.field_transport_service_type__operation_kind
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__operation_kind
+#: model:ir.model.fields,field_description:transport.field_tms_order__operation_kind
+#: model:ir.model.fields,field_description:transport.field_tms_service_type__operation_kind
 msgid "Operation Kind"
 msgstr "Tipo de operación"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__operation_origin
+#: model:ir.model.fields,field_description:transport.field_tms_order__operation_origin
 msgid "Operation origin"
 msgstr "Origen de la operación"
 
@@ -1384,7 +1384,7 @@ msgid "Operation submitted for analyst review."
 msgstr "Operación enviada a revisión del analista."
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__contact_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__contact_id
 msgid "Operational Contact"
 msgstr "Contacto operativo"
 
@@ -1420,13 +1420,13 @@ msgid "Operations board"
 msgstr "Tablero de operaciones"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__order_id
-#: model:ir.model.fields,field_description:transport.field_transport_document__order_id
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__order_id
+#: model:ir.model.fields,field_description:transport.field_tms_document__order_id
 #: model:ir.model.fields,field_description:transport.field_transport_event__order_id
 #: model:ir.model.fields,field_description:transport.field_transport_incident__order_id
 #: model:ir.model.fields,field_description:transport.field_transport_pod__order_id
-#: model:ir.model.fields,field_description:transport.field_transport_stop__order_id
-#: model:ir.model.fields,field_description:transport.field_transport_trip__order_ids
+#: model:ir.model.fields,field_description:transport.field_tms_stop__order_id
+#: model:ir.model.fields,field_description:transport.field_tms_trip__order_ids
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_form
 msgid "Order"
 msgstr "Orden"
@@ -1437,52 +1437,52 @@ msgid "Orders"
 msgstr "Órdenes"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__origin_partner_id
-#: model:ir.model.fields,field_description:transport.field_transport_trip__dispatch_origin_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__origin_partner_id
+#: model:ir.model.fields,field_description:transport.field_tms_trip__dispatch_origin_id
 msgid "Origin"
 msgstr "Origen"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_cargo__cargo_type__other
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__operation_kind__other
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__movement_type__other
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__operation_kind__other
-#: model:ir.model.fields.selection,name:transport.selection__transport_service_type__operation_kind__other
-#: model:ir.model.fields.selection,name:transport.selection__transport_stop__appointment_kind__other
-#: model:ir.model.fields.selection,name:transport.selection__transport_stop__stop_kind__other
+#: model:ir.model.fields.selection,name:transport.selection__tms_cargo__cargo_type__other
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__operation_kind__other
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__movement_type__other
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__operation_kind__other
+#: model:ir.model.fields.selection,name:transport.selection__tms_service_type__operation_kind__other
+#: model:ir.model.fields.selection,name:transport.selection__tms_stop__appointment_kind__other
+#: model:ir.model.fields.selection,name:transport.selection__tms_stop__stop_kind__other
 msgid "Other"
 msgstr "Otro"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_cargo__cargo_type__oversized
+#: model:ir.model.fields.selection,name:transport.selection__tms_cargo__cargo_type__oversized
 msgid "Oversized"
 msgstr "Sobredimensionada"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__execution_mode__own
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__execution_mode__own
-#: model:ir.model.fields.selection,name:transport.selection__transport_trip__execution_mode__own
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__execution_mode__own
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__execution_mode__own
+#: model:ir.model.fields.selection,name:transport.selection__tms_trip__execution_mode__own
 msgid "Own Fleet"
 msgstr "Flota propia"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__package_uom
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__package_uom
 msgid "Package Unit"
 msgstr "Unidad de bulto"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__package_qty
-#: model:ir.model.fields,field_description:transport.field_transport_order__package_total
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__package_qty
+#: model:ir.model.fields,field_description:transport.field_tms_order__package_total
 msgid "Packages"
 msgstr "Bultos"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_cargo__cargo_type__pallet
+#: model:ir.model.fields.selection,name:transport.selection__tms_cargo__cargo_type__pallet
 msgid "Pallet"
 msgstr "Palé"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__review_state__pending
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__review_state__pending
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_search
 msgid "Pending analyst review"
 msgstr "Pendiente de revisión del analista"
@@ -1498,60 +1498,60 @@ msgid "Plan"
 msgstr "Planificar"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__state__planned
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__state__planned
 msgid "Planned"
 msgstr "Planificado"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__planned_arrival
+#: model:ir.model.fields,field_description:transport.field_tms_stop__planned_arrival
 msgid "Planned Arrival"
 msgstr "Llegada planificada"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__planned_departure
+#: model:ir.model.fields,field_description:transport.field_tms_stop__planned_departure
 msgid "Planned Departure"
 msgstr "Salida planificada"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__planned_end
-#: model:ir.model.fields,field_description:transport.field_transport_trip__planned_end
+#: model:ir.model.fields,field_description:transport.field_tms_order__planned_end
+#: model:ir.model.fields,field_description:transport.field_tms_trip__planned_end
 msgid "Planned End"
 msgstr "Fin planificado"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__planned_start
-#: model:ir.model.fields,field_description:transport.field_transport_trip__planned_start
+#: model:ir.model.fields,field_description:transport.field_tms_order__planned_start
+#: model:ir.model.fields,field_description:transport.field_tms_trip__planned_start
 msgid "Planned Start"
 msgstr "Inicio planificado"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__planned_duration_hours
+#: model:ir.model.fields,field_description:transport.field_tms_order__planned_duration_hours
 msgid "Planned duration (h)"
 msgstr "Duración planificada (h)"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_stop__appointment_kind__plant
+#: model:ir.model.fields.selection,name:transport.selection__tms_stop__appointment_kind__plant
 msgid "Plant"
 msgstr "Planta"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_stop__stop_kind__plant
+#: model:ir.model.fields.selection,name:transport.selection__tms_stop__stop_kind__plant
 msgid "Plant / warehouse"
 msgstr "Planta / bodega"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_stop__appointment_kind__port
-#: model:ir.model.fields.selection,name:transport.selection__transport_stop__stop_kind__port
+#: model:ir.model.fields.selection,name:transport.selection__tms_stop__appointment_kind__port
+#: model:ir.model.fields.selection,name:transport.selection__tms_stop__stop_kind__port
 msgid "Port"
 msgstr "Puerto"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__movement_type__positioning
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__movement_type__positioning
 msgid "Positioning"
 msgstr "Posicionamiento"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__product_id
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__product_id
 msgid "Product"
 msgstr "Producto"
 
@@ -1567,12 +1567,12 @@ msgid "Proof of delivery"
 msgstr "Comprobante de entrega"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__pod_ids
+#: model:ir.model.fields,field_description:transport.field_tms_order__pod_ids
 msgid "Proofs of Delivery"
 msgstr "Comprobantes de entrega"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__operation_origin__quotation
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__operation_origin__quotation
 msgid "Quotation"
 msgstr "Cotización"
 
@@ -1598,19 +1598,19 @@ msgid "Record the real departure and arrival before analyst review."
 msgstr "Registre la salida y la llegada reales antes de la revisión del analista."
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__reference
-#: model:ir.model.fields,field_description:transport.field_transport_document__reference
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__reference
+#: model:ir.model.fields,field_description:transport.field_tms_document__reference
 #: model:ir.model.fields,field_description:transport.field_transport_event__reference
 msgid "Reference"
 msgstr "Referencia"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_cargo__cargo_type__refrigerated
+#: model:ir.model.fields.selection,name:transport.selection__tms_cargo__cargo_type__refrigerated
 msgid "Refrigerated"
 msgstr "Refrigerada"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document__state__rejected
+#: model:ir.model.fields.selection,name:transport.selection__tms_document__state__rejected
 #: model:ir.model.fields.selection,name:transport.selection__transport_pod__state__rejected
 msgid "Rejected"
 msgstr "Rechazado"
@@ -1632,7 +1632,7 @@ msgid "Resource and schedule"
 msgstr "Recursos y programación"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_trip__state__assigned
+#: model:ir.model.fields.selection,name:transport.selection__tms_trip__state__assigned
 msgid "Resources assigned"
 msgstr "Recursos asignados"
 
@@ -1648,12 +1648,12 @@ msgid "Responsible"
 msgstr "Responsable"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__activity_user_id
+#: model:ir.model.fields,field_description:transport.field_tms_document__activity_user_id
 #: model:ir.model.fields,field_description:transport.field_transport_event__activity_user_id
 #: model:ir.model.fields,field_description:transport.field_transport_incident__activity_user_id
-#: model:ir.model.fields,field_description:transport.field_transport_order__activity_user_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__activity_user_id
 #: model:ir.model.fields,field_description:transport.field_transport_pod__activity_user_id
-#: model:ir.model.fields,field_description:transport.field_transport_trip__activity_user_id
+#: model:ir.model.fields,field_description:transport.field_tms_trip__activity_user_id
 msgid "Responsible User"
 msgstr "Usuario responsable"
 
@@ -1668,7 +1668,7 @@ msgid "Returned by analyst"
 msgstr "Devuelto por el analista"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__review_state__returned
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__review_state__returned
 msgid "Returned to coordinator"
 msgstr "Devuelto al coordinador"
 
@@ -1678,7 +1678,7 @@ msgid "Review"
 msgstr "Revisión"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__review_state
+#: model:ir.model.fields,field_description:transport.field_tms_order__review_state
 msgid "Review State"
 msgstr "Estado de revisión"
 
@@ -1688,12 +1688,12 @@ msgid "Route"
 msgstr "Ruta"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__message_has_sms_error
+#: model:ir.model.fields,field_description:transport.field_tms_document__message_has_sms_error
 #: model:ir.model.fields,field_description:transport.field_transport_event__message_has_sms_error
 #: model:ir.model.fields,field_description:transport.field_transport_incident__message_has_sms_error
-#: model:ir.model.fields,field_description:transport.field_transport_order__message_has_sms_error
+#: model:ir.model.fields,field_description:transport.field_tms_order__message_has_sms_error
 #: model:ir.model.fields,field_description:transport.field_transport_pod__message_has_sms_error
-#: model:ir.model.fields,field_description:transport.field_transport_trip__message_has_sms_error
+#: model:ir.model.fields,field_description:transport.field_tms_trip__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "Error de entrega de SMS"
 
@@ -1709,19 +1709,19 @@ msgid "Send to Analyst"
 msgstr "Enviar al analista"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__sequence
-#: model:ir.model.fields,field_description:transport.field_transport_document_requirement__sequence
-#: model:ir.model.fields,field_description:transport.field_transport_document_type__sequence
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__sequence
+#: model:ir.model.fields,field_description:transport.field_tms_document_requirement__sequence
+#: model:ir.model.fields,field_description:transport.field_tms_document_type__sequence
 #: model:ir.model.fields,field_description:transport.field_transport_event_type__sequence
 #: model:ir.model.fields,field_description:transport.field_transport_incident_type__sequence
-#: model:ir.model.fields,field_description:transport.field_transport_service_type__sequence
-#: model:ir.model.fields,field_description:transport.field_transport_stop__sequence
-#: model:ir.model.fields,field_description:transport.field_transport_stop_type__sequence
+#: model:ir.model.fields,field_description:transport.field_tms_service_type__sequence
+#: model:ir.model.fields,field_description:transport.field_tms_stop__sequence
+#: model:ir.model.fields,field_description:transport.field_tms_stop_type__sequence
 msgid "Sequence"
 msgstr "Secuencia"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__service_type_id
+#: model:ir.model.fields,field_description:transport.field_tms_order__service_type_id
 msgid "Service Type"
 msgstr "Tipo de servicio"
 
@@ -1732,7 +1732,7 @@ msgid "Service Types"
 msgstr "Tipos de servicio"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__standby_adjustment_reason
+#: model:ir.model.fields,field_description:transport.field_tms_stop__standby_adjustment_reason
 msgid "Stand By adjustment reason"
 msgstr "Motivo del ajuste de Stand By"
 
@@ -1753,11 +1753,11 @@ msgid "Start transit"
 msgstr "Iniciar tránsito"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__state
+#: model:ir.model.fields,field_description:transport.field_tms_document__state
 #: model:ir.model.fields,field_description:transport.field_transport_incident__state
-#: model:ir.model.fields,field_description:transport.field_transport_order__state
+#: model:ir.model.fields,field_description:transport.field_tms_order__state
 #: model:ir.model.fields,field_description:transport.field_transport_pod__state
-#: model:ir.model.fields,field_description:transport.field_transport_trip__state
+#: model:ir.model.fields,field_description:transport.field_tms_trip__state
 msgid "State"
 msgstr "Estado"
 
@@ -1767,12 +1767,12 @@ msgid "State the inconsistency before returning the operation"
 msgstr "Indique la inconsistencia antes de devolver la operación"
 
 #. module: transport
-#: model:ir.model.fields,help:transport.field_transport_document__activity_state
+#: model:ir.model.fields,help:transport.field_tms_document__activity_state
 #: model:ir.model.fields,help:transport.field_transport_event__activity_state
 #: model:ir.model.fields,help:transport.field_transport_incident__activity_state
-#: model:ir.model.fields,help:transport.field_transport_order__activity_state
+#: model:ir.model.fields,help:transport.field_tms_order__activity_state
 #: model:ir.model.fields,help:transport.field_transport_pod__activity_state
-#: model:ir.model.fields,help:transport.field_transport_trip__activity_state
+#: model:ir.model.fields,help:transport.field_tms_trip__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -1792,7 +1792,7 @@ msgid "Stop Effect"
 msgstr "Efecto de la parada"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__stop_type_id
+#: model:ir.model.fields,field_description:transport.field_tms_stop__stop_type_id
 msgid "Stop Type"
 msgstr "Tipo de parada"
 
@@ -1803,24 +1803,24 @@ msgid "Stop Types"
 msgstr "Tipos de parada"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_stop__stop_kind
+#: model:ir.model.fields,field_description:transport.field_tms_stop__stop_kind
 msgid "Stop type"
 msgstr "Tipo de parada"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__stop_ids
+#: model:ir.model.fields,field_description:transport.field_tms_order__stop_ids
 msgid "Stops"
 msgstr "Paradas"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__execution_mode__subcontracted
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__execution_mode__subcontracted
-#: model:ir.model.fields.selection,name:transport.selection__transport_trip__execution_mode__subcontracted
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__execution_mode__subcontracted
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__execution_mode__subcontracted
+#: model:ir.model.fields.selection,name:transport.selection__tms_trip__execution_mode__subcontracted
 msgid "Subcontracted"
 msgstr "Subcontratado"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_stop__stop_kind__terminal
+#: model:ir.model.fields.selection,name:transport.selection__tms_stop__stop_kind__terminal
 msgid "Terminal"
 msgstr "Terminal"
 
@@ -1903,7 +1903,7 @@ msgid "This action is not available from the current trip state."
 msgstr "Esta acción no está disponible en el estado actual del viaje."
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_order__movement_type__transfer
+#: model:ir.model.fields.selection,name:transport.selection__tms_order__movement_type__transfer
 msgid "Transfer"
 msgstr "Transferencia"
 
@@ -1915,23 +1915,23 @@ msgid "Transport"
 msgstr "Transporte"
 
 #. module: transport
-#: model:ir.model,name:transport.model_transport_cargo
+#: model:ir.model,name:transport.model_tms_cargo
 msgid "Transport Cargo"
 msgstr "Carga de transporte"
 
 #. module: transport
-#: model:ir.model,name:transport.model_transport_document
+#: model:ir.model,name:transport.model_tms_document
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_form
 msgid "Transport Document"
 msgstr "Documento de transporte"
 
 #. module: transport
-#: model:ir.model,name:transport.model_transport_document_requirement
+#: model:ir.model,name:transport.model_tms_document_requirement
 msgid "Transport Document Requirement"
 msgstr "Requisito documental de transporte"
 
 #. module: transport
-#: model:ir.model,name:transport.model_transport_document_type
+#: model:ir.model,name:transport.model_tms_document_type
 msgid "Transport Document Type"
 msgstr "Tipo de documento de transporte"
 
@@ -1956,7 +1956,7 @@ msgid "Transport Incident Type"
 msgstr "Tipo de incidencia de transporte"
 
 #. module: transport
-#: model:ir.model,name:transport.model_transport_order
+#: model:ir.model,name:transport.model_tms_order
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_form
 msgid "Transport Order"
 msgstr "Orden de transporte"
@@ -1968,22 +1968,22 @@ msgid "Transport Orders"
 msgstr "Órdenes de transporte"
 
 #. module: transport
-#: model:ir.model,name:transport.model_transport_service_type
+#: model:ir.model,name:transport.model_tms_service_type
 msgid "Transport Service Type"
 msgstr "Tipo de servicio de transporte"
 
 #. module: transport
-#: model:ir.model,name:transport.model_transport_stop
+#: model:ir.model,name:transport.model_tms_stop
 msgid "Transport Stop"
 msgstr "Parada de transporte"
 
 #. module: transport
-#: model:ir.model,name:transport.model_transport_stop_type
+#: model:ir.model,name:transport.model_tms_stop_type
 msgid "Transport Stop Type"
 msgstr "Tipo de parada de transporte"
 
 #. module: transport
-#: model:ir.model,name:transport.model_transport_trip
+#: model:ir.model,name:transport.model_tms_trip
 msgid "Transport Trip"
 msgstr "Viaje de transporte"
 
@@ -2008,7 +2008,7 @@ msgstr "Orden de transporte planificada."
 #. module: transport
 #: model:ir.model.fields,field_description:transport.field_transport_event__trip_id
 #: model:ir.model.fields,field_description:transport.field_transport_incident__trip_id
-#: model:ir.model.fields,field_description:transport.field_transport_order__trip_ids
+#: model:ir.model.fields,field_description:transport.field_tms_order__trip_ids
 #: model:ir.model.fields,field_description:transport.field_transport_pod__trip_id
 #: model_terms:ir.ui.view,arch_db:transport.transport_trip_view_form
 msgid "Trip"
@@ -2021,7 +2021,7 @@ msgid "Trip %s was created automatically during planning."
 msgstr "El viaje %s se creó automáticamente durante la planificación."
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_order__trip_count
+#: model:ir.model.fields,field_description:transport.field_tms_order__trip_count
 msgid "Trip Count"
 msgstr "Número de viajes"
 
@@ -2065,17 +2065,17 @@ msgid "Trips"
 msgstr "Viajes"
 
 #. module: transport
-#: model:ir.model.fields,help:transport.field_transport_document__activity_exception_decoration
+#: model:ir.model.fields,help:transport.field_tms_document__activity_exception_decoration
 #: model:ir.model.fields,help:transport.field_transport_event__activity_exception_decoration
 #: model:ir.model.fields,help:transport.field_transport_incident__activity_exception_decoration
-#: model:ir.model.fields,help:transport.field_transport_order__activity_exception_decoration
+#: model:ir.model.fields,help:transport.field_tms_order__activity_exception_decoration
 #: model:ir.model.fields,help:transport.field_transport_pod__activity_exception_decoration
-#: model:ir.model.fields,help:transport.field_transport_trip__activity_exception_decoration
+#: model:ir.model.fields,help:transport.field_tms_trip__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "Tipo de actividad con excepción en el registro."
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_stop__stop_kind__unloading
+#: model:ir.model.fields.selection,name:transport.selection__tms_stop__stop_kind__unloading
 msgid "Unloading"
 msgstr "Descarga"
 
@@ -2108,44 +2108,44 @@ msgid "Validation notes"
 msgstr "Notas de validación"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__volume
-#: model:ir.model.fields,field_description:transport.field_transport_order__volume_total
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__volume
+#: model:ir.model.fields,field_description:transport.field_tms_order__volume_total
 msgid "Volume (m³)"
 msgstr "Volumen (m³)"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_document_requirement__blocking_stage__none
+#: model:ir.model.fields.selection,name:transport.selection__tms_document_requirement__blocking_stage__none
 msgid "Warning only"
 msgstr "Solo advertencia"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_document__website_message_ids
+#: model:ir.model.fields,field_description:transport.field_tms_document__website_message_ids
 #: model:ir.model.fields,field_description:transport.field_transport_event__website_message_ids
 #: model:ir.model.fields,field_description:transport.field_transport_incident__website_message_ids
-#: model:ir.model.fields,field_description:transport.field_transport_order__website_message_ids
+#: model:ir.model.fields,field_description:transport.field_tms_order__website_message_ids
 #: model:ir.model.fields,field_description:transport.field_transport_pod__website_message_ids
-#: model:ir.model.fields,field_description:transport.field_transport_trip__website_message_ids
+#: model:ir.model.fields,field_description:transport.field_tms_trip__website_message_ids
 msgid "Website Messages"
 msgstr "Mensajes del sitio web"
 
 #. module: transport
-#: model:ir.model.fields,help:transport.field_transport_document__website_message_ids
+#: model:ir.model.fields,help:transport.field_tms_document__website_message_ids
 #: model:ir.model.fields,help:transport.field_transport_event__website_message_ids
 #: model:ir.model.fields,help:transport.field_transport_incident__website_message_ids
-#: model:ir.model.fields,help:transport.field_transport_order__website_message_ids
+#: model:ir.model.fields,help:transport.field_tms_order__website_message_ids
 #: model:ir.model.fields,help:transport.field_transport_pod__website_message_ids
-#: model:ir.model.fields,help:transport.field_transport_trip__website_message_ids
+#: model:ir.model.fields,help:transport.field_tms_trip__website_message_ids
 msgid "Website communication history"
 msgstr "Historial de comunicaciones del sitio web"
 
 #. module: transport
-#: model:ir.model.fields,field_description:transport.field_transport_cargo__weight
-#: model:ir.model.fields,field_description:transport.field_transport_order__weight_total
+#: model:ir.model.fields,field_description:transport.field_tms_cargo__weight
+#: model:ir.model.fields,field_description:transport.field_tms_order__weight_total
 msgid "Weight (kg)"
 msgstr "Peso (kg)"
 
 #. module: transport
-#: model:ir.model.fields.selection,name:transport.selection__transport_stop__stop_kind__yard
+#: model:ir.model.fields.selection,name:transport.selection__tms_stop__stop_kind__yard
 msgid "Yard"
 msgstr "Patio"
 
@@ -2184,4 +2184,39 @@ msgstr "order_id"
 #: code:addons/transport/models/transport_order.py:0
 msgid "origin"
 msgstr "origen"
+
+#. module: transport
+#: model:ir.model.fields,field_description:transport.field_tms_trip__actual_delivery_at
+msgid "Actual delivery"
+msgstr "Entrega real"
+
+#. module: transport
+#: model:ir.model.fields,field_description:transport.field_tms_trip__delivery_performance
+msgid "Delivery punctuality"
+msgstr "Puntualidad de entrega"
+
+#. module: transport
+#: model:ir.model.fields.selection,name:transport.selection__tms_trip__delivery_performance__on_time
+msgid "On time"
+msgstr "A tiempo"
+
+#. module: transport
+#: model:ir.model.fields.selection,name:transport.selection__tms_trip__delivery_performance__late
+msgid "Late"
+msgstr "Con retraso"
+
+#. module: transport
+#: model:ir.model.fields,field_description:transport.field_tms_trip__pending_pod_count
+msgid "Pending proofs of delivery"
+msgstr "Pruebas de entrega pendientes"
+
+#. module: transport
+#: model_terms:ir.ui.view,arch_db:transport.transport_trip_dispatch_search_view
+msgid "Delivered late"
+msgstr "Entregados con retraso"
+
+#. module: transport
+#: model_terms:ir.ui.view,arch_db:transport.transport_trip_dispatch_search_view
+msgid "Delivered on time"
+msgstr "Entregados a tiempo"
 

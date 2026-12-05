@@ -101,9 +101,14 @@ class TmsTemperatureLog(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         logs = super().create(vals_list)
-        incident_type = self.env["tms.incident.type"].search([("code", "=", "TEMP_EXCURSION")], limit=1)
-        for log in logs.filtered("is_excursion"):
-            if incident_type and log.trip_id:
+        for company, excursions in logs.filtered(lambda log: log.is_excursion and log.trip_id).grouped("company_id").items():
+            incident_type = self.env["tms.incident.type"].search(
+                [("code", "=", "TEMP_EXCURSION"), ("company_id", "in", [False, company.id])],
+                order="company_id", limit=1,
+            )
+            if not incident_type:
+                continue
+            for log in excursions:
                 self.env["tms.incident"].create({
                     "name": _("Excursión de temperatura"),
                     "trip_id": log.trip_id.id,

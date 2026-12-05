@@ -33,8 +33,8 @@
         </field>
     </record>
     <record id="transport_order_view_form_sale" model="ir.ui.view">
-        <field name="name">transport.order.form.sale</field>
-        <field name="model">transport.order</field>
+        <field name="name">tms.order.form.sale</field>
+        <field name="model">tms.order</field>
         <field name="inherit_id" ref="transport.transport_order_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='name']" position="after">

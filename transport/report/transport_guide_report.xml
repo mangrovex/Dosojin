@@ -25,8 +25,8 @@
         </div></t></t></t>
     </template>
     <record id="action_report_operational_guide" model="ir.actions.report">
-        <field name="name">Operational Transport Guide</field><field name="model">transport.operational.guide</field><field name="report_type">qweb-pdf</field>
+        <field name="name">Operational Transport Guide</field><field name="model">tms.operational.guide</field><field name="report_type">qweb-pdf</field>
         <field name="report_name">transport.report_operational_guide_document</field>
-        <field name="binding_model_id" ref="model_transport_operational_guide"/><field name="binding_type">report</field><field name="print_report_name">'Guia_Operativa_%s' % object.name</field>
+        <field name="binding_model_id" ref="model_tms_operational_guide"/><field name="binding_type">report</field><field name="print_report_name">'Guia_Operativa_%s' % object.name</field>
     </record>
 </odoo>

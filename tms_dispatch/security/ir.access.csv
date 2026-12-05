@@ -1,9 +1,8 @@
 id,name,model_id,group_id/id,operation,domain
-access_trip_planner,Trip planner,tms.trip,tms_core.tms_group_planner,cru,
-access_trip_dispatcher,Trip dispatcher,tms.trip,tms_core.tms_group_dispatcher,ru,
-access_trip_commercial,Trip commercial read,tms.trip,tms_core.tms_group_commercial,r,
-access_trip_operations,Trip operations read,tms.trip,tms_core.tms_group_operations,r,
-rule_trip_company,Trip company,tms.trip,,crud,"[('company_id', 'in', company_ids)]"
+access_trip_planner,Trip planner,tms.trip,tms_core.tms_group_planner,cru,"[('is_legacy_trip', '=', True)]"
+access_trip_dispatcher,Trip dispatcher,tms.trip,tms_core.tms_group_dispatcher,ru,"[('is_legacy_trip', '=', True)]"
+access_trip_commercial,Trip commercial read,tms.trip,tms_core.tms_group_commercial,r,"[('is_legacy_trip', '=', True)]"
+access_trip_operations,Trip operations read,tms.trip,tms_core.tms_group_operations,r,"[('is_legacy_trip', '=', True)]"
 access_trip_leg_planner,Trip leg planner,tms.trip.leg,tms_core.tms_group_planner,crud,
 rule_trip_leg_company,Trip leg company,tms.trip.leg,,crud,"[('company_id', 'in', company_ids)]"
 access_trip_stop_planner,Trip stop planner,tms.trip.stop,tms_core.tms_group_planner,crud,

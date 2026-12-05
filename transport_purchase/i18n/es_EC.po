@@ -12,7 +12,7 @@ msgid "A subcontracted order needs a carrier and a carrier service product."
 msgstr "Una orden subcontratada requiere un transportista y un producto de servicio del transportista."
 
 #. module: transport_purchase
-#: model:ir.model.fields,field_description:transport_purchase.field_transport_order__purchase_product_id
+#: model:ir.model.fields,field_description:transport_purchase.field_tms_order__purchase_product_id
 msgid "Carrier Service Product"
 msgstr "Producto de servicio del transportista"
 
@@ -30,14 +30,14 @@ msgstr "Cree la solicitud de cotización al transportista antes de iniciar la ej
 #. module: transport_purchase
 #: model:ir.model.fields,field_description:transport_purchase.field_product_template__display_name
 #: model:ir.model.fields,field_description:transport_purchase.field_purchase_order_line__display_name
-#: model:ir.model.fields,field_description:transport_purchase.field_transport_order__display_name
+#: model:ir.model.fields,field_description:transport_purchase.field_tms_order__display_name
 msgid "Display Name"
 msgstr "Nombre en pantalla"
 
 #. module: transport_purchase
 #: model:ir.model.fields,field_description:transport_purchase.field_product_template__id
 #: model:ir.model.fields,field_description:transport_purchase.field_purchase_order_line__id
-#: model:ir.model.fields,field_description:transport_purchase.field_transport_order__id
+#: model:ir.model.fields,field_description:transport_purchase.field_tms_order__id
 msgid "ID"
 msgstr "ID"
 
@@ -61,12 +61,12 @@ msgid "Product"
 msgstr "Producto"
 
 #. module: transport_purchase
-#: model:ir.model.fields,field_description:transport_purchase.field_transport_order__purchase_line_ids
+#: model:ir.model.fields,field_description:transport_purchase.field_tms_order__purchase_line_ids
 msgid "Purchase Line"
 msgstr "Línea de compra"
 
 #. module: transport_purchase
-#: model:ir.model.fields,field_description:transport_purchase.field_transport_order__purchase_order_count
+#: model:ir.model.fields,field_description:transport_purchase.field_tms_order__purchase_order_count
 msgid "Purchase Order Count"
 msgstr "Número de órdenes de compra"
 
@@ -98,7 +98,7 @@ msgid "Transport Cost Service"
 msgstr "Servicio de costo de transporte"
 
 #. module: transport_purchase
-#: model:ir.model,name:transport_purchase.model_transport_order
+#: model:ir.model,name:transport_purchase.model_tms_order
 #: model:ir.model.fields,field_description:transport_purchase.field_purchase_order_line__transport_order_id
 msgid "Transport Order"
 msgstr "Orden de transporte"

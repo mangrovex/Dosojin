@@ -1,7 +1,8 @@
 # Manex Transport Suite
 
-En Odoo 20, `tms` instala el flujo operativo sobre `transport.order` y
-`transport.trip`. Mantiene el nombre técnico del instalador.
+En Odoo 20, `tms` instala el flujo operativo sobre `tms.order` y
+`tms.trip`. Los viajes históricos también usan `tms.trip` mediante la
+extensión de `tms_dispatch`.
 
 - `transport` gestiona viajes, paradas, carga, eventos, incidentes, POD y
   guías operativas.
@@ -12,9 +13,10 @@ En Odoo 20, `tms` instala el flujo operativo sobre `transport.order` y
 - `l10n_ec_transport` se instala por separado y usa `l10n_ec_edi` de Odoo
   Enterprise para la guía electrónica SRI.
 
-En Odoo 20, instale `tms` para habilitar el flujo consolidado. Si la base
-ya tiene `tms_core`, actualice también `tms_core` y `transport_sale`.
+En una base nueva de Odoo 20, instale `tms` para habilitar el flujo consolidado.
+Las bases que ya tengan los dos modelos de viaje requieren una migración de
+datos independiente antes de actualizar los módulos.
 La sucursal TMS (`branch_id`) identifica una orden histórica y su
 confirmación actualiza el estado operativo. Las cotizaciones comerciales
 usan la confirmación de Ventas. Sus líneas de transporte generan órdenes
-en `transport.*` cuando incluyen la información de ruta requerida.
+en `tms.order` cuando incluyen la información de ruta requerida.

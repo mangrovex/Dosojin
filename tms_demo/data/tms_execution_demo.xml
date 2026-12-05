@@ -40,11 +40,14 @@
         <field name="raw" eval="'Firma de demostración - no válida para producción.'.encode()"/>
         <field name="mimetype">text/plain</field>
     </record>
+    <record id="document_type_pod_signature_demo" model="tms.document.type">
+        <field name="name">Firma del receptor (Demo)</field>
+        <field name="code">DEMO_POD_SIGNATURE</field>
+    </record>
     <record id="document_requirement_pod_demo" model="tms.document.requirement">
         <field name="name">Firma del receptor (Demo)</field>
-        <field name="operation_type">warehouse_to_warehouse</field>
-        <field name="cargo_mode">loose</field>
-        <field name="required_for_close" eval="True"/>
+        <field name="document_type_id" ref="document_type_pod_signature_demo"/>
+        <field name="operation_kind">local</field>
     </record>
     <record id="pod_completed_demo" model="tms.pod">
         <field name="name">POD-DEMO-001</field>

@@ -24,7 +24,7 @@ class TestTripWorkspace(TransactionCase):
             "planned_departure": "2026-09-02 08:00:00",
             "planned_arrival": "2026-09-02 12:00:00",
             "state": "in_transit",
-            "carrier_id": cls.carrier.id,
+            "carrier_profile_id": cls.carrier.id,
         })
         cls.completed = cls.env["tms.trip"].create({
             "origin_id": cls.origin.id,

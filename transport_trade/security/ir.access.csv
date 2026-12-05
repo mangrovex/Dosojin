@@ -1,12 +1,12 @@
 id,name,model_id,group_id/id,operation,domain
-access_transport_trade_operation_user,transport.trade.operation.user,transport.trade.operation,transport.group_transport_user,r,
-access_transport_trade_operation_operations,transport.trade.operation.operations,transport.trade.operation,transport.group_transport_operations,cru,
-access_transport_trade_operation_analyst,transport.trade.operation.analyst,transport.trade.operation,transport.group_transport_analyst,r,
-access_transport_trade_operation_finance,transport.trade.operation.finance,transport.trade.operation,transport.group_transport_finance,r,
-transport_trade_operation_company_rule,Trade operation multi-company,transport.trade.operation,,crud,"[('company_id', 'in', company_ids)]"
-access_transport_container_user,transport.container.user,transport.container,transport.group_transport_user,r,
-access_transport_container_operations,transport.container.operations,transport.container,transport.group_transport_operations,crud,
-access_transport_container_analyst,transport.container.analyst,transport.container,transport.group_transport_analyst,r,
-access_transport_container_finance,transport.container.finance,transport.container,transport.group_transport_finance,r,
-transport_container_company_rule,Container multi-company,transport.container,,crud,"[('company_id', 'in', company_ids)]"
-access_transport_container_type_manager,transport.container.type.manager,transport.container.type,transport.group_transport_manager,crud,
+access_transport_trade_operation_user,tms.trade.operation.user,tms.trade.operation,transport.group_transport_user,r,
+access_transport_trade_operation_operations,tms.trade.operation.operations,tms.trade.operation,transport.group_transport_operations,cru,
+access_transport_trade_operation_analyst,tms.trade.operation.analyst,tms.trade.operation,transport.group_transport_analyst,r,
+access_transport_trade_operation_finance,tms.trade.operation.finance,tms.trade.operation,transport.group_transport_finance,r,
+transport_trade_operation_company_rule,Trade operation multi-company,tms.trade.operation,,crud,"[('company_id', 'in', company_ids)]"
+access_transport_container_user,tms.container.user,tms.container,transport.group_transport_user,r,
+access_transport_container_operations,tms.container.operations,tms.container,transport.group_transport_operations,crud,
+access_transport_container_analyst,tms.container.analyst,tms.container,transport.group_transport_analyst,r,
+access_transport_container_finance,tms.container.finance,tms.container,transport.group_transport_finance,r,
+transport_container_company_rule,Container multi-company,tms.container,,crud,"[('company_id', 'in', company_ids)]"
+access_transport_container_type_manager,tms.container.type.manager,tms.container.type,transport.group_transport_manager,crud,

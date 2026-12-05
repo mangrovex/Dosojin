@@ -7,8 +7,8 @@ class TestTransportSaleServices(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.customer = cls.env["res.partner"].search([], limit=1)
-        cls.origin = cls.env["transport.location"].create({"name": "Terminal de origen", "location_type": "terminal"})
-        cls.destination = cls.env["transport.location"].create({"name": "Patio de destino", "location_type": "yard"})
+        cls.origin = cls.env["tms.location"].create({"name": "Terminal de origen", "location_type": "terminal"})
+        cls.destination = cls.env["tms.location"].create({"name": "Patio de destino", "location_type": "yard"})
         cls.main_service = cls.env["product.template"].create({
             "name": "Transporte de importación", "type": "service", "is_transport_service": True,
         }).product_variant_id

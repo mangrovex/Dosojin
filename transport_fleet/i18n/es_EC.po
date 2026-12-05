@@ -18,27 +18,27 @@ msgid "An own-fleet trip needs a vehicle and a driver."
 msgstr "Un viaje con flota propia requiere un vehículo y un conductor."
 
 #. module: transport_fleet
-#: model:ir.model.fields,field_description:transport_fleet.field_transport_trip__display_name
+#: model:ir.model.fields,field_description:transport_fleet.field_tms_trip__display_name
 msgid "Display Name"
 msgstr "Nombre en pantalla"
 
 #. module: transport_fleet
-#: model:ir.model.fields,field_description:transport_fleet.field_transport_trip__driver_employee_id
+#: model:ir.model.fields,field_description:transport_fleet.field_tms_trip__driver_employee_id
 msgid "Driver"
 msgstr "Conductor"
 
 #. module: transport_fleet
-#: model:ir.model.fields,field_description:transport_fleet.field_transport_trip__id
+#: model:ir.model.fields,field_description:transport_fleet.field_tms_trip__id
 msgid "ID"
 msgstr "ID"
 
 #. module: transport_fleet
-#: model:ir.model,name:transport_fleet.model_transport_trip
+#: model:ir.model,name:transport_fleet.model_tms_trip
 msgid "Transport Trip"
 msgstr "Viaje de transporte"
 
 #. module: transport_fleet
-#: model:ir.model.fields,field_description:transport_fleet.field_transport_trip__fleet_vehicle_id
+#: model:ir.model.fields,field_description:transport_fleet.field_tms_trip__fleet_vehicle_id
 msgid "Vehicle"
 msgstr "Vehículo"
 

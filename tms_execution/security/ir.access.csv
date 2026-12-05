@@ -1,14 +1,16 @@
 id,name,model_id,group_id/id,operation,domain
 access_event_type_manager,Event type manager,tms.event.type,tms_core.tms_group_manager,cru,
+access_event_type_operations,Event type operations,tms.event.type,tms_core.tms_group_operations,r,
 access_event_operations,Event operations,tms.event,tms_core.tms_group_operations,cru,
 rule_event_company,Event company,tms.event,,crud,"[('company_id', 'in', company_ids)]"
 access_incident_type_manager,Incident type manager,tms.incident.type,tms_core.tms_group_manager,cru,
+access_incident_type_operations,Incident type operations,tms.incident.type,tms_core.tms_group_operations,r,
 access_incident_operations,Incident operations,tms.incident,tms_core.tms_group_operations,cru,
 rule_incident_company,Incident company,tms.incident,,crud,"[('company_id', 'in', company_ids)]"
 access_pod_operations,POD operations,tms.pod,tms_core.tms_group_operations,cru,
 rule_pod_company,POD company,tms.pod,,crud,"[('company_id', 'in', company_ids)]"
 access_document_requirement_manager,Document requirement manager,tms.document.requirement,tms_core.tms_group_manager,cru,
-rule_document_requirement_company,Document requirement company,tms.document.requirement,,crud,"[('company_id', 'in', company_ids)]"
+access_document_requirement_operations,Document requirement operations,tms.document.requirement,tms_core.tms_group_operations,r,
 access_document_checklist_operations,Document checklist operations,tms.document.checklist,tms_core.tms_group_operations,cru,
 rule_document_checklist_company,Document checklist company,tms.document.checklist,,crud,"[('company_id', 'in', company_ids)]"
 access_temperature_log_operations,Temperature log operations,tms.temperature.log,tms_core.tms_group_operations,cru,

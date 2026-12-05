@@ -13,7 +13,7 @@ class TestTmsFreightAudit(TransactionCase):
         })
         profile = self.env["tms.carrier.profile"].create({"partner_id": partner.id})
         trip = self.env["tms.trip"].create({
-            "service_order_ids": [(6, 0, order.ids)], "carrier_id": profile.id,
+            "service_order_ids": [(6, 0, order.ids)], "carrier_profile_id": profile.id,
             "origin_id": partner.id, "destination_id": partner.id,
             "planned_departure": "2026-08-01 08:00:00",
             "planned_arrival": "2026-08-01 18:00:00",

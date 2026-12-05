@@ -1,7 +1,7 @@
 <odoo>
     <record id="transport_order_view_list" model="ir.ui.view">
-        <field name="name">transport.order.list</field>
-        <field name="model">transport.order</field>
+        <field name="name">tms.order.list</field>
+        <field name="model">tms.order</field>
         <field name="arch" type="xml">
             <list decoration-success="state == 'completed'" decoration-warning="document_status == 'missing'">
                 <field name="name"/>
@@ -20,8 +20,8 @@
     </record>
 
     <record id="transport_order_view_search" model="ir.ui.view">
-        <field name="name">transport.order.search</field>
-        <field name="model">transport.order</field>
+        <field name="name">tms.order.search</field>
+        <field name="model">tms.order</field>
         <field name="arch" type="xml">
             <search>
                 <field name="name"/>
@@ -43,8 +43,8 @@
     </record>
 
     <record id="transport_order_view_form" model="ir.ui.view">
-        <field name="name">transport.order.form</field>
-        <field name="model">transport.order</field>
+        <field name="name">tms.order.form</field>
+        <field name="model">tms.order</field>
         <field name="arch" type="xml">
             <form string="Orden de transporte">
                 <header>
@@ -384,8 +384,8 @@
     </record>
 
     <record id="transport_trip_view_list" model="ir.ui.view">
-        <field name="name">transport.trip.list</field>
-        <field name="model">transport.trip</field>
+        <field name="name">tms.trip.list</field>
+        <field name="model">tms.trip</field>
         <field name="arch" type="xml">
             <list decoration-success="state == 'completed'">
                 <field name="name"/>
@@ -400,8 +400,8 @@
     </record>
 
     <record id="transport_trip_view_form" model="ir.ui.view">
-        <field name="name">transport.trip.form</field>
-        <field name="model">transport.trip</field>
+        <field name="name">tms.trip.form</field>
+        <field name="model">tms.trip</field>
         <field name="arch" type="xml">
             <form string="Trip">
                 <header>
@@ -450,6 +450,8 @@
                             <field name="planned_end" readonly="state != 'draft'"/>
                             <field name="actual_start"/>
                             <field name="actual_end"/>
+                            <field name="actual_delivery_at"/>
+                            <field name="delivery_performance" widget="badge"/>
                         </group>
                     </group>
                     <notebook>
@@ -478,21 +480,23 @@
 
     <record id="transport_order_action" model="ir.actions.act_window">
         <field name="name">Transport Orders</field>
-        <field name="res_model">transport.order</field>
+        <field name="res_model">tms.order</field>
         <field name="view_mode">list,form,kanban,pivot,graph</field>
         <field name="search_view_id" ref="transport_order_view_search"/>
     </record>
     <record id="transport_trip_action" model="ir.actions.act_window">
         <field name="name">Trips</field>
-        <field name="res_model">transport.trip</field>
+        <field name="res_model">tms.trip</field>
         <field name="view_mode">list,form,kanban,pivot,graph</field>
+        <field name="domain">[('is_legacy_trip', '=', False)]</field>
     </record>
     <record id="transport_trip_dispatch_board_view" model="ir.ui.view">
-        <field name="name">transport.trip.dispatch.board</field>
-        <field name="model">transport.trip</field>
+        <field name="name">tms.trip.dispatch.board</field>
+        <field name="model">tms.trip</field>
         <field name="arch" type="xml">
             <list string="Operations board" decoration-warning="state in ('draft', 'assigned')" decoration-danger="is_delayed or has_open_incident" decoration-success="state in ('delivered', 'completed')">
                 <field name="planned_start"/>
+                <field name="planned_end" optional="hide"/>
                 <field name="primary_order_id"/>
                 <field name="dispatch_customer_id"/>
                 <field name="dispatch_operation_kind"/>
@@ -505,6 +509,9 @@
                 <field name="external_driver_identification" optional="hide"/>
                 <field name="is_delayed" optional="hide"/>
                 <field name="has_open_incident" optional="hide"/>
+                <field name="actual_delivery_at" optional="show"/>
+                <field name="delivery_performance" widget="badge" optional="show"/>
+                <field name="pending_pod_count" optional="show"/>
                 <field name="state" widget="badge"/>
                 <button name="action_open_assignment" type="object" string="Assign" icon="fa-user-plus" invisible="state != 'draft'"/>
                 <button name="action_start_execution" type="object" string="Start" icon="fa-play" invisible="state not in ('assigned', 'dispatched')"/>
@@ -514,8 +521,8 @@
         </field>
     </record>
     <record id="transport_trip_dispatch_calendar_view" model="ir.ui.view">
-        <field name="name">transport.trip.dispatch.calendar</field>
-        <field name="model">transport.trip</field>
+        <field name="name">tms.trip.dispatch.calendar</field>
+        <field name="model">tms.trip</field>
         <field name="arch" type="xml">
             <calendar string="Operations calendar" date_start="planned_start" date_stop="planned_end" color="state" mode="week" event_open_popup="true">
                 <field name="name"/>
@@ -530,8 +537,8 @@
         </field>
     </record>
     <record id="transport_trip_dispatch_search_view" model="ir.ui.view">
-        <field name="name">transport.trip.dispatch.search</field>
-        <field name="model">transport.trip</field>
+        <field name="name">tms.trip.dispatch.search</field>
+        <field name="model">tms.trip</field>
         <field name="arch" type="xml">
             <search>
                 <field name="name"/>
@@ -542,6 +549,8 @@
                 <filter name="unassigned" string="Unassigned" domain="[('state', '=', 'draft')]"/>
                 <filter name="active" string="In execution" domain="[('state', 'in', ('assigned', 'dispatched', 'in_transit'))]"/>
                 <filter name="exceptions" string="Open incidents" domain="[('order_ids.incident_ids.state', '=', 'open')]"/>
+                <filter name="late_delivery" string="Delivered late" domain="[('delivery_performance', '=', 'late')]"/>
+                <filter name="on_time_delivery" string="Delivered on time" domain="[('delivery_performance', '=', 'on_time')]"/>
                 <group>
                     <filter name="group_date" string="Planned date" context="{'group_by': 'planned_start:day'}"/>
                     <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
@@ -553,11 +562,11 @@
     </record>
     <record id="transport_trip_dispatch_board_action" model="ir.actions.act_window">
         <field name="name">Operations Board</field>
-        <field name="res_model">transport.trip</field>
+        <field name="res_model">tms.trip</field>
         <field name="view_mode">list,calendar,kanban,form</field>
         <field name="view_id" ref="transport_trip_dispatch_board_view"/>
         <field name="search_view_id" ref="transport_trip_dispatch_search_view"/>
-        <field name="domain">[('state', 'not in', ('completed', 'cancelled'))]</field>
+        <field name="domain">[('is_legacy_trip', '=', False), ('state', 'not in', ('completed', 'cancelled'))]</field>
     </record>
 
     <menuitem id="transport_menu_root" name="Transport" sequence="20"

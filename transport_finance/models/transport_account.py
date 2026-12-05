@@ -20,16 +20,16 @@ class ResPartner(models.Model):
 class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
 
-    transport_order_id = fields.Many2one("transport.order", check_company=True, index=True, ondelete="restrict")
+    transport_order_id = fields.Many2one("tms.order", check_company=True, index=True, ondelete="restrict")
     transport_order_ids = fields.Many2many(
-        "transport.order", "transport_account_move_line_order_rel", "move_line_id", "transport_order_id",
+        "tms.order", "transport_account_move_line_order_rel", "move_line_id", "transport_order_id",
         string="Transport Orders", check_company=True, copy=False,
         help="Operational units to which this commercial or supplier line is allocated.",
     )
 
 
 class TransportOrderService(models.Model):
-    _inherit = "transport.order.service"
+    _inherit = "tms.order.service"
 
     tax_ids = fields.Many2many(
         "account.tax", string="Impuestos", check_company=True,
@@ -48,7 +48,7 @@ class TransportOrderService(models.Model):
 
 
 class TransportOrder(models.Model):
-    _inherit = "transport.order"
+    _inherit = "tms.order"
 
     currency_id = fields.Many2one(related="company_id.currency_id", readonly=True)
     expected_revenue_amount = fields.Monetary(compute="_compute_financial_amounts", currency_field="currency_id", string="Expected revenue")
@@ -64,7 +64,7 @@ class TransportOrder(models.Model):
     margin_deviation_amount = fields.Monetary(compute="_compute_financial_amounts", currency_field="currency_id")
     margin_percent = fields.Float(compute="_compute_financial_amounts")
     invoice_count = fields.Integer(compute="_compute_financial_amounts")
-    charge_ids = fields.One2many("transport.charge", "order_id", string="Service charges")
+    charge_ids = fields.One2many("tms.charge", "order_id", string="Service charges")
     charge_count = fields.Integer(compute="_compute_charge_count")
 
     def _compute_charge_count(self):
@@ -74,7 +74,7 @@ class TransportOrder(models.Model):
     def action_view_charges(self):
         self.ensure_one()
         return {
-            "type": "ir.actions.act_window", "name": _("Service charges"), "res_model": "transport.charge",
+            "type": "ir.actions.act_window", "name": _("Service charges"), "res_model": "tms.charge",
             "view_mode": "list,form", "domain": [("order_id", "=", self.id)],
             "context": {"default_order_id": self.id},
         }
@@ -136,7 +136,7 @@ class TransportOrder(models.Model):
             linked_orders = line.transport_order_ids or line.transport_order_id
             if not linked_orders:
                 continue
-            has_sale_quantities = "sale_line_quantity" in self.env["transport.order"]._fields
+            has_sale_quantities = "sale_line_quantity" in self.env["tms.order"]._fields
             total_quantity = sum(linked_orders.mapped("sale_line_quantity")) if has_sale_quantities else len(linked_orders)
             total_quantity = total_quantity or len(linked_orders)
             for linked_order in linked_orders:
@@ -234,7 +234,8 @@ class TransportOrder(models.Model):
 
 
 class TransportStandbyRule(models.Model):
-    _name = "transport.standby.rule"
+    _name = "tms.standby.rule"
+    _table = "transport_standby_rule"
     _description = "Transport Stand By Rule"
     _order = "sequence, id"
     _check_company_auto = True
@@ -243,10 +244,10 @@ class TransportStandbyRule(models.Model):
     sequence = fields.Integer(default=10)
     company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company, index=True)
     customer_id = fields.Many2one("res.partner", check_company=True, help="Leave empty for a company default.")
-    service_type_id = fields.Many2one("transport.service.type", check_company=True)
-    operation_kind = fields.Selection(selection=lambda self: self.env["transport.order"]._fields["operation_kind"].selection)
-    transport_mode = fields.Selection(selection=lambda self: self.env["transport.order"]._fields["transport_mode"].selection)
-    stop_kind = fields.Selection(selection=lambda self: self.env["transport.stop"]._fields["stop_kind"].selection)
+    service_type_id = fields.Many2one("tms.service.type", check_company=True)
+    operation_kind = fields.Selection(selection=lambda self: self.env["tms.order"]._fields["operation_kind"].selection)
+    transport_mode = fields.Selection(selection=lambda self: self.env["tms.order"]._fields["transport_mode"].selection)
+    stop_kind = fields.Selection(selection=lambda self: self.env["tms.stop"]._fields["stop_kind"].selection)
     free_time_hours = fields.Float(string="Included free time (h)", required=True, default=0.0)
     product_id = fields.Many2one("product.product", required=True, check_company=True)
     price_per_hour = fields.Monetary(required=True, default=0.0, currency_field="currency_id")
@@ -257,17 +258,18 @@ class TransportStandbyRule(models.Model):
 
 
 class TransportCharge(models.Model):
-    _name = "transport.charge"
+    _name = "tms.charge"
+    _table = "transport_charge"
     _description = "Transport Service Charge"
     _order = "order_id, id"
     _check_company_auto = True
 
     name = fields.Char(required=True, default="Service charge")
     company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
-    order_id = fields.Many2one("transport.order", required=True, ondelete="cascade", check_company=True, index=True)
-    trip_id = fields.Many2one("transport.trip", ondelete="set null", check_company=True, index=True)
-    stop_id = fields.Many2one("transport.stop", ondelete="set null", check_company=True, index=True)
-    service_type_id = fields.Many2one("transport.service.type", check_company=True)
+    order_id = fields.Many2one("tms.order", required=True, ondelete="cascade", check_company=True, index=True)
+    trip_id = fields.Many2one("tms.trip", ondelete="set null", check_company=True, index=True)
+    stop_id = fields.Many2one("tms.stop", ondelete="set null", check_company=True, index=True)
+    service_type_id = fields.Many2one("tms.service.type", check_company=True)
     charge_type = fields.Selection([("revenue", "Customer charge"), ("cost", "Supplier cost")], default="revenue", required=True)
     product_id = fields.Many2one("product.product", check_company=True)
     quantity = fields.Float(default=1.0, required=True)
@@ -275,7 +277,7 @@ class TransportCharge(models.Model):
     unit_price = fields.Monetary(required=True, default=0.0, currency_field="currency_id")
     subtotal = fields.Monetary(compute="_compute_subtotal", store=True, currency_field="currency_id")
     currency_id = fields.Many2one(related="order_id.company_id.currency_id", readonly=True)
-    standby_rule_id = fields.Many2one("transport.standby.rule", ondelete="set null", check_company=True)
+    standby_rule_id = fields.Many2one("tms.standby.rule", ondelete="set null", check_company=True)
     state = fields.Selection([("draft", "Draft"), ("proposed", "Proposed"), ("invoiced", "Invoiced"), ("cancelled", "Cancelled")], default="draft", required=True)
     invoice_id = fields.Many2one("account.move", readonly=True, check_company=True, ondelete="restrict")
 
@@ -296,10 +298,10 @@ class TransportCharge(models.Model):
 
 
 class TransportStop(models.Model):
-    _inherit = "transport.stop"
+    _inherit = "tms.stop"
 
-    standby_rule_id = fields.Many2one("transport.standby.rule", string="Stand By rule", check_company=True)
-    standby_charge_ids = fields.One2many("transport.charge", "stop_id", string="Stand By charges")
+    standby_rule_id = fields.Many2one("tms.standby.rule", string="Stand By rule", check_company=True)
+    standby_charge_ids = fields.One2many("tms.charge", "stop_id", string="Stand By charges")
     standby_rule_warning = fields.Char(compute="_compute_standby_rule_warning")
 
     @api.depends("standby_rule_id", "actual_service_start", "actual_service_end")
@@ -341,7 +343,7 @@ class TransportStop(models.Model):
     def _find_standby_rule(self):
         self.ensure_one()
         domain = [("company_id", "=", self.company_id.id), ("active", "=", True)]
-        rules = self.env["transport.standby.rule"].search(domain, order="sequence, id")
+        rules = self.env["tms.standby.rule"].search(domain, order="sequence, id")
         order = self.order_id
         return rules.filtered(lambda rule: (
             (not rule.customer_id or rule.customer_id == order.customer_id)
@@ -369,7 +371,7 @@ class TransportStop(models.Model):
             if existing:
                 continue
             rule = stop.standby_rule_id
-            self.env["transport.charge"].create({
+            self.env["tms.charge"].create({
                 "name": _("Stand By: %s") % stop.name,
                 "order_id": stop.order_id.id, "trip_id": stop.trip_id.id, "stop_id": stop.id,
                 "charge_type": "revenue", "product_id": rule.product_id.id,

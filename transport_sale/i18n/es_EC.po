@@ -16,7 +16,7 @@ msgid "Commercial"
 msgstr "Comercial"
 
 #. module: transport_sale
-#: model:ir.model.fields,field_description:transport_sale.field_transport_order__sale_line_quantity
+#: model:ir.model.fields,field_description:transport_sale.field_tms_order__sale_line_quantity
 msgid "Commercial Delivered Quantity"
 msgstr "Cantidad entregada de la línea de venta"
 
@@ -41,7 +41,7 @@ msgstr "Destino"
 #: model:ir.model.fields,field_description:transport_sale.field_product_template__display_name
 #: model:ir.model.fields,field_description:transport_sale.field_sale_order__display_name
 #: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__display_name
-#: model:ir.model.fields,field_description:transport_sale.field_transport_order__display_name
+#: model:ir.model.fields,field_description:transport_sale.field_tms_order__display_name
 msgid "Display Name"
 msgstr "Nombre en pantalla"
 
@@ -49,7 +49,7 @@ msgstr "Nombre en pantalla"
 #: model:ir.model.fields,field_description:transport_sale.field_product_template__id
 #: model:ir.model.fields,field_description:transport_sale.field_sale_order__id
 #: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__id
-#: model:ir.model.fields,field_description:transport_sale.field_transport_order__id
+#: model:ir.model.fields,field_description:transport_sale.field_tms_order__id
 msgid "ID"
 msgstr "ID"
 
@@ -75,7 +75,7 @@ msgid "Product"
 msgstr "Producto"
 
 #. module: transport_sale
-#: model:ir.model.fields,help:transport_sale.field_transport_order__sale_line_quantity
+#: model:ir.model.fields,help:transport_sale.field_tms_order__sale_line_quantity
 msgid ""
 "Quantity of this sales line delivered when this transport order is "
 "delivered."
@@ -93,7 +93,7 @@ msgstr "Orden de venta"
 
 #. module: transport_sale
 #: model:ir.model,name:transport_sale.model_sale_order_line
-#: model:ir.model.fields,field_description:transport_sale.field_transport_order__sale_line_id
+#: model:ir.model.fields,field_description:transport_sale.field_tms_order__sale_line_id
 msgid "Sales Order Line"
 msgstr "Línea de la orden de venta"
 
@@ -137,7 +137,7 @@ msgid "Transport Operation Kind"
 msgstr "Tipo de operación de transporte"
 
 #. module: transport_sale
-#: model:ir.model,name:transport_sale.model_transport_order
+#: model:ir.model,name:transport_sale.model_tms_order
 #: model:ir.model.fields,field_description:transport_sale.field_sale_order_line__transport_order_id
 msgid "Transport Order"
 msgstr "Orden de transporte"

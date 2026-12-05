@@ -1,7 +1,7 @@
 <odoo>
     <record id="transport_operational_guide_view_list" model="ir.ui.view">
-        <field name="name">transport.operational.guide.list</field>
-        <field name="model">transport.operational.guide</field>
+        <field name="name">tms.operational.guide.list</field>
+        <field name="model">tms.operational.guide</field>
         <field name="arch" type="xml">
             <list decoration-muted="state == 'cancelled'">
                 <field name="name"/><field name="order_id"/><field name="trip_id"/>
@@ -13,8 +13,8 @@
         </field>
     </record>
     <record id="transport_operational_guide_view_form" model="ir.ui.view">
-        <field name="name">transport.operational.guide.form</field>
-        <field name="model">transport.operational.guide</field>
+        <field name="name">tms.operational.guide.form</field>
+        <field name="model">tms.operational.guide</field>
         <field name="arch" type="xml">
             <form string="Operational Transport Guide" create="0" delete="0">
                 <header>
@@ -35,7 +35,7 @@
         </field>
     </record>
     <record id="transport_operational_guide_action" model="ir.actions.act_window">
-        <field name="name">Operational Guides</field><field name="res_model">transport.operational.guide</field><field name="view_mode">list,form</field>
+        <field name="name">Operational Guides</field><field name="res_model">tms.operational.guide</field><field name="view_mode">list,form</field>
     </record>
     <menuitem id="transport_menu_operational_guides" name="Operational Guides" parent="transport_menu_operations" action="transport_operational_guide_action" sequence="25" groups="transport.group_transport_operations,transport.group_transport_manager"/>
 </odoo>

@@ -12,18 +12,18 @@ class TestTransportOperationalFlow(TransactionCase):
         # partner fields (for example ``tipo_persona``) outside the TMS scope.
         partners = cls.env["res.partner"].search([], limit=3)
         cls.customer = partners[0]
-        cls.origin = cls.env["transport.location"].create({"name": "Port terminal", "location_type": "port"})
-        cls.destination = cls.env["transport.location"].create({"name": "Customer plant", "location_type": "customer_site"})
+        cls.origin = cls.env["tms.location"].create({"name": "Port terminal", "location_type": "port"})
+        cls.destination = cls.env["tms.location"].create({"name": "Customer plant", "location_type": "customer_site"})
         cls.service = cls.env["product.product"].search([("type", "=", "service")], limit=1) or cls.env["product.product"].create({
             "name": "Transport Test Service", "type": "service",
         })
-        cls.rule = cls.env["transport.standby.rule"].create({
+        cls.rule = cls.env["tms.standby.rule"].create({
             "name": "Default port standby", "free_time_hours": 2.0,
             "stop_kind": "port", "product_id": cls.service.id, "price_per_hour": 25.0,
         })
 
     def _new_order(self, operation_kind="import", transport_mode="fcl"):
-        return self.env["transport.order"].create({
+        return self.env["tms.order"].create({
             "customer_id": self.customer.id, "operation_kind": operation_kind,
             "transport_mode": transport_mode, "movement_type": "loaded_transport",
             "planned_start": fields.Datetime.now(),

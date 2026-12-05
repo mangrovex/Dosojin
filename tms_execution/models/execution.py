@@ -2,29 +2,16 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 
-class TmsEventType(models.Model):
-    _name = "tms.event.type"
-    _description = "Tipo de evento TMS"
-    _order = "sequence, name"
-
-    name = fields.Char(required=True, translate=True)
-    code = fields.Char(required=True, index=True)
-    sequence = fields.Integer(default=10)
-    closes_delivery = fields.Boolean()
-    active = fields.Boolean(default=True)
-
-    _code_unique = models.Constraint("UNIQUE(code)", "El código de evento debe ser único.")
-
-
 class TmsEvent(models.Model):
     _name = "tms.event"
     _description = "Evento de ejecución TMS"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "actual_datetime desc, id desc"
+    _check_company_auto = True
 
     trip_id = fields.Many2one("tms.trip", required=True, ondelete="restrict", index=True)
     service_order_id = fields.Many2one("sale.order", required=True, ondelete="restrict", index=True)
-    event_type_id = fields.Many2one("tms.event.type", required=True, ondelete="restrict", index=True)
+    event_type_id = fields.Many2one("tms.event.type", required=True, ondelete="restrict", index=True, check_company=True)
     planned_datetime = fields.Datetime()
     actual_datetime = fields.Datetime(default=fields.Datetime.now, required=True, index=True)
     latitude = fields.Float(digits=(10, 7))
@@ -77,33 +64,17 @@ class TmsEvent(models.Model):
         })
 
 
-class TmsIncidentType(models.Model):
-    _name = "tms.incident.type"
-    _description = "Tipo de incidente TMS"
-    _order = "sequence, name"
-
-    name = fields.Char(required=True, translate=True)
-    code = fields.Char(required=True, index=True)
-    sequence = fields.Integer(default=10)
-    severity = fields.Selection(
-        [("low", "Baja"), ("medium", "Media"), ("high", "Alta"), ("critical", "Crítica")],
-        default="medium",
-        required=True,
-    )
-    active = fields.Boolean(default=True)
-    _code_unique = models.Constraint("UNIQUE(code)", "El código de incidente debe ser único.")
-
-
 class TmsIncident(models.Model):
     _name = "tms.incident"
     _description = "Incidente TMS"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "incident_datetime desc, id desc"
+    _check_company_auto = True
 
     name = fields.Char(required=True, tracking=True)
     trip_id = fields.Many2one("tms.trip", required=True, ondelete="restrict", index=True)
     service_order_id = fields.Many2one("sale.order", required=True, ondelete="restrict", index=True)
-    incident_type_id = fields.Many2one("tms.incident.type", required=True)
+    incident_type_id = fields.Many2one("tms.incident.type", required=True, check_company=True)
     incident_datetime = fields.Datetime(default=fields.Datetime.now, required=True, index=True)
     state = fields.Selection(
         [("open", "Abierto"), ("investigating", "Investigando"), ("resolved", "Resuelto"),
@@ -186,31 +157,14 @@ class TmsPod(models.Model):
                 order.action_complete()
 
 
-class TmsDocumentRequirement(models.Model):
-    _name = "tms.document.requirement"
-    _description = "Requisito documental de ejecución TMS"
-    _order = "sequence, name"
-
-    name = fields.Char(required=True)
-    sequence = fields.Integer(default=10)
-    operation_type = fields.Selection(
-        selection=lambda self: self.env["sale.order"]._fields["operation_type"].selection)
-    cargo_mode = fields.Selection(selection=lambda self: self.env["sale.order"]._fields["cargo_mode"].selection)
-    required_for_dispatch = fields.Boolean()
-    required_for_close = fields.Boolean(default=True)
-    company_id = fields.Many2one(
-        "res.company", required=True, default=lambda self: self.env.company, index=True
-    )
-    active = fields.Boolean(default=True)
-
-
 class TmsDocumentChecklist(models.Model):
     _name = "tms.document.checklist"
     _description = "Checklist documental TMS"
     _order = "sequence, id"
+    _check_company_auto = True
 
     pod_id = fields.Many2one("tms.pod", required=True, ondelete="cascade", index=True)
-    requirement_id = fields.Many2one("tms.document.requirement", required=True)
+    requirement_id = fields.Many2one("tms.document.requirement", required=True, ondelete="restrict", check_company=True)
     sequence = fields.Integer(default=10)
     required = fields.Boolean(default=True)
     completed = fields.Boolean()

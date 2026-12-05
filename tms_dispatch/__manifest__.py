@@ -6,7 +6,7 @@
     "author": "Manexware",
     "website": "https://www.manexware.com",
     "license": "OEEL-1",
-    "depends": ["tms_core", "tms_carrier", "fleet", "planning", "web"],
+    "depends": ["transport", "tms_core", "tms_carrier", "fleet", "planning", "web"],
     "data": [
         "data/sequence.xml",
         "data/yard_sequence.xml",

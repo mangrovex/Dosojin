@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+event_type_company,Event type company,tms.event.type,,crud,"[('company_id', 'in', company_ids + [False])]"
+incident_type_company,Incident type company,tms.incident.type,,crud,"[('company_id', 'in', company_ids + [False])]"

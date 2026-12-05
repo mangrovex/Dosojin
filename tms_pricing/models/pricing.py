@@ -619,7 +619,7 @@ class TmsServiceOrderPricing(models.Model):
 
     def _has_assigned_own_resource(self):
         self.ensure_one()
-        if "tms.trip" in self.env.registry:
+        if "tms.trip" in self.env.registry and "service_order_ids" in self.env["tms.trip"]._fields:
             return bool(self.env["tms.trip"].search_count([
                 ("service_order_ids", "in", self.ids),
                 ("resource_source", "=", "own"),

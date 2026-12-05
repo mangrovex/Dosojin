@@ -5,7 +5,7 @@
     "category": "Operations/Transportation",
     "license": "LGPL-3",
     "author": "Manexware",
-    "depends": ["mail", "contacts", "product"],
+    "depends": ["mail", "contacts", "product", "tms_catalog"],
     "data": [
         "security/transport_security.xml",
         "data/transport_sequence.xml",

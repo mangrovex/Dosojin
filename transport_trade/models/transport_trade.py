@@ -3,7 +3,8 @@ from odoo.exceptions import ValidationError
 
 
 class TransportContainerType(models.Model):
-    _name = "transport.container.type"
+    _name = "tms.container.type"
+    _table = "transport_container_type"
     _description = "Transport Container Type"
     _order = "sequence, name"
     _check_company_auto = True
@@ -22,7 +23,8 @@ class TransportContainerType(models.Model):
 
 
 class TransportTradeOperation(models.Model):
-    _name = "transport.trade.operation"
+    _name = "tms.trade.operation"
+    _table = "transport_trade_operation"
     _description = "Transport Trade Operation"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "planned_date desc, id desc"
@@ -37,7 +39,7 @@ class TransportTradeOperation(models.Model):
     )
     customer_id = fields.Many2one("res.partner", required=True, check_company=True, tracking=True)
     terminal_location_id = fields.Many2one(
-        "transport.location", string="Terminal / Port", check_company=True, tracking=True
+        "tms.location", string="Terminal / Port", check_company=True, tracking=True
     )
     terminal_partner_id = fields.Many2one(
         "res.partner", string="Legacy terminal contact", check_company=True, tracking=True
@@ -50,8 +52,8 @@ class TransportTradeOperation(models.Model):
     )
     master_transport_reference = fields.Char(string="Master transport reference")
     house_transport_reference = fields.Char(string="House transport reference")
-    container_ids = fields.One2many("transport.container", "trade_operation_id", string="Containers")
-    order_ids = fields.One2many("transport.order", "trade_operation_id", string="Transport Orders")
+    container_ids = fields.One2many("tms.container", "trade_operation_id", string="Containers")
+    order_ids = fields.One2many("tms.order", "trade_operation_id", string="Transport Orders")
     active = fields.Boolean(default=True)
 
     @api.model_create_multi
@@ -59,19 +61,19 @@ class TransportTradeOperation(models.Model):
         for values in vals_list:
             if not values.get("terminal_location_id") and values.get("terminal_partner_id"):
                 company = self.env["res.company"].browse(values.get("company_id")) or self.env.company
-                values["terminal_location_id"] = self.env["transport.location"]._get_or_create_from_partner(
+                values["terminal_location_id"] = self.env["tms.location"]._get_or_create_from_partner(
                     self.env["res.partner"].browse(values["terminal_partner_id"]), company
                 ).id
             if values.get("terminal_location_id") and not values.get("terminal_partner_id"):
-                values["terminal_partner_id"] = self.env["transport.location"].browse(values["terminal_location_id"]).partner_id.id
+                values["terminal_partner_id"] = self.env["tms.location"].browse(values["terminal_location_id"]).partner_id.id
         return super().create(vals_list)
 
     def write(self, vals):
         vals = dict(vals)
         if vals.get("terminal_location_id") and "terminal_partner_id" not in vals:
-            vals["terminal_partner_id"] = self.env["transport.location"].browse(vals["terminal_location_id"]).partner_id.id
+            vals["terminal_partner_id"] = self.env["tms.location"].browse(vals["terminal_location_id"]).partner_id.id
         elif vals.get("terminal_partner_id") and "terminal_location_id" not in vals:
-            vals["terminal_location_id"] = self.env["transport.location"]._get_or_create_from_partner(
+            vals["terminal_location_id"] = self.env["tms.location"]._get_or_create_from_partner(
                 self.env["res.partner"].browse(vals["terminal_partner_id"]), self[:1].company_id
             ).id
         return super().write(vals)
@@ -93,7 +95,7 @@ class TransportTradeOperation(models.Model):
             defaults["default_destination_location_id"] = self.terminal_location_id.id
         return {
             "type": "ir.actions.act_window", "name": _("Transport Order"),
-            "res_model": "transport.order", "view_mode": "form", "target": "current",
+            "res_model": "tms.order", "view_mode": "form", "target": "current",
             "context": defaults,
         }
 
@@ -108,7 +110,8 @@ class TransportTradeOperation(models.Model):
 
 
 class TransportContainer(models.Model):
-    _name = "transport.container"
+    _name = "tms.container"
+    _table = "transport_container"
     _description = "Transport Container"
     _order = "number"
     _check_company_auto = True
@@ -116,9 +119,9 @@ class TransportContainer(models.Model):
     number = fields.Char(required=True, index=True)
     company_id = fields.Many2one(related="trade_operation_id.company_id", store=True, index=True)
     trade_operation_id = fields.Many2one(
-        "transport.trade.operation", required=True, ondelete="cascade", check_company=True, index=True
+        "tms.trade.operation", required=True, ondelete="cascade", check_company=True, index=True
     )
-    container_type_id = fields.Many2one("transport.container.type", check_company=True)
+    container_type_id = fields.Many2one("tms.container.type", check_company=True)
     seal_number = fields.Char()
     shipping_line = fields.Char()
     notes = fields.Text()
@@ -129,15 +132,15 @@ class TransportContainer(models.Model):
 
 
 class TransportOrder(models.Model):
-    _inherit = "transport.order"
+    _inherit = "tms.order"
 
     trade_operation_id = fields.Many2one(
-        "transport.trade.operation", string="Trade Operation", check_company=True, tracking=True, index=True
+        "tms.trade.operation", string="Trade Operation", check_company=True, tracking=True, index=True
     )
     trade_booking_reference = fields.Char(related="trade_operation_id.booking_reference", readonly=True)
     trade_customs_reference = fields.Char(related="trade_operation_id.customs_reference", readonly=True)
     trade_terminal_location_id = fields.Many2one(related="trade_operation_id.terminal_location_id", readonly=True)
-    trade_container_ids = fields.Many2many("transport.container", compute="_compute_trade_containers", string="Container details")
+    trade_container_ids = fields.Many2many("tms.container", compute="_compute_trade_containers", string="Container details")
     trade_container_numbers = fields.Char(compute="_compute_trade_containers", string="Containers")
 
     @api.depends("trade_operation_id.container_ids.number")
@@ -155,6 +158,6 @@ class TransportOrder(models.Model):
 
 
 class TransportTrip(models.Model):
-    _inherit = "transport.trip"
+    _inherit = "tms.trip"
 
     dispatch_container_numbers = fields.Char(related="primary_order_id.trade_container_numbers", readonly=True)

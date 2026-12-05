@@ -39,7 +39,8 @@ LOCATION_TYPES = [
 class TransportLocation(models.Model):
     """A physical place used by transport operations, independent of contacts."""
 
-    _name = "transport.location"
+    _name = "tms.location"
+    _table = "transport_location"
     _description = "Transport Location"
     _order = "name, id"
     _check_company_auto = True
@@ -100,7 +101,8 @@ class TransportLocation(models.Model):
 
 
 class TransportServiceType(models.Model):
-    _name = "transport.service.type"
+    _name = "tms.service.type"
+    _table = "transport_service_type"
     _description = "Transport Service Type"
     _order = "sequence, name"
     _check_company_auto = True
@@ -120,7 +122,8 @@ class TransportServiceType(models.Model):
 
 
 class TransportStopType(models.Model):
-    _name = "transport.stop.type"
+    _name = "tms.stop.type"
+    _table = "transport_stop_type"
     _description = "Transport Stop Type"
     _order = "sequence, name"
     _check_company_auto = True
@@ -139,7 +142,8 @@ class TransportStopType(models.Model):
 
 
 class TransportDocumentType(models.Model):
-    _name = "transport.document.type"
+    _name = "tms.document.type"
+    _table = "transport_document_type"
     _description = "Transport Document Type"
     _order = "sequence, name"
     _check_company_auto = True
@@ -158,7 +162,8 @@ class TransportDocumentType(models.Model):
 
 
 class TransportDocumentRequirement(models.Model):
-    _name = "transport.document.requirement"
+    _name = "tms.document.requirement"
+    _table = "transport_document_requirement"
     _description = "Transport Document Requirement"
     _order = "sequence, id"
     _check_company_auto = True
@@ -169,7 +174,7 @@ class TransportDocumentRequirement(models.Model):
         "res.company", required=True, default=lambda self: self.env.company, index=True
     )
     document_type_id = fields.Many2one(
-        "transport.document.type", required=True, ondelete="restrict", check_company=True
+        "tms.document.type", required=True, ondelete="restrict", check_company=True
     )
     operation_kind = fields.Selection(
         [("all", "All operations")] + OPERATION_KINDS, default="all", required=True
@@ -191,46 +196,9 @@ class TransportDocumentRequirement(models.Model):
     active = fields.Boolean(default=True)
 
 
-class TransportEventType(models.Model):
-    _name = "transport.event.type"
-    _description = "Transport Event Type"
-    _order = "sequence, name"
-    _check_company_auto = True
-
-    name = fields.Char(required=True, translate=True)
-    code = fields.Char(required=True, index=True)
-    sequence = fields.Integer(default=10)
-    company_id = fields.Many2one(
-        "res.company", required=True, default=lambda self: self.env.company, index=True
-    )
-    stop_effect = fields.Selection(
-        [("none", "None"), ("arrival", "Arrival"), ("departure", "Departure")],
-        default="none",
-        required=True,
-    )
-    active = fields.Boolean(default=True)
-
-    _code_company_unique = models.Constraint(
-        "UNIQUE(code, company_id)", "The event type code must be unique per company."
-    )
-
-
-class TransportIncidentType(models.Model):
-    _name = "transport.incident.type"
-    _description = "Transport Incident Type"
-    _order = "sequence, name"
-    _check_company_auto = True
-
-    name = fields.Char(required=True, translate=True)
-    sequence = fields.Integer(default=10)
-    company_id = fields.Many2one(
-        "res.company", required=True, default=lambda self: self.env.company, index=True
-    )
-    active = fields.Boolean(default=True)
-
-
 class TransportOrder(models.Model):
-    _name = "transport.order"
+    _name = "tms.order"
+    _table = "transport_order"
     _description = "Transport Order"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "planned_start desc, id desc"
@@ -260,7 +228,7 @@ class TransportOrder(models.Model):
         OPERATION_ORIGINS, string="Operation origin", required=True, default="direct", tracking=True, index=True,
     )
     movement_type = fields.Selection(MOVEMENT_TYPES, string="Movement type", tracking=True, index=True)
-    service_type_id = fields.Many2one("transport.service.type", check_company=True, tracking=True)
+    service_type_id = fields.Many2one("tms.service.type", check_company=True, tracking=True)
     execution_mode = fields.Selection(
         [("own", "Own Fleet"), ("subcontracted", "Subcontracted")],
         default="own",
@@ -285,26 +253,26 @@ class TransportOrder(models.Model):
     planned_end = fields.Datetime(tracking=True)
     actual_start = fields.Datetime(readonly=True, tracking=True)
     actual_end = fields.Datetime(readonly=True, tracking=True)
-    stop_ids = fields.One2many("transport.stop", "order_id", string="Stops", copy=True)
-    cargo_ids = fields.One2many("transport.cargo", "order_id", string="Cargo", copy=True)
+    stop_ids = fields.One2many("tms.stop", "order_id", string="Stops", copy=True)
+    cargo_ids = fields.One2many("tms.cargo", "order_id", string="Cargo", copy=True)
     service_line_ids = fields.One2many(
-        "transport.order.service", "order_id", string="Servicios", copy=True,
+        "tms.order.service", "order_id", string="Servicios", copy=True,
     )
-    trip_ids = fields.Many2many("transport.trip", "transport_trip_order_rel", "order_id", "trip_id")
+    trip_ids = fields.Many2many("tms.trip", "transport_trip_order_rel", "order_id", "trip_id")
     event_ids = fields.One2many("transport.event", "order_id", string="Events")
     incident_ids = fields.One2many("transport.incident", "order_id", string="Incidents")
-    document_ids = fields.One2many("transport.document", "order_id", string="Documents")
+    document_ids = fields.One2many("tms.document", "order_id", string="Documents")
     pod_ids = fields.One2many("transport.pod", "order_id", string="Proofs of Delivery")
     # Endpoints belong to the order.  Stops are execution records and must not
     # be the only way to know the route of an unplanned request.
     origin_location_id = fields.Many2one(
-        "transport.location", string="Origin", check_company=True, tracking=True, index=True
+        "tms.location", string="Origin", check_company=True, tracking=True, index=True
     )
     destination_location_id = fields.Many2one(
-        "transport.location", string="Destination", check_company=True, tracking=True, index=True
+        "tms.location", string="Destination", check_company=True, tracking=True, index=True
     )
     # Kept for imports and integrations written against the initial release.
-    # New screens and operational logic use transport.location.
+    # New screens and operational logic use tms.location.
     origin_partner_id = fields.Many2one("res.partner", string="Legacy origin contact", check_company=True, tracking=True, index=True)
     destination_partner_id = fields.Many2one("res.partner", string="Legacy destination contact", check_company=True, tracking=True, index=True)
     weight_total = fields.Float(compute="_compute_cargo_totals", store=True, string="Weight (kg)")
@@ -373,9 +341,9 @@ class TransportOrder(models.Model):
             ):
                 if not values.get(location_field) and values.get(partner_field):
                     partner = self.env["res.partner"].browse(values[partner_field])
-                    values[location_field] = self.env["transport.location"]._get_or_create_from_partner(partner, company).id
+                    values[location_field] = self.env["tms.location"]._get_or_create_from_partner(partner, company).id
                 if values.get(location_field) and not values.get(partner_field):
-                    values[partner_field] = self.env["transport.location"].browse(values[location_field]).partner_id.id
+                    values[partner_field] = self.env["tms.location"].browse(values[location_field]).partner_id.id
             if values.get("name", "New") == "New":
                 values["name"] = self.env["ir.sequence"].next_by_code("transport.order") or "New"
             # State changes are always made by explicit workflow actions.
@@ -446,7 +414,7 @@ class TransportOrder(models.Model):
         ]
         if stage:
             domain.append(("blocking_stage", "=", stage))
-        return self.env["transport.document.requirement"].search(domain)
+        return self.env["tms.document.requirement"].search(domain)
 
     def _missing_document_requirements(self, stage=None):
         self.ensure_one()
@@ -475,7 +443,7 @@ class TransportOrder(models.Model):
     def _check_subcontracted_carrier(self):
         # Carrier selection is an assignment decision, not a requirement to
         # capture a customer request or create its plan.  It is enforced by
-        # transport.trip.action_assign immediately before execution.
+        # tms.trip.action_assign immediately before execution.
         return True
 
     @api.onchange("execution_mode")
@@ -508,9 +476,9 @@ class TransportOrder(models.Model):
             ("destination_location_id", "destination_partner_id"),
         ):
             if vals.get(location_field) and partner_field not in vals:
-                vals[partner_field] = self.env["transport.location"].browse(vals[location_field]).partner_id.id
+                vals[partner_field] = self.env["tms.location"].browse(vals[location_field]).partner_id.id
             elif vals.get(partner_field) and location_field not in vals:
-                vals[location_field] = self.env["transport.location"]._get_or_create_from_partner(
+                vals[location_field] = self.env["tms.location"]._get_or_create_from_partner(
                     self.env["res.partner"].browse(vals[partner_field]), self[:1].company_id
                 ).id
         result = super().write(vals)
@@ -570,8 +538,8 @@ class TransportOrder(models.Model):
             return location
         partner = getattr(self, "%s_partner_id" % endpoint)
         if not partner:
-            return self.env["transport.location"].browse()
-        location = self.env["transport.location"]._get_or_create_from_partner(partner, self.company_id)
+            return self.env["tms.location"].browse()
+        location = self.env["tms.location"]._get_or_create_from_partner(partner, self.company_id)
         self.with_context(transport_syncing_route=True).write({"%s_location_id" % endpoint: location.id})
         return location
 
@@ -583,7 +551,7 @@ class TransportOrder(models.Model):
             pending_stops.write({"trip_id": trip.id})
             self._sync_pending_route_stops()
         elif not trip.stop_ids:
-            self.env["transport.stop"].create(self._route_stop_values(trip))
+            self.env["tms.stop"].create(self._route_stop_values(trip))
 
     def _validate_planning_data(self):
         for order in self:
@@ -617,7 +585,7 @@ class TransportOrder(models.Model):
             # integrations.  Seed its two execution stops before changing the
             # visible state, then attach them to the generated trip below.
             if not active_trips and len(order.stop_ids) < 2:
-                self.env["transport.stop"].create(order._route_stop_values())
+                self.env["tms.stop"].create(order._route_stop_values())
             # Trip creation accepts planned/legacy-ready orders.  Promote the
             # order first so the new one-step flow remains compatible with the
             # existing trip integrity constraint.
@@ -667,7 +635,7 @@ class TransportOrder(models.Model):
         if active_trips:
             trip = active_trips[:1]
             return {
-                "type": "ir.actions.act_window", "res_model": "transport.trip",
+                "type": "ir.actions.act_window", "res_model": "tms.trip",
                 "res_id": trip.id, "view_mode": "form",
             }
         if self.state not in ("ready", "planned"):
@@ -678,14 +646,14 @@ class TransportOrder(models.Model):
         self.message_post(body=_("Trip %s was created for the transport order.") % trip.name)
         return {
             "type": "ir.actions.act_window",
-            "res_model": "transport.trip",
+            "res_model": "tms.trip",
             "res_id": trip.id,
             "view_mode": "form",
         }
 
     def _create_trip_from_order(self):
         self.ensure_one()
-        return self.env["transport.trip"].create({
+        return self.env["tms.trip"].create({
             "company_id": self.company_id.id,
             "order_ids": [(6, 0, self.ids)],
             "execution_mode": self.execution_mode,
@@ -701,7 +669,7 @@ class TransportOrder(models.Model):
         return {
             "type": "ir.actions.act_window",
             "name": _("Trips"),
-            "res_model": "transport.trip",
+            "res_model": "tms.trip",
             "view_mode": "list,form",
             "domain": [("id", "in", self.trip_ids.ids)],
             "context": {"default_order_ids": [(6, 0, self.ids)]},
@@ -802,19 +770,20 @@ class TransportOrder(models.Model):
 
 
 class TransportStop(models.Model):
-    _name = "transport.stop"
+    _name = "tms.stop"
+    _table = "transport_stop"
     _description = "Transport Stop"
     _order = "order_id, sequence, id"
     _check_company_auto = True
 
-    order_id = fields.Many2one("transport.order", required=True, ondelete="cascade", check_company=True, index=True)
-    trip_id = fields.Many2one("transport.trip", string="Execution trip", ondelete="set null", check_company=True, index=True)
+    order_id = fields.Many2one("tms.order", required=True, ondelete="cascade", check_company=True, index=True)
+    trip_id = fields.Many2one("tms.trip", string="Execution trip", ondelete="set null", check_company=True, index=True)
     company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
     sequence = fields.Integer(default=10)
-    stop_type_id = fields.Many2one("transport.stop.type", check_company=True)
+    stop_type_id = fields.Many2one("tms.stop.type", check_company=True)
     stop_kind = fields.Selection(STOP_KINDS, string="Stop type", default="other", required=True, index=True)
     name = fields.Char(required=True)
-    location_id = fields.Many2one("transport.location", string="Location", check_company=True, index=True)
+    location_id = fields.Many2one("tms.location", string="Location", check_company=True, index=True)
     # Legacy bridge: a stop can retain its old contact while it is migrated to
     # a physical location.  It is never required for new operational records.
     partner_id = fields.Many2one("res.partner", string="Related contact", check_company=True)
@@ -846,14 +815,14 @@ class TransportStop(models.Model):
         for values in vals_list:
             company = self.env["res.company"].browse(values.get("company_id"))
             if not company and values.get("order_id"):
-                company = self.env["transport.order"].browse(values["order_id"]).company_id
+                company = self.env["tms.order"].browse(values["order_id"]).company_id
             company = company or self.env.company
             if not values.get("location_id") and values.get("partner_id"):
-                values["location_id"] = self.env["transport.location"]._get_or_create_from_partner(
+                values["location_id"] = self.env["tms.location"]._get_or_create_from_partner(
                     self.env["res.partner"].browse(values["partner_id"]), company
                 ).id
             if values.get("location_id"):
-                location = self.env["transport.location"].browse(values["location_id"])
+                location = self.env["tms.location"].browse(values["location_id"])
                 values.setdefault("partner_id", location.partner_id.id)
                 values.setdefault("name", location.name)
         return super().create(vals_list)
@@ -861,11 +830,11 @@ class TransportStop(models.Model):
     def write(self, vals):
         vals = dict(vals)
         if vals.get("location_id") and "partner_id" not in vals:
-            location = self.env["transport.location"].browse(vals["location_id"])
+            location = self.env["tms.location"].browse(vals["location_id"])
             vals.setdefault("partner_id", location.partner_id.id)
             vals.setdefault("name", location.name)
         elif vals.get("partner_id") and "location_id" not in vals:
-            vals["location_id"] = self.env["transport.location"]._get_or_create_from_partner(
+            vals["location_id"] = self.env["tms.location"]._get_or_create_from_partner(
                 self.env["res.partner"].browse(vals["partner_id"]), self[:1].company_id
             ).id
         return super().write(vals)
@@ -911,12 +880,13 @@ class TransportStop(models.Model):
 
 
 class TransportCargo(models.Model):
-    _name = "transport.cargo"
+    _name = "tms.cargo"
+    _table = "transport_cargo"
     _description = "Transport Cargo"
     _order = "order_id, sequence, id"
     _check_company_auto = True
 
-    order_id = fields.Many2one("transport.order", required=True, ondelete="cascade", check_company=True, index=True)
+    order_id = fields.Many2one("tms.order", required=True, ondelete="cascade", check_company=True, index=True)
     company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
     sequence = fields.Integer(default=10)
     product_id = fields.Many2one("product.product", check_company=True)
@@ -943,7 +913,8 @@ class TransportCargo(models.Model):
 
 
 class TransportTrip(models.Model):
-    _name = "transport.trip"
+    _name = "tms.trip"
+    _table = "transport_trip"
     _description = "Transport Trip"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "planned_start desc, id desc"
@@ -953,9 +924,10 @@ class TransportTrip(models.Model):
     company_id = fields.Many2one(
         "res.company", required=True, default=lambda self: self.env.company, index=True
     )
-    order_ids = fields.Many2many("transport.order", "transport_trip_order_rel", "trip_id", "order_id", required=True)
-    stop_ids = fields.One2many("transport.stop", "trip_id", string="Execution stops")
-    primary_order_id = fields.Many2one("transport.order", compute="_compute_primary_order", store=True, index=True, string="Dispatch order")
+    order_ids = fields.Many2many("tms.order", "transport_trip_order_rel", "trip_id", "order_id")
+    is_legacy_trip = fields.Boolean(readonly=True, copy=False, index=True)
+    stop_ids = fields.One2many("tms.stop", "trip_id", string="Execution stops")
+    primary_order_id = fields.Many2one("tms.order", compute="_compute_primary_order", store=True, index=True, string="Dispatch order")
     dispatch_customer_id = fields.Many2one(related="primary_order_id.customer_id", string="Customer", readonly=True)
     dispatch_operation_kind = fields.Selection(related="primary_order_id.operation_kind", string="Operation", readonly=True)
     dispatch_transport_mode = fields.Selection(related="primary_order_id.transport_mode", string="Mode", readonly=True)
@@ -980,6 +952,12 @@ class TransportTrip(models.Model):
     planned_end = fields.Datetime(tracking=True)
     actual_start = fields.Datetime(readonly=True, tracking=True)
     actual_end = fields.Datetime(readonly=True, tracking=True)
+    actual_delivery_at = fields.Datetime(string="Actual delivery", readonly=True, copy=False, tracking=True)
+    delivery_performance = fields.Selection(
+        [("on_time", "On time"), ("late", "Late")],
+        string="Delivery punctuality", compute="_compute_delivery_performance", store=True, index=True,
+    )
+    pending_pod_count = fields.Integer(compute="_compute_pending_pod_count", string="Pending proofs of delivery")
     is_delayed = fields.Boolean(compute="_compute_operational_indicators", string="Delayed")
     has_open_incident = fields.Boolean(compute="_compute_operational_indicators", string="Open incident")
     state = fields.Selection(
@@ -996,6 +974,19 @@ class TransportTrip(models.Model):
     def _compute_primary_order(self):
         for trip in self:
             trip.primary_order_id = trip.order_ids[:1]
+
+    @api.depends("actual_delivery_at", "planned_end")
+    def _compute_delivery_performance(self):
+        for trip in self:
+            trip.delivery_performance = (
+                ("late" if trip.actual_delivery_at > trip.planned_end else "on_time")
+                if trip.actual_delivery_at and trip.planned_end else False
+            )
+
+    @api.depends("state", "order_ids.pod_ids.state")
+    def _compute_pending_pod_count(self):
+        for trip in self:
+            trip.pending_pod_count = len(trip.order_ids._accepted_pod_missing()) if trip.state == "delivered" else 0
 
     @api.depends("planned_end", "state", "order_ids.incident_ids.state")
     def _compute_operational_indicators(self):
@@ -1017,18 +1008,26 @@ class TransportTrip(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for values in vals_list:
+            if "service_order_ids" not in self._fields:
+                values["is_legacy_trip"] = False
             if values.get("name", "New") == "New":
                 values["name"] = self.env["ir.sequence"].next_by_code("transport.trip") or "New"
-            values["state"] = "draft"
+            if not values.get("is_legacy_trip"):
+                values["state"] = "draft"
         trips = super().create(vals_list)
-        for trip in trips:
+        for trip in trips.filtered(lambda item: not item.is_legacy_trip):
+            if not trip.order_ids:
+                raise ValidationError(_("A transport trip requires at least one order."))
             invalid_orders = trip.order_ids.filtered(lambda order: order.state not in ("ready", "planned", "in_progress"))
             if invalid_orders:
                 raise ValidationError(_("A trip can only be created for orders ready or in planning: %s") % ", ".join(invalid_orders.mapped("name")))
         return trips
 
     def write(self, vals):
-        if "state" in vals and not self.env.context.get("transport_state_transition"):
+        if "is_legacy_trip" in vals:
+            raise UserError(_("The trip workflow cannot be changed after creation."))
+        if ("state" in vals and not self.env.context.get("transport_state_transition")
+                and self.filtered(lambda trip: not trip.is_legacy_trip)):
             raise UserError(_("Use the trip workflow actions to change the trip state."))
         if vals.get("execution_mode") == "own":
             vals = dict(vals, carrier_id=False, external_driver_id=False, external_vehicle_plate=False)
@@ -1040,9 +1039,15 @@ class TransportTrip(models.Model):
         # action_assign keeps the execution boundary strict.
         return True
 
-    @api.constrains("order_ids", "execution_mode", "company_id")
+    @api.constrains("order_ids", "execution_mode", "company_id", "is_legacy_trip")
     def _check_orders_match_execution(self):
         for trip in self:
+            if trip.is_legacy_trip:
+                if trip.order_ids:
+                    raise ValidationError(_("A historical trip cannot be linked to current transport orders."))
+                continue
+            if not trip.order_ids:
+                raise ValidationError(_("A transport trip requires at least one order."))
             if trip.order_ids.filtered(lambda order: order.company_id != trip.company_id):
                 raise ValidationError(_("All orders on a trip must belong to the trip company."))
             if trip.order_ids.filtered(lambda order: order.execution_mode != trip.execution_mode):
@@ -1072,15 +1077,17 @@ class TransportTrip(models.Model):
                 trip.external_vehicle_plate = False
 
     def _transition(self, allowed_states, target_state, message):
-        self.env["transport.order"]._require_group(
+        self.env["tms.order"]._require_group(
             "transport.group_transport_operations", _("Only a Coordinator can execute a transport trip.")
         )
         for trip in self:
-            if trip.state not in allowed_states:
+            if trip.is_legacy_trip or trip.state not in allowed_states:
                 raise UserError(_("This action is not available from the current trip state."))
             values = {"state": target_state}
             if target_state == "dispatched" and not trip.actual_start:
                 values["actual_start"] = fields.Datetime.now()
+            if target_state == "delivered":
+                values["actual_delivery_at"] = fields.Datetime.now()
             if target_state == "completed":
                 values["actual_end"] = fields.Datetime.now()
             trip.with_context(transport_state_transition=True).write(values)
@@ -1098,7 +1105,7 @@ class TransportTrip(models.Model):
         """Small board action: open only the resource assignment form."""
         self.ensure_one()
         return {
-            "type": "ir.actions.act_window", "res_model": "transport.trip",
+            "type": "ir.actions.act_window", "res_model": "tms.trip",
             "res_id": self.id, "view_mode": "form",
             "context": {"transport_assignment": True},
         }
@@ -1139,11 +1146,11 @@ class TransportEvent(models.Model):
     _order = "event_datetime desc, id desc"
     _check_company_auto = True
 
-    order_id = fields.Many2one("transport.order", required=True, ondelete="cascade", check_company=True, index=True)
-    trip_id = fields.Many2one("transport.trip", ondelete="set null", check_company=True, index=True)
+    order_id = fields.Many2one("tms.order", required=True, ondelete="cascade", check_company=True, index=True)
+    trip_id = fields.Many2one("tms.trip", ondelete="set null", check_company=True, index=True)
     company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
-    event_type_id = fields.Many2one("transport.event.type", required=True, check_company=True, index=True)
-    stop_id = fields.Many2one("transport.stop", check_company=True)
+    event_type_id = fields.Many2one("tms.event.type", required=True, check_company=True, index=True)
+    stop_id = fields.Many2one("tms.stop", check_company=True)
     event_datetime = fields.Datetime(required=True, default=fields.Datetime.now, index=True)
     user_id = fields.Many2one("res.users", required=True, default=lambda self: self.env.user)
     location = fields.Char()
@@ -1176,10 +1183,10 @@ class TransportIncident(models.Model):
     _order = "incident_datetime desc, id desc"
     _check_company_auto = True
 
-    order_id = fields.Many2one("transport.order", required=True, ondelete="cascade", check_company=True, index=True)
-    trip_id = fields.Many2one("transport.trip", ondelete="set null", check_company=True)
+    order_id = fields.Many2one("tms.order", required=True, ondelete="cascade", check_company=True, index=True)
+    trip_id = fields.Many2one("tms.trip", ondelete="set null", check_company=True)
     company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
-    incident_type_id = fields.Many2one("transport.incident.type", required=True, check_company=True)
+    incident_type_id = fields.Many2one("tms.incident.type", required=True, check_company=True)
     incident_datetime = fields.Datetime(required=True, default=fields.Datetime.now)
     responsible_id = fields.Many2one("res.users", default=lambda self: self.env.user)
     description = fields.Text(required=True)
@@ -1200,15 +1207,16 @@ class TransportIncident(models.Model):
 
 
 class TransportDocument(models.Model):
-    _name = "transport.document"
+    _name = "tms.document"
+    _table = "transport_document"
     _description = "Transport Document"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "document_date desc, id desc"
     _check_company_auto = True
 
-    order_id = fields.Many2one("transport.order", required=True, ondelete="cascade", check_company=True, index=True)
+    order_id = fields.Many2one("tms.order", required=True, ondelete="cascade", check_company=True, index=True)
     company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
-    document_type_id = fields.Many2one("transport.document.type", required=True, check_company=True)
+    document_type_id = fields.Many2one("tms.document.type", required=True, check_company=True)
     reference = fields.Char()
     document_date = fields.Date(default=fields.Date.context_today)
     expiry_date = fields.Date()
@@ -1233,8 +1241,8 @@ class TransportPOD(models.Model):
     _order = "delivered_at desc, id desc"
     _check_company_auto = True
 
-    order_id = fields.Many2one("transport.order", required=True, ondelete="cascade", check_company=True, index=True)
-    trip_id = fields.Many2one("transport.trip", ondelete="set null", check_company=True)
+    order_id = fields.Many2one("tms.order", required=True, ondelete="cascade", check_company=True, index=True)
+    trip_id = fields.Many2one("tms.trip", ondelete="set null", check_company=True)
     company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
     received_by = fields.Char(required=True, tracking=True)
     delivered_at = fields.Datetime(required=True, default=fields.Datetime.now, tracking=True)
