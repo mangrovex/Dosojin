@@ -259,10 +259,10 @@ class TransportOrder(models.Model):
         "tms.order.service", "order_id", string="Servicios", copy=True,
     )
     trip_ids = fields.Many2many("tms.trip", "transport_trip_order_rel", "order_id", "trip_id")
-    event_ids = fields.One2many("transport.event", "order_id", string="Events")
-    incident_ids = fields.One2many("transport.incident", "order_id", string="Incidents")
+    event_ids = fields.One2many("tms.event", "order_id", string="Events")
+    incident_ids = fields.One2many("tms.incident", "order_id", string="Incidents")
     document_ids = fields.One2many("tms.document", "order_id", string="Documents")
-    pod_ids = fields.One2many("transport.pod", "order_id", string="Proofs of Delivery")
+    pod_ids = fields.One2many("tms.pod", "order_id", string="Proofs of Delivery")
     # Endpoints belong to the order.  Stops are execution records and must not
     # be the only way to know the route of an unplanned request.
     origin_location_id = fields.Many2one(
@@ -680,8 +680,12 @@ class TransportOrder(models.Model):
         return {
             "type": "ir.actions.act_window",
             "name": _("Incidents"),
-            "res_model": "transport.incident",
+            "res_model": "tms.incident",
             "view_mode": "list,form",
+            "views": [
+                (self.env.ref("transport.transport_incident_view_list").id, "list"),
+                (self.env.ref("transport.transport_incident_view_form").id, "form"),
+            ],
             "domain": [("order_id", "=", self.id)],
             "context": {"default_order_id": self.id},
         }
@@ -1139,73 +1143,6 @@ class TransportTrip(models.Model):
         return self._transition(("draft", "assigned"), "cancelled", _("Trip cancelled."))
 
 
-class TransportEvent(models.Model):
-    _name = "transport.event"
-    _description = "Transport Event"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
-    _order = "event_datetime desc, id desc"
-    _check_company_auto = True
-
-    order_id = fields.Many2one("tms.order", required=True, ondelete="cascade", check_company=True, index=True)
-    trip_id = fields.Many2one("tms.trip", ondelete="set null", check_company=True, index=True)
-    company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
-    event_type_id = fields.Many2one("tms.event.type", required=True, check_company=True, index=True)
-    stop_id = fields.Many2one("tms.stop", check_company=True)
-    event_datetime = fields.Datetime(required=True, default=fields.Datetime.now, index=True)
-    user_id = fields.Many2one("res.users", required=True, default=lambda self: self.env.user)
-    location = fields.Char()
-    reference = fields.Char()
-    notes = fields.Text()
-    attachment_ids = fields.Many2many("ir.attachment", string="Evidence")
-
-    @api.model_create_multi
-    def create(self, vals_list):
-        events = super().create(vals_list)
-        for event in events.filtered(lambda record: record.stop_id and record.event_type_id.stop_effect != "none"):
-            field_name = "actual_arrival" if event.event_type_id.stop_effect == "arrival" else "actual_departure"
-            if not event.stop_id[field_name] or event.event_datetime < event.stop_id[field_name]:
-                event.stop_id[field_name] = event.event_datetime
-        return events
-
-    @api.constrains("stop_id", "order_id", "trip_id")
-    def _check_event_relations(self):
-        for event in self:
-            if event.stop_id and event.stop_id.order_id != event.order_id:
-                raise ValidationError(_("The event stop must belong to its transport order."))
-            if event.trip_id and event.order_id not in event.trip_id.order_ids:
-                raise ValidationError(_("The event order must belong to its trip."))
-
-
-class TransportIncident(models.Model):
-    _name = "transport.incident"
-    _description = "Transport Incident"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
-    _order = "incident_datetime desc, id desc"
-    _check_company_auto = True
-
-    order_id = fields.Many2one("tms.order", required=True, ondelete="cascade", check_company=True, index=True)
-    trip_id = fields.Many2one("tms.trip", ondelete="set null", check_company=True)
-    company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
-    incident_type_id = fields.Many2one("tms.incident.type", required=True, check_company=True)
-    incident_datetime = fields.Datetime(required=True, default=fields.Datetime.now)
-    responsible_id = fields.Many2one("res.users", default=lambda self: self.env.user)
-    description = fields.Text(required=True)
-    estimated_cost = fields.Monetary(currency_field="currency_id")
-    currency_id = fields.Many2one(related="order_id.company_id.currency_id")
-    state = fields.Selection(
-        [("open", "Open"), ("resolved", "Resolved")], default="open", required=True, tracking=True
-    )
-    attachment_ids = fields.Many2many("ir.attachment", string="Evidence")
-
-    _cost_check = models.Constraint("CHECK(estimated_cost >= 0)", "The estimated cost cannot be negative.")
-
-    @api.constrains("trip_id", "order_id")
-    def _check_trip_order(self):
-        for incident in self:
-            if incident.trip_id and incident.order_id not in incident.trip_id.order_ids:
-                raise ValidationError(_("The incident order must belong to its trip."))
-
-
 class TransportDocument(models.Model):
     _name = "tms.document"
     _table = "transport_document"
@@ -1232,29 +1169,3 @@ class TransportDocument(models.Model):
         for document in self:
             if document.expiry_date and document.document_date and document.expiry_date < document.document_date:
                 raise ValidationError(_("The expiry date cannot be before the document date."))
-
-
-class TransportPOD(models.Model):
-    _name = "transport.pod"
-    _description = "Proof of Delivery"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
-    _order = "delivered_at desc, id desc"
-    _check_company_auto = True
-
-    order_id = fields.Many2one("tms.order", required=True, ondelete="cascade", check_company=True, index=True)
-    trip_id = fields.Many2one("tms.trip", ondelete="set null", check_company=True)
-    company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
-    received_by = fields.Char(required=True, tracking=True)
-    delivered_at = fields.Datetime(required=True, default=fields.Datetime.now, tracking=True)
-    exception_notes = fields.Text()
-    attachment_ids = fields.Many2many("ir.attachment", string="Evidence", required=True)
-    state = fields.Selection(
-        [("draft", "Draft"), ("accepted", "Accepted"), ("rejected", "Rejected")],
-        default="draft", required=True, tracking=True,
-    )
-
-    @api.constrains("trip_id", "order_id")
-    def _check_trip_order(self):
-        for pod in self:
-            if pod.trip_id and pod.order_id not in pod.trip_id.order_ids:
-                raise ValidationError(_("The proof of delivery order must belong to its trip."))

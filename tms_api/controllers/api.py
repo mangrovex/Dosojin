@@ -4,7 +4,7 @@ import secrets
 import time
 import uuid
 
-from odoo import http
+from odoo import _, http
 from odoo.exceptions import UserError, ValidationError
 from odoo.http import request
 
@@ -186,7 +186,7 @@ class TmsApiController(http.Controller):
             return self._collection("tms.event", lambda item: {
                 "id": item.id, "trip_id": item.trip_id.id, "order_id": item.service_order_id.id,
                 "event_code": item.event_type_id.code, "actual_datetime": item.actual_datetime,
-            })
+            }, domain=[("service_order_id", "!=", False)])
         return self._create_domain_record("tms.event", "event:write")
 
     @http.route("/api/tms/v1/incidents", type="http", auth="none", methods=["GET", "POST"], csrf=False)
@@ -195,7 +195,7 @@ class TmsApiController(http.Controller):
             return self._collection("tms.incident", lambda item: {
                 "id": item.id, "name": item.name, "state": item.state,
                 "trip_id": item.trip_id.id, "order_id": item.service_order_id.id,
-            })
+            }, domain=[("service_order_id", "!=", False)])
         return self._create_domain_record("tms.incident", "incident:write")
 
     @http.route("/api/tms/v1/pod", type="http", auth="none", methods=["GET", "POST"], csrf=False)
@@ -204,7 +204,7 @@ class TmsApiController(http.Controller):
             return self._collection("tms.pod", lambda item: {
                 "id": item.id, "name": item.name, "state": item.state,
                 "delivery_result": item.delivery_result, "order_id": item.service_order_id.id,
-            })
+            }, domain=[("service_order_id", "!=", False)])
         return self._create_domain_record("tms.pod", "pod:write")
 
     def _create_domain_record(self, model_name, scope):
@@ -219,7 +219,10 @@ class TmsApiController(http.Controller):
         if replay:
             return replay
         try:
-            record = request.env[model_name].create(payload)
+            if payload.get("order_id") or not payload.get("service_order_id"):
+                raise ValidationError(_("A provider order is required for this endpoint."))
+            with request.env.cr.savepoint():
+                record = request.env[model_name].create(payload)
             return self._finish(
                 credential, correlation_id, started,
                 {"data": {"id": record.id, "display_name": record.display_name}}, 201, idem,

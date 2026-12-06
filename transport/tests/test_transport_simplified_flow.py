@@ -66,12 +66,9 @@ class TestTransportSimplifiedFlow(TransactionCase):
 
     def test_execution_uses_shared_tms_catalogs(self):
         for suffix in ("event", "incident"):
-            field = self.env[f"transport.{suffix}"]._fields[f"{suffix}_type_id"]
+            field = self.env[f"tms.{suffix}"]._fields[f"{suffix}_type_id"]
             self.assertEqual(field.comodel_name, f"tms.{suffix}.type")
             self.assertNotIn(f"transport.{suffix}.type", self.env)
-            if f"tms.{suffix}" in self.env:
-                historical = self.env[f"tms.{suffix}"]._fields[f"{suffix}_type_id"]
-                self.assertEqual(historical.comodel_name, field.comodel_name)
 
         company = self.env.company
         other_company = self.env["res.company"].create({"name": "Other catalog company"})
@@ -139,6 +136,37 @@ class TestTransportSimplifiedFlow(TransactionCase):
             self.assertEqual(historical.planned_start, historical.planned_departure)
             self.assertNotIn(historical, trip_model.search(board_domain))
 
+    def test_native_execution_uses_shared_models(self):
+        """COMP-001: Native execution uses shared records and updates the stop."""
+        for model in ("event", "incident", "pod"):
+            self.assertNotIn(f"transport.{model}", self.env)
+        order = self._new_order()
+        order.action_plan()
+        operator = new_test_user(
+            self.env, login="shared_execution_operator",
+            groups="base.group_user,transport.group_transport_operations", company_id=order.company_id.id,
+        )
+        trip = order.trip_ids
+        stop = order.stop_ids[:1]
+        event_type = self.env["tms.event.type"].create({
+            "name": "Test arrival", "code": "TEST_ARRIVAL", "stop_effect": "arrival",
+        })
+        event = self.env["tms.event"].with_user(operator).create({
+            "order_id": order.id, "trip_id": trip.id, "stop_id": stop.id,
+            "event_type_id": event_type.id,
+        })
+        incident_type = self.env["tms.incident.type"].create({
+            "name": "Test delay", "code": "TEST_DELAY",
+        })
+        incident = self.env["tms.incident"].with_user(operator).create({
+            "order_id": order.id, "trip_id": trip.id, "incident_type_id": incident_type.id,
+            "description": "Test delay",
+        })
+        self.assertEqual(order.event_ids, event)
+        self.assertEqual(order.incident_ids, incident)
+        self.assertEqual(stop.actual_arrival, event.actual_datetime)
+        self.assertEqual(event.company_id, order.company_id)
+
     def test_route_change_only_updates_unexecuted_endpoints(self):
         order = self._new_order()
         order.action_plan()
@@ -167,6 +195,7 @@ class TestTransportSimplifiedFlow(TransactionCase):
         self.assertEqual(action["res_id"], first_trip.id)
 
     def test_board_distinguishes_delivery_performance_from_pod_closure(self):
+        """COMP-002: Closing a delivered trip requires accepted proof with evidence."""
         for offset, expected in ((-1, "late"), (1, "on_time")):
             with self.subTest(performance=expected):
                 now = fields.Datetime.now()
@@ -197,10 +226,17 @@ class TestTransportSimplifiedFlow(TransactionCase):
                 evidence = self.env["ir.attachment"].create({
                     "name": "Delivery evidence", "raw": b"test delivery evidence",
                 })
-                self.env["transport.pod"].create({
-                    "order_id": order.id, "trip_id": trip.id, "received_by": "Test receiver",
-                    "state": "accepted", "attachment_ids": [Command.link(evidence.id)],
-                })
+                proof_values = {
+                    "order_id": order.id, "trip_id": trip.id, "receiver_name": "Test receiver",
+                }
+                with self.assertRaises(ValidationError), self.env.cr.savepoint():
+                    self.env["tms.pod"].create(dict(proof_values, state="accepted"))
+                proof = self.env["tms.pod"].create(dict(
+                    proof_values, attachment_ids=[Command.link(evidence.id)],
+                ))
+                with self.assertRaises(ValidationError):
+                    trip.action_complete()
+                proof.state = "accepted"
                 self.assertEqual(trip.pending_pod_count, 0)
                 delivered_at = trip.actual_delivery_at
                 trip.action_complete()

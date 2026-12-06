@@ -246,13 +246,13 @@
                             <separator string="Comprobante de entrega (POD)"/>
                             <field name="pod_ids">
                                 <list editable="bottom">
-                                    <field name="received_by"/>
-                                    <field name="delivered_at"/>
+                                    <field name="receiver_name"/>
+                                    <field name="delivery_datetime"/>
                                     <field name="trip_id"/>
                                     <field name="state" widget="badge"/>
                                 </list>
                                 <form string="Comprobante de entrega">
-                                    <group><field name="received_by"/><field name="delivered_at"/><field name="trip_id"/><field name="state"/></group>
+                                    <group><field name="receiver_name"/><field name="delivery_datetime"/><field name="trip_id"/><field name="state"/></group>
                                     <field name="attachment_ids" widget="many2many_binary"/>
                                     <field name="exception_notes" placeholder="Observaciones de entrega"/>
                                 </form>
@@ -274,7 +274,7 @@
                             </group>
                             <field name="event_ids">
                                 <list editable="bottom">
-                                    <field name="event_datetime"/>
+                                    <field name="actual_datetime"/>
                                     <field name="event_type_id"/>
                                     <field name="trip_id"/>
                                     <field name="stop_id"/>
@@ -287,15 +287,15 @@
                         <page string="Comprobante de entrega" name="pod" invisible="1">
                             <field name="pod_ids">
                                 <list editable="bottom">
-                                    <field name="received_by"/>
-                                    <field name="delivered_at"/>
+                                    <field name="receiver_name"/>
+                                    <field name="delivery_datetime"/>
                                     <field name="trip_id"/>
                                     <field name="state" widget="badge"/>
                                 </list>
                                 <form string="Proof of Delivery">
                                     <group>
-                                        <field name="received_by"/>
-                                        <field name="delivered_at"/>
+                                        <field name="receiver_name"/>
+                                        <field name="delivery_datetime"/>
                                         <field name="trip_id"/>
                                         <field name="state"/>
                                     </group>
@@ -343,9 +343,24 @@
         </field>
     </record>
 
+    <record id="transport_incident_view_list" model="ir.ui.view">
+        <field name="name">tms.incident.transport.list</field>
+        <field name="model">tms.incident</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="incident_datetime"/>
+                <field name="incident_type_id"/>
+                <field name="order_id"/>
+                <field name="trip_id"/>
+                <field name="responsible_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
     <record id="transport_incident_view_form" model="ir.ui.view">
-        <field name="name">transport.incident.form</field>
-        <field name="model">transport.incident</field>
+        <field name="name">tms.incident.form</field>
+        <field name="model">tms.incident</field>
         <field name="arch" type="xml">
             <form string="Incident">
                 <header>
@@ -359,7 +374,7 @@
                     </div>
                     <group>
                         <group string="Incident details">
-                            <field name="order_id"/>
+                            <field name="order_id" required="1"/>
                             <field name="trip_id" domain="[('order_ids', 'in', [order_id])]"/>
                             <field name="responsible_id"/>
                         </group>

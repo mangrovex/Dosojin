@@ -189,7 +189,7 @@
                                     <tbody>
                                         <tr t-foreach="events" t-as="event">
                                             <td><span t-field="event.event_type"/></td>
-                                            <td><span t-field="event.event_datetime"/></td>
+                                            <td><span t-field="event.actual_datetime"/></td>
                                             <td><span t-esc="event.description or '-'"/></td>
                                         </tr>
                                         <tr t-if="not events">

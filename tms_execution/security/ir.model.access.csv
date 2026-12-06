@@ -1,9 +1,9 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_event_type_manager,Event type manager,model_tms_event_type,tms_core.tms_group_manager,1,1,1,0
-access_event_operations,Event operations,model_tms_event,tms_core.tms_group_operations,1,1,1,0
+access_event_operations,Event operations,transport.model_tms_event,tms_core.tms_group_operations,1,1,1,0
 access_incident_type_manager,Incident type manager,model_tms_incident_type,tms_core.tms_group_manager,1,1,1,0
-access_incident_operations,Incident operations,model_tms_incident,tms_core.tms_group_operations,1,1,1,0
-access_pod_operations,POD operations,model_tms_pod,tms_core.tms_group_operations,1,1,1,0
+access_incident_operations,Incident operations,transport.model_tms_incident,tms_core.tms_group_operations,1,1,1,0
+access_pod_operations,POD operations,transport.model_tms_pod,tms_core.tms_group_operations,1,1,1,0
 access_document_requirement_manager,Document requirement manager,model_tms_document_requirement,tms_core.tms_group_manager,1,1,1,0
 access_document_checklist_operations,Document checklist operations,model_tms_document_checklist,tms_core.tms_group_operations,1,1,1,0
 access_temperature_log_operations,Temperature log operations,model_tms_temperature_log,tms_core.tms_group_operations,1,1,1,0

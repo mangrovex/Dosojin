@@ -117,11 +117,12 @@ class TmsCarrierServiceOrder(models.Model):
             raise ValidationError(
                 _("La cantidad de documentos pendientes no puede ser negativa.")
             )
-        trip = self.resource_assignment_id.trip_id
-        if trip.state != "in_transit":
-            raise ValidationError(_("El viaje no se encuentra en tránsito."))
+        trip = self.resource_assignment_id.trip_id.sudo()
+        if trip.state not in ("in_transit", "arrived"):
+            raise ValidationError(_("El viaje debe estar en tránsito o haber arribado."))
 
-        trip.sudo().action_arrive()
+        if trip.state == "in_transit":
+            trip.action_arrive()
         service_order = self.service_order_id
         service_order.sudo().action_deliver()
         pod = self.env["tms.pod"].sudo().create(
@@ -138,7 +139,8 @@ class TmsCarrierServiceOrder(models.Model):
             }
         )
         pod.sudo().action_validate()
-        trip.sudo().action_complete()
+        if not trip.service_order_ids - trip._validated_provider_pods().service_order_id:
+            trip.action_complete()
         self._create_execution_event(
             "delivered", actor, attachment_ids=signature_attachment.ids
         )

@@ -8,12 +8,66 @@
                 name="service_order_id"/><field name="event_type_id"/><field name="source"/><field
                 name="user_id"/></list></field>
     </record>
+    <record id="view_provider_event_form" model="ir.ui.view">
+        <field name="name">tms.event.provider.form</field>
+        <field name="model">tms.event</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="trip_id" required="1"/>
+                        <field name="service_order_id" required="1"/>
+                        <field name="event_type_id"/>
+                        <field name="planned_datetime"/>
+                        <field name="actual_datetime"/>
+                        <field name="source"/>
+                        <field name="user_id"/>
+                        <field name="device_id"/>
+                        <field name="latitude"/>
+                        <field name="longitude"/>
+                        <field name="notes"/>
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
     <record id="view_incident_list" model="ir.ui.view">
         <field name="name">tms.incident.list</field>
         <field name="model">tms.incident</field>
         <field name="arch" type="xml"><list><field name="name"/><field name="trip_id"/><field
                 name="service_order_id"/><field name="incident_type_id"/><field
                 name="incident_datetime"/><field name="state" widget="badge"/></list></field>
+    </record>
+    <record id="view_provider_incident_form" model="ir.ui.view">
+        <field name="name">tms.incident.provider.form</field>
+        <field name="model">tms.incident</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_resolve" type="object" string="Resolve" invisible="state in ('resolved', 'closed')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="trip_id" required="1"/>
+                        <field name="service_order_id" required="1"/>
+                        <field name="incident_type_id"/>
+                        <field name="incident_datetime"/>
+                        <field name="description"/>
+                        <field name="root_cause"/>
+                        <field name="corrective_action"/>
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                        <field name="latitude"/>
+                        <field name="longitude"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
     </record>
     <record id="view_pod_list" model="ir.ui.view">
         <field name="name">tms.pod.list</field>
@@ -30,8 +84,8 @@
                                                             string="Validar POD" class="btn-success"
                                                             invisible="state not in ('draft','submitted')"/><field
                 name="state" widget="statusbar"/></header><sheet><group><group><field
-                name="name"/><field name="trip_id"/><field name="service_order_id"/><field
-                name="receiver_name"/><field name="receiver_document"/></group><group><field
+                name="name"/><field name="trip_id" required="1"/><field name="service_order_id" required="1"/><field
+                name="receiver_name"/><field name="receiver_document" required="1"/></group><group><field
                 name="delivery_datetime"/><field name="delivery_result"/><field
                 name="latitude"/><field name="longitude"/><field
                 name="signature_attachment_id"/><field
@@ -77,16 +131,22 @@
     <record id="action_events" model="ir.actions.act_window">
         <field name="name">Eventos</field>
         <field name="res_model">tms.event</field>
+        <field name="domain">[('service_order_id', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_event_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_provider_event_form')})]"/>
         <field name="view_mode">list,form</field>
     </record>
     <record id="action_incidents" model="ir.actions.act_window">
         <field name="name">Incidentes</field>
         <field name="res_model">tms.incident</field>
+        <field name="domain">[('service_order_id', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_incident_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_provider_incident_form')})]"/>
         <field name="view_mode">list,form</field>
     </record>
     <record id="action_pods" model="ir.actions.act_window">
         <field name="name">POD</field>
         <field name="res_model">tms.pod</field>
+        <field name="domain">[('service_order_id', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_pod_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_pod_form')})]"/>
         <field name="view_mode">list,form</field>
     </record>
     <record id="action_temperature_logs" model="ir.actions.act_window">

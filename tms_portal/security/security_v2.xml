@@ -65,7 +65,7 @@
     </record>
     <record id="rule_event_portal_party_v2" model="ir.rule">
         <field name="name">Portal TMS events by customer or carrier</field>
-        <field name="model_id" ref="tms_execution.model_tms_event"/>
+        <field name="model_id" ref="transport.model_tms_event"/>
         <field name="domain_force">['|', ('service_order_id.partner_id.commercial_partner_id', '=',
                                           user.partner_id.commercial_partner_id.id),
                                     ('trip_id.carrier_profile_id.partner_id.commercial_partner_id', '=',
@@ -74,7 +74,7 @@
     </record>
     <record id="rule_pod_portal_party_v2" model="ir.rule">
         <field name="name">Portal TMS POD by customer or carrier</field>
-        <field name="model_id" ref="tms_execution.model_tms_pod"/>
+        <field name="model_id" ref="transport.model_tms_pod"/>
         <field name="domain_force">['|', ('service_order_id.partner_id.commercial_partner_id', '=',
                                           user.partner_id.commercial_partner_id.id),
                                     ('trip_id.carrier_profile_id.partner_id.commercial_partner_id', '=',

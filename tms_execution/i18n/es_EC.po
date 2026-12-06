@@ -428,7 +428,7 @@ msgid "Event Type"
 msgstr "Tipo de evento"
 
 #. module: tms_execution
-#: model:ir.model,name:tms_execution.model_tms_event
+#: model:ir.model,name:transport.model_tms_event
 msgid "Evento de ejecución TMS"
 msgstr ""
 
@@ -601,7 +601,7 @@ msgid "Incident Type"
 msgstr "Tipo de incidente"
 
 #. module: tms_execution
-#: model:ir.model,name:tms_execution.model_tms_incident
+#: model:ir.model,name:transport.model_tms_incident
 msgid "Incidente TMS"
 msgstr ""
 
@@ -978,7 +978,7 @@ msgid "Portal"
 msgstr "Portal"
 
 #. module: tms_execution
-#: model:ir.model,name:tms_execution.model_tms_pod
+#: model:ir.model,name:transport.model_tms_pod
 msgid "Prueba de entrega TMS"
 msgstr ""
 

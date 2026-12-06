@@ -1556,7 +1556,7 @@ msgid "Product"
 msgstr "Producto"
 
 #. module: transport
-#: model:ir.model,name:transport.model_transport_pod
+#: model:ir.model,name:transport.model_tms_pod
 #: model_terms:ir.ui.view,arch_db:transport.transport_order_view_form
 msgid "Proof of Delivery"
 msgstr "Comprobante de entrega"
@@ -1936,7 +1936,7 @@ msgid "Transport Document Type"
 msgstr "Tipo de documento de transporte"
 
 #. module: transport
-#: model:ir.model,name:transport.model_transport_event
+#: model:ir.model,name:transport.model_tms_event
 msgid "Transport Event"
 msgstr "Evento de transporte"
 
@@ -1946,7 +1946,7 @@ msgid "Transport Event Type"
 msgstr "Tipo de evento de transporte"
 
 #. module: transport
-#: model:ir.model,name:transport.model_transport_incident
+#: model:ir.model,name:transport.model_tms_incident
 msgid "Transport Incident"
 msgstr "Incidencia de transporte"
 
