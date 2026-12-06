@@ -6,7 +6,7 @@
     "author": "Manexware",
     "website": "https://www.manexware.com",
     "license": "OEEL-1",
-    "depends": ["tms_dispatch", "tms_tracking", "tms_settlement", "web"],
+    "depends": ["transport", "tms_dispatch", "tms_tracking", "tms_settlement", "web"],
     "data": ["views/analytics_views.xml"],
     "assets": {
         "web.assets_backend": [

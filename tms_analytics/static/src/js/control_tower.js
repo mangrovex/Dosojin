@@ -16,7 +16,7 @@ export class ControlTower extends Component {
                 state_group: "",
                 delayed: false,
                 resource_source: "",
-                carrier_id: "",
+                carrier_partner_id: "",
                 date_from: "",
                 date_to: "",
                 search: "",
@@ -72,7 +72,7 @@ export class ControlTower extends Component {
             state_group: "",
             delayed: false,
             resource_source: "",
-            carrier_id: "",
+            carrier_partner_id: "",
             date_from: "",
             date_to: "",
             search: "",
@@ -80,13 +80,13 @@ export class ControlTower extends Component {
         return this.loadTrips();
     }
 
-    openTrip(tripId) {
+    openTrip(trip) {
         return this.action.doAction({
             type: "ir.actions.act_window",
             name: "Viaje",
             res_model: "tms.trip",
-            res_id: tripId,
-            views: [[false, "form"]],
+            res_id: trip.id,
+            views: [[trip.form_view_id, "form"]],
         });
     }
 }

@@ -11,4 +11,10 @@
               action="action_tms_control_tower"
               sequence="5"
               groups="tms_core.tms_group_manager,tms_core.tms_group_operations,tms_core.tms_group_planner,tms_core.tms_group_dispatcher"/>
+    <menuitem id="menu_transport_control_tower"
+              name="Torre de control"
+              parent="transport.transport_menu_operations"
+              action="action_tms_control_tower"
+              sequence="26"
+              groups="transport.group_transport_operations,transport.group_transport_manager"/>
 </odoo>

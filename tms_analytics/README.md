@@ -16,8 +16,8 @@ la lógica operativa de `tms_dispatch`.
 
 ## Workspace de viajes
 
-Se accede desde **TMS > Workspace de viajes**. Está disponible para los grupos
-Manager, Operations, Planner y Dispatcher.
+Se accede a **Torre de control** desde los menús operativos de TMS y Transporte.
+El workspace incluye los viajes históricos y vigentes que el usuario tiene permiso de leer.
 
 El workspace muestra:
 
@@ -25,6 +25,7 @@ El workspace muestra:
 - Estado operativo, salida y llegada planificadas, y alerta de atraso.
 - Origen, destino y órdenes de servicio asociadas.
 - Tipo de recurso: proveedor externo, flota propia o sin asignar.
+- Hora efectiva de entrega y POD pendientes de los viajes vigentes.
 - Proveedor, conductor y placa del vehículo.
 
 Los indicadores de estado y atraso también funcionan como filtros. Sólo puede
@@ -43,8 +44,8 @@ los 250 viajes más recientes. El contador informa el total real que coincide
 con los filtros y la interfaz avisa cuando el resultado fue limitado. Las
 opciones de proveedor se calculan sin depender de ese límite.
 
-Un viaje se considera atrasado cuando no está completado ni cancelado y su
-llegada planificada ya pasó.
+Un viaje se considera atrasado si pasó su llegada planificada y aún no ha
+arribado ni ha sido entregado, completado o cancelado.
 
 ## Seguridad y datos
 

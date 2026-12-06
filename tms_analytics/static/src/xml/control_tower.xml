@@ -43,8 +43,8 @@
                         value="own">Flota propia</option><option
                         value="unassigned">Sin asignar</option></select></label>
                 <label><span>Proveedor</span><select
-                        t-on-change="(ev) => this.setFilter('carrier_id', ev)"
-                        t-att-value="state.filters.carrier_id"><option value="">Todos</option><t
+                        t-on-change="(ev) => this.setFilter('carrier_partner_id', ev)"
+                        t-att-value="state.filters.carrier_partner_id"><option value="">Todos</option><t
                         t-foreach="state.data.options.carriers" t-as="carrier"
                         t-key="carrier.id"><option t-att-value="carrier.id" t-esc="carrier.name"/></t></select></label>
                 <label><span>Desde</span><input type="date" t-att-value="state.filters.date_from"
@@ -72,8 +72,8 @@
                                 <td><span t-esc="trip.carrier || 'Sin proveedor'"/></td>
                                 <td class="o_tms_assignment"><strong><i class="fa fa-truck" aria-hidden="true"/> <t t-esc="trip.vehicle || trip.plate || 'Sin vehículo'"/></strong><small><i class="fa fa-user" aria-hidden="true"/> <t t-esc="trip.driver || 'Sin conductor'"/></small><small t-if="trip.trailer"><i class="fa fa-link" aria-hidden="true"/> <t t-esc="trip.trailer"/></small></td>
                                 <td><span t-esc="trip.capacity_text"/><small><t t-esc="trip.legs_count || 0"/> tramos · <t t-esc="trip.stops_count || 0"/> paradas</small></td>
-                                <td><span t-att-class="'o_tms_badge state-' + trip.state" t-esc="trip.state_label"/><span t-if="trip.delayed" class="o_tms_delay">Atrasado</span></td>
-                                <td><button class="btn btn-sm btn-outline-primary o_tms_open_trip" type="button" title="Abrir viaje" t-on-click="() => this.openTrip(trip.id)"><i class="fa fa-external-link" aria-hidden="true"/><span class="visually-hidden">Abrir viaje</span></button></td>
+                                <td><span t-att-class="'o_tms_badge state-' + trip.state" t-esc="trip.state_label"/><span t-if="trip.delayed" class="o_tms_delay">Atrasado</span><small t-if="trip.pending_pod_count">POD pendientes: <t t-esc="trip.pending_pod_count"/></small></td>
+                                <td><button class="btn btn-sm btn-outline-primary o_tms_open_trip" type="button" title="Abrir viaje" t-on-click="() => this.openTrip(trip)"><i class="fa fa-external-link" aria-hidden="true"/><span class="visually-hidden">Abrir viaje</span></button></td>
                             </tr>
                         </tbody>
                     </table>
